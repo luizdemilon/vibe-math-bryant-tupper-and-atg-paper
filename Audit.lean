@@ -1,4 +1,48 @@
 import BryantTupper
+import BryantTupper.FourSites
+import BryantTupper.Steiner
+import BryantTupper.Pullback
+
+open BryantTupper
+#print BryantTupper.PseudoDiversity
+#print PseudoDiversity.Separated
+#print PseudoDiversity.IntersectingSubmodular
+#check PseudoDiversity.insert_convexHull
+#check PseudoDiversity.eq_of_convexHull_eq
+#check PseudoDiversity.eq_of_convexHull_eq_on
+#check PseudoDiversity.le_tree
+#check PseudoDiversity.theorem_four
+#check FourSites.euclidean
+#check FourSites.proper_diameter
+#check FourSites.equal_hulls
+#check FourSites.values
+#check FourSites.not_submodular
+#print axioms BryantTupper.PseudoDiversity.mono
 #print axioms BryantTupper.PseudoDiversity.pair_eq_zero_iff
 #print axioms BryantTupper.PseudoDiversity.pair_triangle
+#print axioms PseudoDiversity.toPseudoMetricSpace
+#print axioms PseudoDiversity.toMetricSpace
 #print axioms BryantTupper.PseudoDiversity.insert_convexHull
+#print axioms PseudoDiversity.eq_of_convexHull_eq_on
+#print axioms PseudoDiversity.eq_of_convexHull_eq
+#print axioms PseudoDiversity.ofIntersecting
+#print axioms diameter
+#print axioms diameter_pair
+#print axioms diameter_separated
+#print axioms PseudoDiversity.le_tree
+#print axioms PseudoDiversity.theorem_four
+#print axioms PseudoDiversity.steinerDiversity
+#print axioms PseudoDiversity.steiner_pair
+#print axioms FourSites.zeros
+#print axioms FourSites.table_mono
+#print axioms FourSites.table_overlap
+#print axioms FourSites.attained
+#print axioms FourSites.model
+#print axioms FourSites.separated
+#print axioms FourSites.euclidean
+#print axioms FourSites.proper_diameter
+#print axioms FourSites.midpoint
+#print axioms FourSites.equal_hulls
+#print axioms FourSites.values
+#print axioms FourSites.not_submodular
+#print axioms PseudoDiversity.pullback_intersecting
