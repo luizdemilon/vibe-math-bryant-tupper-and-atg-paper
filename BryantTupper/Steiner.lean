@@ -71,37 +71,32 @@ private theorem attach {V : Finset X} {a : ℝ} (t : Tree D.pair V a)
     exact ⟨a, t, le_add_of_nonneg_right (D.pair_nonneg _ _)⟩
   exact ⟨_, t.grow hx hy, le_rfl⟩
 
-/-- Merge overlapping trees without double charging shared vertices. If the
-only common point is the new leaf, attach its parent first in reverse. -/
+/-- Split at a chosen common point. If it is the new leaf, attach its
+parent to the first tree before the induction. Otherwise add the leaf last. -/
 theorem merge {U V : Finset X} {a b : ℝ} (t : Tree D.pair U a)
     (s : Tree D.pair V b) (h : (U ∩ V).Nonempty) :
     ∃ c, Tree D.pair (U ∪ V) c ∧ c ≤ a + b := by
-  induction s generalizing U a with
-  | empty => simp at h
+  obtain ⟨z, hz⟩ := h
+  obtain ⟨hu, hv⟩ := Finset.mem_inter.mp hz
+  clear hz
+  induction s generalizing U a z with
+  | empty => simp at hv
   | root x =>
-    have hx : x ∈ U := by
-      by_contra hn
-      simp [hn] at h
-    rw [Finset.union_eq_left.mpr (Finset.singleton_subset_iff.mpr hx)]
+    obtain rfl := Finset.mem_singleton.mp hv
+    rw [Finset.union_eq_left.mpr (Finset.singleton_subset_iff.mpr hu)]
     exact ⟨a, t, by simp⟩
   | @grow V b s x y hx hy ih =>
-    by_cases ho : (U ∩ V).Nonempty
-    · obtain ⟨d, td, hd⟩ := ih t ho
+    rcases Finset.mem_insert.mp hv with rfl | hz
+    · obtain ⟨d, td, hd⟩ := D.attach (y := x) t hu
+      obtain ⟨c, tc, hc⟩ := ih td x (Finset.mem_insert_self _ _) hx
+      rw [D.pair_symm] at hd
+      rw [Finset.insert_union, Finset.insert_eq_of_mem (Finset.mem_union_right U hx)] at tc
+      rw [Finset.union_insert, Finset.insert_eq_of_mem (Finset.mem_union_left V hu)]
+      exact ⟨c, tc, by linarith⟩
+    · obtain ⟨d, td, hd⟩ := ih t z hu hz
       obtain ⟨c, tc, hc⟩ := D.attach (y := y) td (Finset.mem_union_right U hx)
       rw [Finset.union_insert]
-      refine ⟨c, tc, ?_⟩
-      simpa only [add_assoc] using hc.trans (add_le_add hd le_rfl)
-    · -- The new edge is the only route from U back to V.
-      have hyU : y ∈ U := by
-        by_contra hn
-        exact ho (by simpa only [Finset.inter_insert_of_not_mem hn] using h)
-      obtain ⟨d, td, hd⟩ := D.attach (y := x) t hyU
-      obtain ⟨c, tc, hc⟩ := ih td ⟨x, by simp [hx]⟩
-      rw [D.pair_symm y x] at hd
-      rw [Finset.insert_union, Finset.insert_eq_of_mem (Finset.mem_union_right U hx)] at tc
-      rw [Finset.union_insert, Finset.insert_eq_of_mem (Finset.mem_union_left V hyU)]
-      refine ⟨c, tc, ?_⟩
-      simpa only [add_assoc, add_comm (D.pair x y) b] using hc.trans (add_le_add hd le_rfl)
+      exact ⟨c, tc, by linarith⟩
 
 open scoped Pointwise in
 theorem steiner_overlap (A B : Finset X) (h : (A ∩ B).Nonempty) :

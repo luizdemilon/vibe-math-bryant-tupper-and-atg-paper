@@ -10,11 +10,10 @@ variable {X : Type*}
 theorem bridge_of_overlap {f : Finset X → ℝ} (hm : Monotone f)
     (hu : ∀ A B : Finset X, (A ∩ B).Nonempty → f (A ∪ B) ≤ f A + f B)
     (A B C : Finset X) (hb : B.Nonempty) : f (A ∪ C) ≤ f (A ∪ B) + f (B ∪ C) := by
-  obtain ⟨x, hx⟩ := hb
-  apply le_trans _ (hu (A ∪ B) (B ∪ C) ⟨x, by simp [hx]⟩)
-  apply hm
-  intro y hy
-  rcases Finset.mem_union.mp hy with h | h <;> simp [h]
+  have hi : B ⊆ (A ∪ B) ∩ (B ∪ C) :=
+    Finset.subset_inter Finset.subset_union_right Finset.subset_union_left
+  exact (hm (Finset.union_subset_union Finset.subset_union_left Finset.subset_union_right)).trans
+    (hu _ _ (hb.mono hi))
 
 /-- A constructor suited to prices. The intersection term pays for D2. -/
 def ofIntersecting (f : Finset X → ℝ) (hn : ∀ A, 0 ≤ f A)

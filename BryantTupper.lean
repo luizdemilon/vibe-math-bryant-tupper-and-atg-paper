@@ -1,12 +1,16 @@
-import Mathlib.Analysis.Convex.Hull
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Tauto
+import Mathlib.Analysis.Normed.Affine.Convex
+import Mathlib.Data.Finset.Interval
 
-/- Bryant & Tupper, Diversities and the Geometry of Hypergraphs, §2.
-   The relaxed D1 is the default. Separation is an extra hypothesis.
-   Finsets use classical decidable equality throughout. -/
+/-! # Pseudodiversities and convex hulls
+
+We use the relaxed form of D1 from Bryant and Tupper, §2. The bridge
+inequality D2 gives monotonicity, an induced pseudometric and subadditivity
+on overlaps. Separation upgrades the pseudometric to a metric.
+
+Under intersecting submodularity, points that cost nothing to insert
+continue to cost nothing on larger configurations. On an isometric convex
+patch those points form a convex set, which gives the hull theorem. -/
+
 noncomputable section
 open scoped Classical
 namespace BryantTupper
@@ -29,22 +33,13 @@ theorem one (x : X) : D.δ {x} = 0 := D.small _ (by simp)
 theorem insert_le (A : Finset X) (x : X) : D.δ A ≤ D.δ (insert x A) := by
   simpa [D.one] using D.bridge ∅ {x} A (by simp)
 
-theorem mono : Monotone D.δ := by
-  intro A B h
-  have aux (T : Finset X) : D.δ A ≤ D.δ (T ∪ A) := by
-    induction T using Finset.induction_on with
-    | empty => simp
-    | @insert x T _ ih =>
-      simpa only [Finset.insert_union] using ih.trans (D.insert_le (T ∪ A) x)
-  simpa only [Finset.union_eq_left.mpr h] using aux B
+theorem mono : Monotone D.δ :=
+  Finset.monotone_iff_forall_le_insert.mpr fun A x _ => D.insert_le A x
 
 theorem pair_nonneg (x y : X) : 0 ≤ D.pair x y := D.nonneg _
 theorem pair_self (x : X) : D.pair x x = 0 := by simp [pair, D.one]
-theorem pair_symm (x y : X) : D.pair x y = D.pair y x := by
-  unfold pair
-  congr 1
-  ext z
-  simp [or_comm]
+theorem pair_symm (x y : X) : D.pair x y = D.pair y x :=
+  congrArg D.δ (Finset.pair_comm x y)
 theorem pair_triangle (x y z : X) :
     D.pair x z ≤ D.pair x y + D.pair y z := by
   simpa [pair] using D.bridge {x} {y} {z} (by simp)
@@ -70,55 +65,53 @@ abbrev toMetricSpace (hs : D.Separated) : MetricSpace X where
 
 theorem overlap (A B : Finset X) (x : X) (hx : x ∈ A) (hy : x ∈ B) :
     D.δ (A ∪ B) ≤ D.δ A + D.δ B := by
-  have ha : A ∪ {x} = A := Finset.union_eq_left.mpr (by simpa using hx)
-  have hb : {x} ∪ B = B := Finset.union_eq_right.mpr (by simpa using hy)
-  simpa only [ha, hb] using D.bridge A {x} B (by simp)
+  simpa only [Finset.union_eq_left.mpr (Finset.singleton_subset_iff.mpr hx),
+    Finset.union_eq_right.mpr (Finset.singleton_subset_iff.mpr hy)]
+    using D.bridge A {x} B (by simp)
 
 -- The lower half of Theorem 4, pointwise.
 theorem pair_le (S : Finset X) {x y : X} (hx : x ∈ S) (hy : y ∈ S) :
     D.pair x y ≤ D.δ S :=
   D.mono (Finset.insert_subset_iff.mpr ⟨hx, Finset.singleton_subset_iff.mpr hy⟩)
 
--- Extra condition, not part of the definition of diversity.
+/-! ## Intersecting submodularity and the cost of insertion -/
+
+/-- An additional hypothesis used for the hull theorem. -/
 def IntersectingSubmodular : Prop := ∀ A B : Finset X, (A ∩ B).Nonempty →
   D.δ (A ∪ B) + D.δ (A ∩ B) ≤ D.δ A + D.δ B
 
--- A point between x and y adds nothing to any configuration containing both.
+/-- A point with zero marginal cost on a nonempty set also has zero
+marginal cost on every larger set. The original set lies in the overlap. -/
+private theorem insert_free_mono (hs : D.IntersectingSubmodular)
+    {S T : Finset X} {x : X} (hne : S.Nonempty) (hst : S ⊆ T)
+    (hx : D.δ (insert x S) ≤ D.δ S) : D.δ (insert x T) = D.δ T := by
+  have hi : S ⊆ T ∩ insert x S := Finset.subset_inter hst (Finset.subset_insert _ _)
+  have hu := hs T (insert x S) (hne.mono hi)
+  rw [Finset.union_insert, Finset.union_eq_left.mpr hst] at hu
+  have he := hx.trans (D.mono hi)
+  exact le_antisymm (le_of_add_le_add_right ((add_le_add le_rfl he).trans hu)) (D.insert_le T x)
+
+/-- Betweenness for the induced distance suffices, even before
+introducing a normed vector space. -/
 theorem insert_between (hs : D.IntersectingSubmodular)
     (S : Finset X) {x y z : X} (hx : x ∈ S) (hy : y ∈ S)
     (h : D.pair x z + D.pair z y = D.pair x y) :
     D.δ (insert z S) = D.δ S := by
-  let T : Finset X := {x,z} ∪ {z,y}
-  have ht : D.δ T ≤ D.pair x z + D.pair z y :=
-    D.overlap {x,z} {z,y} z (by simp) (by simp)
-  have ix : x ∈ S ∩ T := by simp [T, hx]
-  have iy : y ∈ S ∩ T := by simp [T, hy]
-  have hi := D.pair_le (S ∩ T) ix iy
-  have hu := hs S T ⟨x, ix⟩
-  have hm : D.δ (insert z S) ≤ D.δ (S ∪ T) := by
-    apply D.mono
-    intro w hw
-    rcases Finset.mem_insert.mp hw with rfl | hw
-    · simp [T]
-    · exact Finset.mem_union_left _ hw
-  exact le_antisymm (by linarith) (D.insert_le S z)
+  apply D.insert_free_mono hs (S := {x,y}) (by simp) (by simp [Finset.insert_subset_iff, hx, hy])
+  have hu : ({x,z} : Finset X) ∪ {z,y} = insert z {x,y} := by
+    rw [Finset.insert_union, Finset.union_insert, ← Finset.insert_eq,
+      Finset.insert_idem, Finset.insert_comm]
+  rw [← hu]
+  exact (D.overlap {x,z} {z,y} z (by simp) (by simp)).trans h.le
 
 -- Free points can be added together by intersecting submodularity.
 theorem join_free (hs : D.IntersectingSubmodular)
     {S : Finset X} (hne : S.Nonempty) {x y : X}
     (hx : D.δ (insert x S) = D.δ S) (hy : D.δ (insert y S) = D.δ S) :
-    D.δ (insert x (insert y S)) = D.δ S := by
-  have sub : S ⊆ insert x S ∩ insert y S := by
-    intro w hw
-    simp [hw]
-  have hi := D.mono sub
-  have hu := hs (insert x S) (insert y S) (hne.mono sub)
-  have he : insert x S ∪ insert y S = insert x (insert y S) := by
-    ext w
-    simp only [Finset.mem_union, Finset.mem_insert]
-    tauto
-  rw [he] at hu
-  exact le_antisymm (by linarith) (hy.ge.trans (D.insert_le (insert y S) x))
+    D.δ (insert x (insert y S)) = D.δ S :=
+  (D.insert_free_mono hs hne (Finset.subset_insert y S) hx.le).trans hy
+
+/-! ## Isometric convex patches -/
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -136,40 +129,17 @@ theorem insert_convexHull_on (P : PseudoDiversity E)
     refine ⟨hSC hw, ?_⟩
     rw [Finset.insert_eq_of_mem hw]
   have cv : Convex ℝ F := by
-    intro x hx y hy a b ha hb hab
-    let w := a • x + b • y
-    let T := insert x (insert y S)
-    have hwC : w ∈ C := hc hx.1 hy.1 ha hb hab
-    refine ⟨hwC, ?_⟩
-    have he : P.δ T = P.δ S := P.join_free hs hne hx.2 hy.2
+    refine convex_iff_segment_subset.mpr fun x hx y hy w hw => ?_
+    have hwC := hc.segment_subset hx.1 hy.1 hw
     have hseg : P.pair x w + P.pair w y = P.pair x y := by
-      have hk : a • x + b • x = x := by rw [← add_smul, hab, one_smul]
-      have hl : a • y + b • y = y := by rw [← add_smul, hab, one_smul]
-      have h₁ : x - w = b • (x - y) := by
-        dsimp [w]
-        rw [smul_sub]
-        calc
-          _ = (a • x + b • x) - (a • x + b • y) := congrArg (fun t => t - (a • x + b • y)) hk.symm
-          _ = _ := by abel
-      have h₂ : w - y = a • (x - y) := by
-        dsimp [w]
-        rw [smul_sub]
-        calc
-          _ = (a • x + b • y) - (a • y + b • y) := congrArg (fun t => (a • x + b • y) - t) hl.symm
-          _ = _ := by abel
-      rw [hd x hx.1 w hwC, hd w hwC y hy.1, hd x hx.1 y hy.1,
-        dist_eq_norm, dist_eq_norm, dist_eq_norm, h₁, h₂,
-        norm_smul, norm_smul, Real.norm_of_nonneg ha, Real.norm_of_nonneg hb,
-        ← add_mul, add_comm b a, hab, one_mul]
-    have hw := P.insert_between hs T (x := x) (y := y) (z := w)
-      (by simp [T]) (by simp [T]) hseg
-    have hm : P.δ (insert w S) ≤ P.δ (insert w T) := by
-      apply P.mono
-      intro u hu
-      rcases Finset.mem_insert.mp hu with rfl | hu
-      · simp
-      · simp [T, hu]
-    exact le_antisymm (hm.trans (hw.trans he).le) (P.insert_le S w)
+      rw [hd x hx.1 w hwC, hd w hwC y hy.1, hd x hx.1 y hy.1]
+      exact dist_add_dist_of_mem_segment hw
+    let T := insert x (insert y S)
+    have hST : S ⊆ T := (Finset.subset_insert y S).trans (Finset.subset_insert _ _)
+    have hT : P.δ T = P.δ S := P.join_free hs hne hx.2 hy.2
+    have hi := P.insert_between hs T (by simp [T] : x ∈ T) (by simp [T] : y ∈ T) hseg
+    have hm := P.mono (Finset.insert_subset_insert w hST)
+    exact ⟨hwC, le_antisymm (hm.trans (hi.trans hT).le) (P.insert_le S w)⟩
   exact (convexHull_min sub cv hz).2
 
 -- The convex-hull step suggested in mathcommunity/oai-math-revised #99.
@@ -181,7 +151,8 @@ theorem insert_convexHull (P : PseudoDiversity E)
   P.insert_convexHull_on hs convex_univ (fun x _ y _ => hd x y)
     S hne (Set.subset_univ _) hz
 
-/-- Induct over the points to insert. The enlarged configuration remains in C. -/
+/-- Each point of T can be inserted into S at zero cost.
+The insertion rule transports this fact through the finite induction. -/
 theorem le_of_subset_convexHull_on (P : PseudoDiversity E)
     (hs : P.IntersectingSubmodular) {C : Set E} (hc : Convex ℝ C)
     (hd : ∀ x ∈ C, ∀ y ∈ C, P.pair x y = dist x y)
@@ -196,17 +167,9 @@ theorem le_of_subset_convexHull_on (P : PseudoDiversity E)
     have hx := ht (show x ∈ insert x T from Finset.mem_insert_self _ _)
     have hT : (T : Set E) ⊆ convexHull ℝ (S : Set E) :=
       fun _ hy => ht (Finset.mem_insert_of_mem hy)
-    have hn : S.Nonempty := by
-      by_contra h
-      rw [Finset.not_nonempty_iff_eq_empty.mp h, Finset.coe_empty, convexHull_empty] at hx
-      exact hx
-    have hC : (↑(T ∪ S) : Set E) ⊆ C := by
-      rw [Finset.coe_union]
-      exact Set.union_subset (hT.trans (convexHull_min hSC hc)) hSC
-    have hsub : (S : Set E) ⊆ (↑(T ∪ S) : Set E) :=
-      fun _ hy => Finset.mem_union_right _ hy
-    rw [Finset.insert_union, P.insert_convexHull_on hs hc hd (T ∪ S)
-      (hn.mono (Finset.subset_union_right)) hC (convexHull_mono hsub hx), ih hT]
+    have hn : S.Nonempty := Finset.coe_nonempty.mp (convexHull_nonempty_iff.mp ⟨x,hx⟩)
+    have hf := P.insert_convexHull_on hs hc hd S hn hSC hx
+    rw [Finset.insert_union, P.insert_free_mono hs hn Finset.subset_union_right hf.le, ih hT]
 
 theorem eq_of_convexHull_eq_on (P : PseudoDiversity E)
     (hs : P.IntersectingSubmodular) {C : Set E} (hc : Convex ℝ C)

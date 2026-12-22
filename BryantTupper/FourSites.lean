@@ -88,20 +88,16 @@ theorem euclidean (x y : Site) : model.pair x y = dist (point x) (point y) := by
 
 theorem proper_diameter {A : Finset Site} (ha : A ≠ Finset.univ) :
     model.δ A = Metric.diam (point '' (A : Set Site)) := by
-  apply le_antisymm
-  · rcases A.eq_empty_or_nonempty with rfl | hn
-    · rw [model.small _ (by simp)]
-      exact Metric.diam_nonneg
-    obtain ⟨x, hx, y, hy, he⟩ := attained A ha hn
-    have eq : model.δ A = model.pair x y :=
-      (congrArg (Nat.cast : ℕ → ℝ) he).trans (pair_value x y).symm
-    rw [eq, euclidean]
-    exact Metric.dist_le_diam_of_mem (A.finite_toSet.image point).isBounded
-      ⟨x, hx, rfl⟩ ⟨y, hy, rfl⟩
-  · apply Metric.diam_le_of_forall_dist_le (model.nonneg A)
-    rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
-    rw [← euclidean]
-    exact model.pair_le A hx hy
+  letI := model.toPseudoMetricSpace
+  have hi : Isometry point := Isometry.of_dist_eq fun x y => (euclidean x y).symm
+  rw [hi.diam_image]
+  apply le_antisymm _ (model.diam_le A)
+  rcases A.eq_empty_or_nonempty with rfl | hn
+  · rw [model.small _ (by simp)]
+    exact Metric.diam_nonneg
+  obtain ⟨x, hx, y, hy, he⟩ := attained A ha hn
+  exact ((congrArg (Nat.cast : ℕ → ℝ) he).trans (pair_value x y).symm).le.trans
+    (model.pair_le_diam A hx hy)
 
 /-! ## The failed inequality and the two equal hulls -/
 
