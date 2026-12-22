@@ -45,7 +45,9 @@ theorem star (D : PseudoDiversity X) (r : X) (S : Finset X) (hr : r ∉ S)
     obtain ⟨a, t, ha⟩ := ih (fun hr' => hr (Finset.mem_insert_of_mem hr'))
       (fun z hz => h z (Finset.mem_insert_of_mem hz))
     have hne : y ≠ r := by rintro rfl; exact hr (Finset.mem_insert_self _ _)
-    rw [Finset.insert_comm r y, Finset.card_insert_of_not_mem hy, Nat.cast_add,
+    have hcard : (insert y S).card = S.card + 1 := by
+      simp [hy]
+    rw [Finset.insert_comm r y, hcard, Nat.cast_add,
       Nat.cast_one, add_mul, one_mul]
     exact ⟨_, t.grow (Finset.mem_insert_self r S) (y := y) (by simp [hy, hne]),
       add_le_add ha (h y (Finset.mem_insert_self _ _))⟩
