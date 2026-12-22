@@ -1,6 +1,12 @@
 import BryantTupper.Overlap
 import Mathlib.Topology.MetricSpace.Bounded
 
+/-! # The diameter bound
+
+On a pseudometric space, diameter satisfies D2 by gluing at a common
+point. Applied to the pair distances of a diversity, this gives the
+lower bound in Bryant and Tupper, Theorem 4. -/
+
 noncomputable section
 open scoped Classical
 namespace BryantTupper
@@ -15,8 +21,7 @@ def diameter (X : Type*) [PseudoMetricSpace X] : PseudoDiversity X where
     (by
       intro A B h
       rw [Finset.coe_union]
-      obtain ⟨x, hx⟩ := h
-      exact Metric.diam_union' ⟨x, Finset.mem_inter.mp hx⟩)
+      exact Metric.diam_union' (by rwa [← Finset.coe_inter, Finset.coe_nonempty]))
 
 variable {X : Type*}
 
@@ -26,10 +31,8 @@ theorem diameter_pair [PseudoMetricSpace X] (x y : X) :
 
 theorem diameter_separated [MetricSpace X] : (diameter X).Separated := by
   intro A h
-  refine Finset.card_le_one_iff.mpr fun {x y} hx hy => dist_eq_zero.mp ?_
-  have hl := (diameter X).pair_le A hx hy
-  rw [diameter_pair, h] at hl
-  exact le_antisymm hl dist_nonneg
+  refine Finset.card_le_one_iff.mpr fun {x y} hx hy => dist_le_zero.mp ?_
+  simpa only [diameter_pair, h] using (diameter X).pair_le A hx hy
 
 namespace PseudoDiversity
 

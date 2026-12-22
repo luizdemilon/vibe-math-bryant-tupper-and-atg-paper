@@ -2,8 +2,12 @@ import BryantTupper.Diameter
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Tactic.DeriveFintype
 
-/-! A finite counterexample to dropping intersecting submodularity on a
-restricted domain. Only the coordinates and convex hulls live in the plane. -/
+/-! # Equal planar hulls with unequal values on a four-site domain
+
+The diversity is defined on `Site`. The map `point` realizes its pair metric
+in the plane. The midpoint Z preserves the convex hull of X, Y, W but raises
+the value from six to seven. The two sets `line` and `base` exhibit exactly
+where the intersecting inequality fails. -/
 
 namespace BryantTupper.FourSites
 inductive Site | X | Y | Z | W
@@ -20,22 +24,28 @@ def value (A : Finset Site) : ℕ :=
   else if Z ∈ A ∧ (X ∈ A ∨ Y ∈ A) then 3
   else 0
 
--- Two small finite checks suffice for all nonempty bridges. No native oracle.
+/-! ## Finite certificate
+
+Monotonicity and the overlap inequality suffice for every nonempty bridge.
+All four table facts are checked by reduction in the kernel. -/
 theorem zeros : ∀ A, value A = 0 ↔ A.card ≤ 1 := by decide
 
-set_option maxHeartbeats 4000000 in
+section Certificate
+set_option maxHeartbeats 4000000
+
 theorem table_mono : ∀ A B, A ⊆ B → value A ≤ value B := by decide
 
-set_option maxHeartbeats 4000000 in
 theorem table_overlap : ∀ A B : Finset Site, (A ∩ B).Nonempty →
     value (A ∪ B) ≤ value A + value B := by decide
 
-set_option maxHeartbeats 4000000 in
 theorem attained : ∀ A : Finset Site, A ≠ Finset.univ → A.Nonempty →
     ∃ x ∈ A, ∃ y ∈ A, value A = value {x,y} := by decide
 
+end Certificate
+
 noncomputable section
 
+-- Match the classical equality used in D2 with the executable equality on Site.
 private theorem concrete :
     (fun a b : Site => Classical.propDecidable (a = b)) = instDecidableEqSite :=
   Subsingleton.elim _ _
@@ -56,6 +66,13 @@ theorem separated : model.Separated := by
   apply (zeros A).mp
   exact Nat.cast_eq_zero.mp (show (value A : ℝ) = 0 from h)
 
+/-! ## Realization of distances and diameters -/
+
+private theorem pair_value (x y : Site) : model.pair x y = (value {x,y} : ℝ) := by
+  unfold PseudoDiversity.pair
+  rw [concrete]
+  rfl
+
 abbrev Plane := EuclideanSpace ℝ (Fin 2)
 def point : Site → Plane
   | X => !₂[0, 0]
@@ -64,10 +81,7 @@ def point : Site → Plane
   | W => !₂[3, 4]
 
 theorem euclidean (x y : Site) : model.pair x y = dist (point x) (point y) := by
-  unfold PseudoDiversity.pair
-  rw [concrete]
-  change (value {x, y} : ℝ) = _
-  rw [EuclideanSpace.dist_eq, Fin.sum_univ_two]
+  rw [pair_value, EuclideanSpace.dist_eq, Fin.sum_univ_two]
   symm
   apply (Real.sqrt_eq_iff_eq_sq (by positivity) (Nat.cast_nonneg _)).mpr
   cases x <;> cases y <;> norm_num [point, Real.dist_eq, value] <;> simp +decide
@@ -79,10 +93,8 @@ theorem proper_diameter {A : Finset Site} (ha : A ≠ Finset.univ) :
     · rw [model.small _ (by simp)]
       exact Metric.diam_nonneg
     obtain ⟨x, hx, y, hy, he⟩ := attained A ha hn
-    have eq : model.δ A = model.pair x y := by
-      unfold PseudoDiversity.pair
-      rw [concrete]
-      exact congrArg Nat.cast he
+    have eq : model.δ A = model.pair x y :=
+      (congrArg (Nat.cast : ℕ → ℝ) he).trans (pair_value x y).symm
     rw [eq, euclidean]
     exact Metric.dist_le_diam_of_mem (A.finite_toSet.image point).isBounded
       ⟨x, hx, rfl⟩ ⟨y, hy, rfl⟩
@@ -90,6 +102,8 @@ theorem proper_diameter {A : Finset Site} (ha : A ≠ Finset.univ) :
     rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
     rw [← euclidean]
     exact model.pair_le A hx hy
+
+/-! ## The failed inequality and the two equal hulls -/
 
 def base : Finset Site := {X,Y,W}
 def line : Finset Site := {X,Y,Z}

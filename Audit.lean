@@ -1,7 +1,7 @@
-import BryantTupper
-import BryantTupper.FourSites
-import BryantTupper.Steiner
-import BryantTupper.Pullback
+import BryantTupper.All
+
+/-! Check the definitions and the statements first, then report the axioms
+of the general results, the examples and the finite certificate. -/
 
 open BryantTupper
 #print BryantTupper.PseudoDiversity

@@ -5,7 +5,9 @@ set -x
 bash prepare.sh
 lean --version
 lake --version
-lake update
+refresh=${ATG_REUSE_BUILD:-0}
+if [ ! -d .lake/packages/mathlib/.git ]; then refresh=0; fi
+if [ "$refresh" = 0 ]; then lake update; fi
 git -C .lake/packages/mathlib rev-parse HEAD
 python3 - <<'PY'
 import json
@@ -24,6 +26,6 @@ print(f"All {len(local)} adapter dependency revisions match openai/math")
 PY
 read -r -a roots <<< "$(python3 cache_roots.py)"
 test "${#roots[@]}" -gt 0
-lake exe cache get "${roots[@]}"
+if [ "$refresh" = 0 ]; then lake exe cache get "${roots[@]}"; fi
 lake build Adapter
 lake env lean AuditAdapter.lean

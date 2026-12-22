@@ -28,14 +28,12 @@ theorem le_tree (D : PseudoDiversity X) {w : X → X → ℝ}
   induction t with
   | empty => exact (D.small _ (by simp)).le
   | root x => exact (D.one x).le
-  | @grow V a t x y hx hy ih =>
-    have hu : V ∪ {x,y} = insert y V := by
-      ext z
-      by_cases hz : z = x
-      · subst z; simp [hx]
-      · simp [hz, or_comm]
-    rw [← hu]
-    exact (D.overlap V {x,y} x hx (by simp)).trans (add_le_add ih (hw x y))
+  | @grow V a _ x y hx _ ih =>
+    calc
+      D.δ (insert y V) ≤ D.δ (V ∪ {x,y}) :=
+        D.mono (Finset.insert_subset_iff.mpr ⟨by simp, Finset.subset_union_left⟩)
+      _ ≤ D.δ V + D.pair x y := D.overlap V {x,y} x hx (by simp)
+      _ ≤ a + w x y := add_le_add ih (hw x y)
 
 /-- An explicit star, used for the cardinality estimate and existence. -/
 theorem star (D : PseudoDiversity X) (r : X) (S : Finset X) (hr : r ∉ S)
@@ -47,8 +45,7 @@ theorem star (D : PseudoDiversity X) (r : X) (S : Finset X) (hr : r ∉ S)
     obtain ⟨a, t, ha⟩ := ih (fun hr' => hr (Finset.mem_insert_of_mem hr'))
       (fun z hz => h z (Finset.mem_insert_of_mem hz))
     have hne : y ≠ r := by rintro rfl; exact hr (Finset.mem_insert_self _ _)
-    have hcard : (insert y S).card = S.card + 1 := by simp [hy]
-    rw [Finset.insert_comm r y, hcard, Nat.cast_add,
+    rw [Finset.insert_comm r y, Finset.card_insert_of_not_mem hy, Nat.cast_add,
       Nat.cast_one, add_mul, one_mul]
     exact ⟨_, t.grow (Finset.mem_insert_self r S) (y := y) (by simp [hy, hne]),
       add_le_add ha (h y (Finset.mem_insert_self _ _))⟩
