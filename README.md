@@ -6,6 +6,8 @@
 
 Luiz de Milon
 
+[**Download the preprint (PDF, 132 pages)**](https://github.com/luizdemilon/vibe-math-bryant-tupper-and-atg-paper/releases/download/preprint-v1/luiz-de-milon-preprint.pdf) · [Version 1 and checksum](https://github.com/luizdemilon/vibe-math-bryant-tupper-and-atg-paper/releases/tag/preprint-v1)
+
 The [manuscript sources](paper/) include the participant account, the partial reconstruction, and the seven open comparisons in §14. The participant account ends on page 6. The findings are on page 8. See the [source index](evidence/atg-comparison.tsv) for the full list of comparisons and the [build instructions](#build-the-manuscript) below.
 
 A distance tells us how far apart two sites are. What restrictions does it impose on the cost of connecting a whole finite configuration? Read the first two sections below for the bounds in the paper. The third asks a different question raised during discussion of tensor geometry.
