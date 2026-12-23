@@ -1,0 +1,41 @@
+name: Publish the first preprint PDF
+
+"on":
+  push:
+    tags: [preprint-v1]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.repository == 'luizdemilon/vibe-math-bryant-tupper-and-atg-paper' && github.event.created && github.ref == 'refs/tags/preprint-v1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the tagged PDF against the reproducible build
+        run: |
+          curl --fail --silent --show-error --location --retry 4 --retry-all-errors \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/luiz-de-milon-preprint.pdf" \
+            --output luiz-de-milon-preprint.pdf
+          echo '93c3330970d677723f5d25145b8eba78161faba4ddeaa596b8487ca8d1156437  luiz-de-milon-preprint.pdf' | sha256sum --check -
+
+      - name: Attach the verified PDF to the preprint release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<'NOTES'
+          *Participant observation in an AI-assisted reconstruction of Arithmetic Tensor Geometry*
+
+          Luiz de Milon · Preprint v1 · 132 pages
+
+          The participant account ends on page 6. Page 8 summarizes the findings. Section 14 describes the seven open comparisons.
+
+          [Manuscript sources at 325b5f5](https://github.com/luizdemilon/vibe-math-bryant-tupper-and-atg-paper/tree/325b5f50555911d7fc2cda499b6e6842d50da1da/paper)
+
+          PDF SHA-256 `93c3330970d677723f5d25145b8eba78161faba4ddeaa596b8487ca8d1156437`
+          NOTES
+          gh release create "$GITHUB_REF_NAME" luiz-de-milon-preprint.pdf \
+            --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title 'How Does “Alien Mathematics” Become Familiar? — Preprint v1' \
+            --notes-file notes.md
