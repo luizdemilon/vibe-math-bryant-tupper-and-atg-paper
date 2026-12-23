@@ -12,8 +12,8 @@ if [ "${ATG_REUSE_BUILD:-0}" = 0 ] || [ ! -d .lake/packages/mathlib/.git ]; then
 fi
 git -C .lake/packages/mathlib rev-parse HEAD
 test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
-lake build
-lake env lean Audit.lean
+LEAN_NUM_THREADS="${ATG_BUILD_JOBS:-${LEAN_NUM_THREADS:-1}}" lake build
+lake env lean -j"${LEAN_NUM_THREADS:-1}" Audit.lean
 mkdir -p .local
-lake env lean scripts/StandaloneAPI.lean > .local/standalone-interface.log
+lake env lean -j"${LEAN_NUM_THREADS:-1}" scripts/StandaloneAPI.lean > .local/standalone-interface.log
 python3 scripts/compatibility.py standalone .local/standalone-interface.log

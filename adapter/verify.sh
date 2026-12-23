@@ -27,5 +27,5 @@ PY
 read -r -a roots <<< "$(python3 cache_roots.py)"
 test "${#roots[@]}" -gt 0
 if [ "$refresh" = 0 ]; then lake exe cache get "${roots[@]}"; fi
-lake build Adapter
-lake env lean AuditAdapter.lean
+LEAN_NUM_THREADS="${ATG_BUILD_JOBS:-${LEAN_NUM_THREADS:-1}}" lake build Adapter
+lake env lean -j"${LEAN_NUM_THREADS:-1}" AuditAdapter.lean
