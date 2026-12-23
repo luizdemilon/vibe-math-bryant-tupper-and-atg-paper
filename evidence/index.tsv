@@ -1,0 +1,77 @@
+group	reference	relationship	declaration	kind	path	line	axioms	review
+D1	2014 §2	definition	BryantTupper.PseudoDiversity	structure	BryantTupper.lean	23	[propext, Classical.choice, Quot.sound]	pending
+D1	2014 §2	definition	BryantTupper.PseudoDiversity.Separated	def	BryantTupper.lean	38	[propext, Classical.choice, Quot.sound]	pending
+D2	2014 §2	reconstructed steps	BryantTupper.PseudoDiversity.one	theorem	BryantTupper.lean	44	[propext, Classical.choice, Quot.sound]	pending
+D2	2014 §2	reconstructed steps	BryantTupper.PseudoDiversity.insert_le	theorem	BryantTupper.lean	48	[propext, Classical.choice, Quot.sound]	pending
+D2	2014 §2	reconstructed steps	BryantTupper.PseudoDiversity.mono	theorem	BryantTupper.lean	53	[propext, Classical.choice, Quot.sound]	pending
+D2	2014 §2	reconstructed steps	BryantTupper.PseudoDiversity.overlap	theorem	BryantTupper.lean	95	[propext, Classical.choice, Quot.sound]	pending
+D2	2014 §2	reconstructed steps	BryantTupper.PseudoDiversity.pair_le	theorem	BryantTupper.lean	104	[propext, Classical.choice, Quot.sound]	pending
+Pairs	2014 §2	metric and relaxed variant	BryantTupper.PseudoDiversity.pair	def	BryantTupper.lean	42	[propext, Classical.choice, Quot.sound]	pending
+Pairs	2014 §2	metric and relaxed variant	BryantTupper.PseudoDiversity.pair_nonneg	theorem	BryantTupper.lean	58	[propext, Classical.choice, Quot.sound]	pending
+Pairs	2014 §2	metric and relaxed variant	BryantTupper.PseudoDiversity.pair_self	theorem	BryantTupper.lean	59	[propext, Classical.choice, Quot.sound]	pending
+Pairs	2014 §2	metric and relaxed variant	BryantTupper.PseudoDiversity.pair_symm	theorem	BryantTupper.lean	60	[propext, Classical.choice, Quot.sound]	pending
+Pairs	2014 §2	metric and relaxed variant	BryantTupper.PseudoDiversity.pair_triangle	theorem	BryantTupper.lean	64	[propext, Classical.choice, Quot.sound]	pending
+Pairs	2014 §2	metric and relaxed variant	BryantTupper.PseudoDiversity.pair_eq_zero_iff	theorem	BryantTupper.lean	70	[propext, Classical.choice, Quot.sound]	pending
+Pairs	2014 §2	metric and relaxed variant	BryantTupper.PseudoDiversity.toPseudoMetricSpace	abbrev	BryantTupper.lean	81	[propext, Classical.choice, Quot.sound]	pending
+Pairs	2014 §2	metric and relaxed variant	BryantTupper.PseudoDiversity.toMetricSpace	abbrev	BryantTupper.lean	89	[propext, Classical.choice, Quot.sound]	pending
+Diameter	2014 §2.1, example 1	pseudometric variant	BryantTupper.diameter	def	BryantTupper/Diameter.lean	20	[propext, Classical.choice, Quot.sound]	pending
+Diameter	2014 §2.1, example 1	pseudometric variant	BryantTupper.diameter_pair	theorem	BryantTupper/Diameter.lean	41	[propext, Classical.choice, Quot.sound]	pending
+Diameter	2014 §2.1, example 1	pseudometric variant	BryantTupper.diameter_separated	theorem	BryantTupper/Diameter.lean	47	[propext, Classical.choice, Quot.sound]	pending
+Diameter	2014 §2.1, example 1	pseudometric variant	BryantTupper.PseudoDiversity.diam	def	BryantTupper/Diameter.lean	57	[propext, Classical.choice, Quot.sound]	pending
+Diameter	2014 §2.1, example 1	pseudometric variant	BryantTupper.PseudoDiversity.pair_le_diam	theorem	BryantTupper/Diameter.lean	70	[propext, Classical.choice, Quot.sound]	pending
+Trees	2014 §2.1, example 5	leaf presentation and infimum	BryantTupper.Tree	inductive	BryantTupper/Tree.lean	18	[propext, Classical.choice, Quot.sound]	pending
+Trees	2014 §2.1, example 5	leaf presentation and infimum	BryantTupper.PseudoDiversity.costs	def	BryantTupper/Steiner.lean	22	[propext, Classical.choice, Quot.sound]	pending
+Trees	2014 §2.1, example 5	leaf presentation and infimum	BryantTupper.PseudoDiversity.steiner	def	BryantTupper/Steiner.lean	26	[propext, Classical.choice, Quot.sound]	pending
+Trees	2014 §2.1, example 5	leaf presentation and infimum	BryantTupper.PseudoDiversity.costs_nonempty	theorem	BryantTupper/Steiner.lean	44	[propext, Classical.choice, Quot.sound]	pending
+Trees	2014 §2.1, example 5	leaf presentation and infimum	BryantTupper.PseudoDiversity.steiner_le_cost	theorem	BryantTupper/Steiner.lean	59	[propext, Classical.choice, Quot.sound]	pending
+Trees	2014 §2.1, example 5	leaf presentation and infimum	BryantTupper.PseudoDiversity.steiner_mono	theorem	BryantTupper/Steiner.lean	84	[propext, Classical.choice, Quot.sound]	pending
+Trees	2014 §2.1, example 5	leaf presentation and infimum	BryantTupper.PseudoDiversity.merge	theorem	BryantTupper/Steiner.lean	105	[propext, Classical.choice, Quot.sound]	pending
+Trees	2014 §2.1, example 5	leaf presentation and infimum	BryantTupper.PseudoDiversity.steiner_overlap	theorem	BryantTupper/Steiner.lean	143	[propext, Classical.choice, Quot.sound]	pending
+Trees	2014 §2.1, example 5	leaf presentation and infimum	BryantTupper.PseudoDiversity.steinerDiversity	def	BryantTupper/Steiner.lean	160	[propext, Classical.choice, Quot.sound]	pending
+Trees	2014 §2.1, example 5	leaf presentation and infimum	BryantTupper.PseudoDiversity.steiner_pair	theorem	BryantTupper/Steiner.lean	171	[propext, Classical.choice, Quot.sound]	pending
+Bounds	2014 Theorem 4	adapted argument	BryantTupper.PseudoDiversity.diam_le	theorem	BryantTupper/Diameter.lean	63	[propext, Classical.choice, Quot.sound]	pending
+Bounds	2014 Theorem 4	adapted argument	BryantTupper.PseudoDiversity.le_tree	theorem	BryantTupper/Tree.lean	31	[propext, Classical.choice, Quot.sound]	pending
+Bounds	2014 Theorem 4	adapted argument	BryantTupper.PseudoDiversity.star	theorem	BryantTupper/Tree.lean	56	[propext, Classical.choice, Quot.sound]	pending
+Bounds	2014 Theorem 4	adapted argument	BryantTupper.PseudoDiversity.star_cost	theorem	BryantTupper/Steiner.lean	30	[propext, Classical.choice, Quot.sound]	pending
+Bounds	2014 Theorem 4	adapted argument	BryantTupper.PseudoDiversity.le_cost	theorem	BryantTupper/Steiner.lean	50	[propext, Classical.choice, Quot.sound]	pending
+Bounds	2014 Theorem 4	adapted argument	BryantTupper.PseudoDiversity.le_steiner	theorem	BryantTupper/Steiner.lean	64	[propext, Classical.choice, Quot.sound]	pending
+Bounds	2014 Theorem 4	adapted argument	BryantTupper.PseudoDiversity.steiner_le_card	theorem	BryantTupper/Steiner.lean	69	[propext, Classical.choice, Quot.sound]	pending
+Bounds	2014 Theorem 4	adapted argument	BryantTupper.PseudoDiversity.theorem_four	theorem	BryantTupper/Steiner.lean	77	[propext, Classical.choice, Quot.sound]	pending
+Overlap	Issue 99, point 1	auxiliary construction	BryantTupper.PseudoDiversity.bridge_of_overlap	theorem	BryantTupper/Overlap.lean	15	[propext, Classical.choice, Quot.sound]	pending
+Overlap	Issue 99, point 1	auxiliary construction	BryantTupper.PseudoDiversity.ofIntersecting	def	BryantTupper/Overlap.lean	30	[propext, Classical.choice, Quot.sound]	pending
+Hull	Issue 99, reason (ii)	suggestion reconstructed	BryantTupper.PseudoDiversity.IntersectingSubmodular	def	BryantTupper.lean	114	[propext, Classical.choice, Quot.sound]	pending
+Hull	Issue 99, reason (ii)	suggestion reconstructed	BryantTupper.PseudoDiversity.insert_between	theorem	BryantTupper.lean	140	[propext, Classical.choice, Quot.sound]	pending
+Hull	Issue 99, reason (ii)	suggestion reconstructed	BryantTupper.PseudoDiversity.join_free	theorem	BryantTupper.lean	158	[propext, Classical.choice, Quot.sound]	pending
+Hull	Issue 99, reason (ii)	suggestion reconstructed	BryantTupper.PseudoDiversity.insert_convexHull_on	theorem	BryantTupper.lean	171	[propext, Classical.choice, Quot.sound]	pending
+Hull	Issue 99, reason (ii)	suggestion reconstructed	BryantTupper.PseudoDiversity.insert_convexHull	theorem	BryantTupper.lean	213	[propext, Classical.choice, Quot.sound]	pending
+Hull	Issue 99, reason (ii)	suggestion reconstructed	BryantTupper.PseudoDiversity.le_of_subset_convexHull_on	theorem	BryantTupper.lean	225	[propext, Classical.choice, Quot.sound]	pending
+Hull	Issue 99, reason (ii)	suggestion reconstructed	BryantTupper.PseudoDiversity.eq_of_convexHull_eq_on	theorem	BryantTupper.lean	251	[propext, Classical.choice, Quot.sound]	pending
+Hull	Issue 99, reason (ii)	suggestion reconstructed	BryantTupper.PseudoDiversity.eq_of_convexHull_eq	theorem	BryantTupper.lean	263	[propext, Classical.choice, Quot.sound]	pending
+Image	Local construction	change of labels	BryantTupper.PseudoDiversity.pullback	def	BryantTupper/Pullback.lean	13	[propext, Classical.choice, Quot.sound]	pending
+Image	Local construction	change of labels	BryantTupper.PseudoDiversity.pullback_pair	theorem	BryantTupper/Pullback.lean	26	[propext, Classical.choice, Quot.sound]	pending
+Image	Local construction	change of labels	BryantTupper.PseudoDiversity.pullback_intersecting	theorem	BryantTupper/Pullback.lean	32	[propext, Classical.choice, Quot.sound]	pending
+Four	Local example	finite certificate	BryantTupper.FourSites.Site	inductive	BryantTupper/FourSites.lean	17	[]	pending
+Four	Local example	finite certificate	BryantTupper.FourSites.value	def	BryantTupper/FourSites.lean	25	[propext, Quot.sound]	pending
+Four	Local example	finite certificate	BryantTupper.FourSites.zeros	theorem	BryantTupper/FourSites.lean	39	[propext, Classical.choice, Quot.sound]	pending
+Four	Local example	finite certificate	BryantTupper.FourSites.table_mono	theorem	BryantTupper/FourSites.lean	48	[propext, Classical.choice, Quot.sound]	pending
+Four	Local example	finite certificate	BryantTupper.FourSites.table_overlap	theorem	BryantTupper/FourSites.lean	50	[propext, Classical.choice, Quot.sound]	pending
+Four	Local example	finite certificate	BryantTupper.FourSites.attained	theorem	BryantTupper/FourSites.lean	55	[propext, Classical.choice, Quot.sound]	pending
+Four	Local example	finite certificate	BryantTupper.FourSites.model	def	BryantTupper/FourSites.lean	71	[propext, Classical.choice, Quot.sound]	pending
+Four	Local example	finite certificate	BryantTupper.FourSites.separated	theorem	BryantTupper/FourSites.lean	83	[propext, Classical.choice, Quot.sound]	pending
+Four	Local example	finite certificate	BryantTupper.FourSites.Plane	abbrev	BryantTupper/FourSites.lean	97	[propext, Classical.choice, Quot.sound]	pending
+Four	Local example	finite certificate	BryantTupper.FourSites.point	def	BryantTupper/FourSites.lean	98	[propext, Classical.choice, Quot.sound]	pending
+Four	Local example	finite certificate	BryantTupper.FourSites.euclidean	theorem	BryantTupper/FourSites.lean	106	[propext, Classical.choice, Quot.sound]	pending
+Four	Local example	finite certificate	BryantTupper.FourSites.proper_diameter	theorem	BryantTupper/FourSites.lean	114	[propext, Classical.choice, Quot.sound]	pending
+Four	Local example	finite certificate	BryantTupper.FourSites.base	def	BryantTupper/FourSites.lean	130	[propext, Quot.sound]	pending
+Four	Local example	finite certificate	BryantTupper.FourSites.line	def	BryantTupper/FourSites.lean	131	[propext, Quot.sound]	pending
+Four	Local example	finite certificate	BryantTupper.FourSites.values	theorem	BryantTupper/FourSites.lean	133	[propext, Classical.choice, Quot.sound]	pending
+Four	Local example	finite certificate	BryantTupper.FourSites.not_submodular	theorem	BryantTupper/FourSites.lean	139	[propext, Classical.choice, Quot.sound]	pending
+Four	Local example	finite certificate	BryantTupper.FourSites.midpoint	theorem	BryantTupper/FourSites.lean	151	[propext, Classical.choice, Quot.sound]	pending
+Four	Local example	finite certificate	BryantTupper.FourSites.equal_hulls	theorem	BryantTupper/FourSites.lean	157	[propext, Classical.choice, Quot.sound]	pending
+Prices	Issue 99 and SpectralBooks	uses upstream price laws	OAI.LinearAlgebra.SpectralBooks.SpectralPlacementPrices.asDiversity	def	adapter/Adapter.lean	20	[propext, Classical.choice, Quot.sound]	pending
+Prices	Issue 99 and SpectralBooks	uses upstream price laws	OAI.LinearAlgebra.SpectralBooks.SpectralPlacementPrices.asDiversity_intersecting	theorem	adapter/Adapter.lean	26	[propext, Classical.choice, Quot.sound]	pending
+Prices	Issue 99 and SpectralBooks	uses upstream price laws	OAI.LinearAlgebra.SpectralBooks.SpectralPlacementPrices.asDiversity_pair	theorem	adapter/Adapter.lean	31	[propext, Classical.choice, Quot.sound]	pending
+Prices	Issue 99 and SpectralBooks	uses upstream price laws	OAI.LinearAlgebra.SpectralBooks.SpectralPlacementPrices.asDiversity_separated	theorem	adapter/Adapter.lean	36	[propext, Classical.choice, Quot.sound]	pending
+Prices	Issue 99 and SpectralBooks	uses upstream price laws	OAI.LinearAlgebra.SpectralBooks.SpectralPlacementPrices.binary_price	theorem	adapter/Adapter.lean	46	[propext, Classical.choice, Quot.sound]	pending
+Chart	Issue 99 and SpectralBooks	application of Hull	OAI.LinearAlgebra.SpectralBooks.SpectralPlacementPrices.diagonal_insert_chart	theorem	adapter/Adapter.lean	55	[propext, Classical.choice, Quot.sound]	pending
+Chart	Issue 99 and SpectralBooks	application of Hull	OAI.LinearAlgebra.SpectralBooks.SpectralPlacementPrices.diagonal_equal_hulls_chart	theorem	adapter/Adapter.lean	71	[propext, Classical.choice, Quot.sound]	pending

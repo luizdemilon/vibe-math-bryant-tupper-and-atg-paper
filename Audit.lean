@@ -3,10 +3,14 @@ import BryantTupper.All
 /-! Check the definitions and the statements first, then report the axioms
 of the general results, the examples and the finite certificate. -/
 
+-- │ First inspect the structure and the additional hypotheses. A successfully checked
+-- │ theorem type does not by itself tell us how the proof was obtained.
 open BryantTupper
 #print BryantTupper.PseudoDiversity
 #print PseudoDiversity.Separated
 #print PseudoDiversity.IntersectingSubmodular
+-- │ The hull statements should show both intersecting submodularity and agreement on pairs.
+-- │ The four-site result concerns a different ground type.
 #check PseudoDiversity.insert_convexHull
 #check PseudoDiversity.eq_of_convexHull_eq
 #check PseudoDiversity.eq_of_convexHull_eq_on
