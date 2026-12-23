@@ -8,7 +8,7 @@ A distance tells us how far apart two sites are. What restrictions does it impos
 
 This repository is a reading edition of selected results from §2 of the 2014 paper, the bounds in Theorem 4 with an infimum convention, and a reconstruction of Paul Tupper’s [suggestion about convex hulls](https://github.com/mathcommunity/oai-math-revised/issues/99). It also includes a small adapter using the spectral price laws in [OpenAI’s Lean source](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/LinearAlgebra/SpectralBooks).
 
-**New proof work paused on encountering Bryant and Tupper’s [*Euclidean Tensor Geometry and Diversity Theory*](https://arxiv.org/abs/2612.34058v1).** This repository has its own export history. The original project recorded the pause at local revision `976021f` with proof sources frozen at `6bd127ec`. Documentation, verification and source comparison continued. The adapter imports the intersecting inequality. It leaves the direct proof discussed in §7 of that preprint open. This edition contains no claim to have formalized that entire preprint, all of diversity theory or the full arithmetic reconstruction.
+**New proof work paused on encountering Bryant and Tupper’s [*Euclidean Tensor Geometry and Diversity Theory*](https://arxiv.org/abs/2612.34058v1).** The [filtered Git history](evidence/history.tsv) maps each original commit to this edition. The original project recorded the pause at local revision `976021f` with proof sources frozen at `6bd127ec`. Documentation, verification and source comparison continued. The adapter imports the intersecting inequality. It leaves the direct proof discussed in §7 of that preprint open. This edition contains no claim to have formalized that entire preprint, all of diversity theory or the full arithmetic reconstruction.
 
 I am Luiz de Milon, an anthropologist studying how mathematicians make sense of AI-generated mathematics. I asked AI assistants to try the reconstruction and to explain their choices against the sources. I expressly disclaim priority for every mathematical result, argument, example and formalization here. My claim of priority concerns the anthropological analysis of the project in a separate manuscript.
 
@@ -53,6 +53,21 @@ The proof moves from [two endpoints](BryantTupper.lean#L136) to [a convex set of
 ## 4. What does the tensor application use?
 
 [Repeated labels](BryantTupper/Pullback.lean#L10) matter because images can collapse distinct sites. The [adapter](adapter/Adapter.lean#L16) takes an existing spectral placement price system and proves that its diagonal prices satisfy the diversity laws. Follow [the invocation of the abstract hull result](adapter/Adapter.lean#L60) into the [equal-hulls statement](adapter/Adapter.lean#L69). This application does not construct a spectral extension or prove an arithmetic comparison.
+
+## Following the history
+
+A full clone contains the 43 commits leading to the manuscript snapshot `efbbdd26`, filtered to the Lean sources, checks, build files and signature baselines listed in [the history checker](scripts/check_history.py). Six commits changed these files. The other 37 are marked `[record only]`. Their messages describe work in the wider project. The pause at `976021f` is one such entry. No proof changed at that point.
+
+```sh
+git log --first-parent --reverse --date=iso-strict --format='%h %ad %s'
+git log --follow -p -- BryantTupper.lean
+git log --first-parent --grep='Original-Commit: 976021f' --format=fuller
+python3 scripts/check_history.py
+```
+
+The [map](evidence/history.tsv) gives the original ID, public ID and UTC author time for each entry. Original author and committer dates are retained. The export uses a no-reply address and excludes private material. The filtered commits therefore have different IDs. Their messages record the source commit and tree IDs. The first parent then replays the annotated edition. The merge also retains `ddbcb53`, the exact commit cited in the manuscript.
+
+The public check verifies the exported sequence and the replay of the reading edition. Anyone with the original checkout can run `python3 scripts/check_history.py --source /path/to/checkout` to compare the dates, messages, original tree IDs and selected files at every step. A Git timestamp alone cannot establish when a result became public or who first obtained it. The checks below concern the annotated edition. Earlier drafts include intermediate work.
 
 ## Reproduce the checks
 
