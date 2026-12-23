@@ -54,6 +54,12 @@ The proof moves from [two endpoints](BryantTupper.lean#L136) to [a convex set of
 
 [Repeated labels](BryantTupper/Pullback.lean#L10) matter because images can collapse distinct sites. The [adapter](adapter/Adapter.lean#L16) takes an existing spectral placement price system and proves that its diagonal prices satisfy the diversity laws. Follow [the invocation of the abstract hull result](adapter/Adapter.lean#L60) into the [equal-hulls statement](adapter/Adapter.lean#L69). This application does not construct a spectral extension or prove an arithmetic comparison.
 
+## Index of the arithmetic comparison
+
+The [59 source statements](evidence/atg-comparison.tsv) are indexed by ATG number and linked to OpenAI’s [December 11 edition](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex). Each digest covers the indicated lines of the original TeX file, inclusive and retaining line endings.
+
+The assessments record the assistants’ comparison of statements at the pause. They list 49 reconstructions, one reused result (3.1), two definitions, two conditional conclusions (5.8 and 5.9) and five partial constructions (9.1, 10.1, 11.1, 13.1 and 14.1). A source digest identifies the passage compared. Mathematical correspondence still requires independent review. This repository includes only the standalone development and the adapter from the formalization. The larger ATG proof files and their audits are separate.
+
 ## Following the history
 
 A full clone contains the 43 commits leading to the manuscript snapshot `efbbdd26`, filtered to the Lean sources, checks, build files and signature baselines listed in [the history checker](scripts/check_history.py). Six commits changed these files. The other 37 are marked `[record only]`. Their messages describe work in the wider project. The pause at `976021f` is one such entry. No proof changed at that point.
