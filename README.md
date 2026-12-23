@@ -4,6 +4,16 @@ A distance tells us how far apart two sites are. What restrictions does it impos
 
 [Read the notes alongside the code](proofs.html) in a browser, or open the Lean files directly. The marks `-- │` introduce commentary. Removing just those lines recovers the project sources byte for byte. The comments distinguish a result stated by the authors, a proof step supplied in Lean and a subsequent application. The paper references follow the printed page numbers of [Bryant and Tupper, *Diversities and the Geometry of Hypergraphs*, version 3](https://arxiv.org/pdf/1312.5408v3).
 
+## Scope and attribution
+
+This repository is a reading edition of selected results from §2 of the 2014 paper, the bounds in Theorem 4 with an infimum convention, and a reconstruction of Paul Tupper’s [suggestion about convex hulls](https://github.com/mathcommunity/oai-math-revised/issues/99). It also includes a small adapter using the spectral price laws in [OpenAI’s Lean source](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/LinearAlgebra/SpectralBooks).
+
+**New proof work paused on encountering Bryant and Tupper’s [*Euclidean Tensor Geometry and Diversity Theory*](https://arxiv.org/abs/2612.34058v1).** This repository has its own export history. The original project recorded the pause at local revision `976021f` with proof sources frozen at `6bd127ec`. Documentation, verification and source comparison continued. The adapter imports the intersecting inequality. It leaves the direct proof discussed in §7 of that preprint open. This edition contains no claim to have formalized that entire preprint, all of diversity theory or the full arithmetic reconstruction.
+
+I am Luiz de Milon, an anthropologist studying how mathematicians make sense of AI-generated mathematics. I asked AI assistants to try the reconstruction and to explain their choices against the sources. I expressly disclaim priority for every mathematical result, argument, example and formalization here. My claim of priority concerns the anthropological analysis of the project in a separate manuscript.
+
+For a declaration-by-declaration comparison, see the [76 named declarations and their types](evidence/types.md) and [machine-readable index](evidence/index.tsv). Each entry links to a source line and reports the axioms printed by Lean. The comparisons with the literature await independent review. The [frozen signature file](evidence/rebase/interfaces-d3032666.tsv.gz) is a shared baseline. The standalone check uses only its standalone records.
+
 ## 1. What is assumed?
 
 Start with [the structure](BryantTupper.lean#L21) alongside [§2, page 3](https://arxiv.org/pdf/1312.5408v3#page=3). First read the strict zero condition in D1, then the relaxation just below D2. The two conventions give different answers to the question of whether distinct sites can be distance zero.
