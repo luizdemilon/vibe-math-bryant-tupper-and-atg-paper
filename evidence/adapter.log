@@ -1,0 +1,120 @@
++ bash prepare.sh
+openai/math 25d68c071b4859f800ddbe07a3d51f37830104d2
++ lean --version
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
++ lake --version
+Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
++ refresh=1
++ '[' '!' -d .lake/packages/mathlib/.git ']'
++ '[' 1 = 0 ']'
++ git -C .lake/packages/mathlib rev-parse HEAD
+d13f23b723b8a846827a245b89c10fc7d3f11612
++ python3 -
+All 9 adapter dependency revisions match openai/math
++ read -r -a roots
+++ python3 cache_roots.py
++ test 37 -gt 0
++ '[' 1 = 0 ']'
++ lake build Adapter
+✔ [3131/3190] Built OAI.LinearAlgebra.SpectralBooks.Increment (7.7s)
+✔ [3132/3190] Built OAI.LinearAlgebra.SpectralBooks.InterpolationSupport (7.7s)
+✔ [3133/3190] Built OAI.LinearAlgebra.SpectralBooks.ScalarSpanDescent (7.7s)
+✔ [3135/3195] Built OAI.LinearAlgebra.SpectralBooks.ZariskiCurve (7.9s)
+✔ [3136/3195] Built OAI.LinearAlgebra.SpectralBooks.Spectrum (8.7s)
+✔ [3137/3195] Built BryantTupper (9.2s)
+✔ [3138/3195] Built OAI.LinearAlgebra.SpectralBooks.IncrementDegeneration (6.3s)
+✔ [3139/3195] Built OAI.LinearAlgebra.SpectralBooks.Interpolation (6.3s)
+✔ [3140/3195] Built OAI.LinearAlgebra.SpectralBooks.PowerSpan (6.2s)
+✔ [3141/3195] Built BryantTupper.Overlap (6.1s)
+✔ [3142/3195] Built OAI.LinearAlgebra.SpectralBooks.PolynomialOverhead (15s)
+✔ [3143/3195] Built OAI.LinearAlgebra.SpectralBooks.StrictComparison (15s)
+✔ [3144/3195] Built OAI.LinearAlgebra.SpectralBooks.IncrementLimit (7.8s)
+✔ [3145/3195] Built OAI.LinearAlgebra.SpectralBooks.Crossing (15s)
+✔ [3146/3195] Built OAI.LinearAlgebra.SpectralBooks.Doubling (15s)
+✔ [3147/3195] Built OAI.LinearAlgebra.SpectralBooks.SourceRestrictions (9.9s)
+✔ [3148/3195] Built OAI.LinearAlgebra.SpectralBooks.PowerSpanDimension (10s)
+✔ [3149/3195] Built BryantTupper.Pullback (9.1s)
+✔ [3150/3195] Built OAI.LinearAlgebra.SpectralBooks.DiagonalRestriction (7.7s)
+✔ [3151/3195] Built OAI.LinearAlgebra.SpectralBooks.SiteTensor.Restriction (16s)
+✔ [3152/3195] Built OAI.LinearAlgebra.SpectralBooks.SiteTensor.Product (16s)
+✔ [3153/3195] Built OAI.LinearAlgebra.SpectralBooks.SiteTensor.SumDef (16s)
+✔ [3154/3195] Built OAI.LinearAlgebra.SpectralBooks.PriceSelection (16s)
+✔ [3155/3195] Built OAI.LinearAlgebra.SpectralBooks.DimensionLaw (16s)
+✔ [3156/3195] Built OAI.LinearAlgebra.SpectralBooks.IncrementFormat (8.0s)
+✔ [3157/3195] Built OAI.LinearAlgebra.SpectralBooks.SiteTensor.Raw (38s)
+✔ [3158/3195] Built OAI.LinearAlgebra.SpectralBooks.SiteTensor.Sum (38s)
+✔ [3159/3195] Built OAI.LinearAlgebra.SpectralBooks.SiteTensor.AddLaws (38s)
+✔ [3160/3195] Built OAI.LinearAlgebra.SpectralBooks.SiteTensor.Distrib (38s)
+✔ [3161/3195] Built OAI.LinearAlgebra.SpectralBooks.SiteTensor.Push (38s)
+✔ [3162/3195] Built OAI.LinearAlgebra.SpectralBooks.NatSpectralExponent (38s)
+✔ [3163/3195] Built OAI.LinearAlgebra.SpectralBooks.IncrementRestriction (38s)
+✔ [3164/3195] Built OAI.LinearAlgebra.SpectralBooks.ScalarRestriction (38s)
+✔ [3165/3195] Built OAI.LinearAlgebra.SpectralBooks.SiteTensor.Ops (29s)
+✔ [3166/3195] Built OAI.LinearAlgebra.SpectralBooks.SiteTensor.Quotient (29s)
+✔ [3167/3195] Built OAI.LinearAlgebra.SpectralBooks.SiteTensor.MulLaws (29s)
+✔ [3168/3195] Built OAI.LinearAlgebra.SpectralBooks.SiteTensor.DiagonalEmbedding (29s)
+✔ [3169/3195] Built OAI.LinearAlgebra.SpectralBooks.SiteSpectrum (30s)
+✔ [3170/3195] Built OAI.LinearAlgebra.SpectralBooks.TensorSemiring (10.0s)
+✔ [3171/3195] Built OAI.LinearAlgebra.SpectralBooks.SiteTensor.DiagonalRaw (9.0s)
+✔ [3172/3195] Built OAI.LinearAlgebra.SpectralBooks.MaskDiagonal (5.6s)
+✔ [3173/3195] Built OAI.LinearAlgebra.SpectralBooks.SiteTensor.Diagonal (5.6s)
+✔ [3174/3195] Built OAI.LinearAlgebra.SpectralBooks.GroupedPower (5.6s)
+✔ [3175/3195] Built OAI.LinearAlgebra.SpectralBooks.SpectralSpace (5.8s)
+✔ [3176/3195] Built OAI.LinearAlgebra.SpectralBooks.SiteTensor.Nonzero (5.9s)
+✔ [3177/3195] Built OAI.LinearAlgebra.SpectralBooks.PriceOrdinary (6.0s)
+✔ [3178/3195] Built OAI.LinearAlgebra.SpectralBooks.TensorGroupRaw (5.2s)
+✔ [3179/3195] Built OAI.LinearAlgebra.SpectralBooks.RawLogPrice (5.2s)
+✔ [3180/3195] Built OAI.LinearAlgebra.SpectralBooks.SpanValue (5.1s)
+✔ [3181/3195] Built OAI.LinearAlgebra.SpectralBooks.IncrementMasks (5.3s)
+✔ [3182/3195] Built OAI.LinearAlgebra.SpectralBooks.RestrictionProfiles (6.5s)
+✔ [3183/3195] Built OAI.LinearAlgebra.SpectralBooks.SpectralSublevels (4.5s)
+✔ [3184/3195] Built OAI.LinearAlgebra.SpectralBooks.TensorGroupAdd (4.6s)
+✔ [3185/3195] Built OAI.LinearAlgebra.SpectralBooks.IncrementEmbedding (4.4s)
+✔ [3186/3195] Built OAI.LinearAlgebra.SpectralBooks.MaskDiagonalPrice (4.9s)
+✔ [3187/3195] Built OAI.LinearAlgebra.SpectralBooks.GeometricRestriction (4.5s)
+✔ [3188/3195] Built OAI.LinearAlgebra.SpectralBooks.SiteTensor.TensorGrouping (2.7s)
+✔ [3189/3195] Built OAI.LinearAlgebra.SpectralBooks.IncrementFieldTransfer (2.8s)
+✔ [3190/3195] Built OAI.LinearAlgebra.SpectralBooks.SpectralDiagonal (2.8s)
+✔ [3191/3195] Built OAI.LinearAlgebra.SpectralBooks.PlacementDiagonal (2.7s)
+✔ [3192/3195] Built OAI.LinearAlgebra.SpectralBooks.DiagonalMonotonicity (3.9s)
+✔ [3193/3195] Built OAI.LinearAlgebra.SpectralBooks.IntersectingSubmodularity (3.9s)
+✔ [3194/3195] Built Adapter (2.0s)
+Build completed successfully (3195 jobs).
++ lake env lean AuditAdapter.lean
+def OAI.LinearAlgebra.SpectralBooks.SpectralPlacementPrices.asDiversity.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    {X : Type} →
+      [inst_1 : MetricSpace X] →
+        OAI.LinearAlgebra.SpectralBooks.SpectralPlacementPrices K X → BryantTupper.PseudoDiversity X :=
+fun {K} [Field K] {X} [MetricSpace X] P => BryantTupper.PseudoDiversity.ofIntersecting P.diagonal ⋯ ⋯ ⋯ ⋯ ⋯
+OAI.LinearAlgebra.SpectralBooks.SpectralPlacementPrices.diagonal_insert_chart.{u_1, u_2} {K : Type u_1} [Field K]
+  {X : Type} [MetricSpace X] (P : OAI.LinearAlgebra.SpectralBooks.SpectralPlacementPrices K X) {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {C : Set E} (hc : Convex ℝ C) {e : E → X}
+  (he : ∀ x ∈ C, ∀ y ∈ C, dist (e x) (e y) = dist x y) (S : Finset E) (hS : S.Nonempty) (hSC : ↑S ⊆ C) {z : E}
+  (hz : z ∈ (convexHull ℝ) ↑S) : P.diagonal (Finset.image e (insert z S)) = P.diagonal (Finset.image e S)
+OAI.LinearAlgebra.SpectralBooks.SpectralPlacementPrices.diagonal_equal_hulls_chart.{u_1, u_2} {K : Type u_1} [Field K]
+  {X : Type} [MetricSpace X] (P : OAI.LinearAlgebra.SpectralBooks.SpectralPlacementPrices K X) {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {C : Set E} (hc : Convex ℝ C) {e : E → X}
+  (he : ∀ x ∈ C, ∀ y ∈ C, dist (e x) (e y) = dist x y) {S T : Finset E} (hSC : ↑S ⊆ C) (hTC : ↑T ⊆ C)
+  (h : (convexHull ℝ) ↑S = (convexHull ℝ) ↑T) : P.diagonal (Finset.image e S) = P.diagonal (Finset.image e T)
+'OAI.LinearAlgebra.SpectralBooks.SpectralPlacementPrices.asDiversity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.LinearAlgebra.SpectralBooks.SpectralPlacementPrices.asDiversity_intersecting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.LinearAlgebra.SpectralBooks.SpectralPlacementPrices.asDiversity_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.LinearAlgebra.SpectralBooks.SpectralPlacementPrices.asDiversity_separated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.LinearAlgebra.SpectralBooks.SpectralPlacementPrices.binary_price' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.LinearAlgebra.SpectralBooks.SpectralPlacementPrices.diagonal_insert_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.LinearAlgebra.SpectralBooks.SpectralPlacementPrices.diagonal_equal_hulls_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

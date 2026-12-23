@@ -1,0 +1,8 @@
+/.lake/
+/.local/
+/adapter/.lake/
+/adapter/OAI
+/adapter/BryantTupper
+/adapter/BryantTupper.lean
+__pycache__/
+.DS_Store

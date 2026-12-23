@@ -1,0 +1,101 @@
++ python3 --version
+Python 3.14.10
++ lean --version
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
++ lake --version
+Lake version 5.0.0-6caaee8 (Lean version 4.19.0)
++ python3 checks.py
+3 sites, 625 candidates, D1 relaxed and D2 valid: 81
+four-site candidate: [0, 0, 0, 6, 0, 3, 3, 6, 0, 5, 5, 6, 4, 5, 5, 7]
+Counterexample verified. Z is the midpoint of XY, but adding it to XYW raises 6 to 7.
+Collinear positive control passed.
++ '[' 1 = 0 ']'
++ '[' '!' -d .lake/packages/mathlib/.git ']'
++ git -C .lake/packages/mathlib rev-parse HEAD
+c44e0c8ee63ca166450922a373c7409c5d26b00b
+++ git -C .lake/packages/mathlib rev-parse HEAD
++ test c44e0c8ee63ca166450922a373c7409c5d26b00b = c44e0c8ee63ca166450922a373c7409c5d26b00b
++ lake build
+✔ [2081/2089] Built BryantTupper
+✔ [2082/2089] Built BryantTupper.Overlap
+✔ [2083/2089] Built BryantTupper.Tree
+✔ [2084/2089] Built BryantTupper.Diameter
+✔ [2085/2089] Built BryantTupper.Pullback
+✔ [2086/2089] Built BryantTupper.Steiner
+✔ [2087/2089] Built BryantTupper.FourSites
+✔ [2088/2089] Built BryantTupper.All
+Build completed successfully.
++ lake env lean Audit.lean
+structure BryantTupper.PseudoDiversity.{u_1} (X : Type u_1) : Type u_1
+number of parameters: 1
+fields:
+  BryantTupper.PseudoDiversity.δ : Finset X → ℝ
+  BryantTupper.PseudoDiversity.nonneg : ∀ (A : Finset X), 0 ≤ self.δ A
+  BryantTupper.PseudoDiversity.small : ∀ (A : Finset X), A.card ≤ 1 → self.δ A = 0
+  BryantTupper.PseudoDiversity.bridge : ∀ (A B C : Finset X),
+      B.Nonempty → self.δ (A ∪ C) ≤ self.δ (A ∪ B) + self.δ (B ∪ C)
+constructor:
+  BryantTupper.PseudoDiversity.mk.{u_1} {X : Type u_1} (δ : Finset X → ℝ) (nonneg : ∀ (A : Finset X), 0 ≤ δ A)
+    (small : ∀ (A : Finset X), A.card ≤ 1 → δ A = 0)
+    (bridge : ∀ (A B C : Finset X), B.Nonempty → δ (A ∪ C) ≤ δ (A ∪ B) + δ (B ∪ C)) : PseudoDiversity X
+def BryantTupper.PseudoDiversity.Separated.{u_1} : {X : Type u_1} → PseudoDiversity X → Prop :=
+fun {X} D => ∀ (A : Finset X), D.δ A = 0 → A.card ≤ 1
+def BryantTupper.PseudoDiversity.IntersectingSubmodular.{u_1} : {X : Type u_1} → PseudoDiversity X → Prop :=
+fun {X} D => ∀ (A B : Finset X), (A ∩ B).Nonempty → D.δ (A ∪ B) + D.δ (A ∩ B) ≤ D.δ A + D.δ B
+BryantTupper.PseudoDiversity.insert_convexHull.{u_2} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (P : PseudoDiversity E) (hs : P.IntersectingSubmodular) (hd : ∀ (x y : E), P.pair x y = dist x y) (S : Finset E)
+  (hne : S.Nonempty) {z : E} (hz : z ∈ (convexHull ℝ) ↑S) : P.δ (insert z S) = P.δ S
+BryantTupper.PseudoDiversity.eq_of_convexHull_eq.{u_2} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (P : PseudoDiversity E) (hs : P.IntersectingSubmodular) (hd : ∀ (x y : E), P.pair x y = dist x y) {S T : Finset E}
+  (he : (convexHull ℝ) ↑S = (convexHull ℝ) ↑T) : P.δ S = P.δ T
+BryantTupper.PseudoDiversity.eq_of_convexHull_eq_on.{u_2} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (P : PseudoDiversity E) (hs : P.IntersectingSubmodular) {C : Set E} (hc : Convex ℝ C)
+  (hd : ∀ x ∈ C, ∀ y ∈ C, P.pair x y = dist x y) {S T : Finset E} (hSC : ↑S ⊆ C) (hTC : ↑T ⊆ C)
+  (he : (convexHull ℝ) ↑S = (convexHull ℝ) ↑T) : P.δ S = P.δ T
+BryantTupper.PseudoDiversity.le_tree.{u_1} {X : Type u_1} (D : PseudoDiversity X) {w : X → X → ℝ}
+  (hw : ∀ (x y : X), D.pair x y ≤ w x y) {S V : Finset X} {a : ℝ} (h : S ⊆ V) (t : BryantTupper.Tree w V a) : D.δ S ≤ a
+BryantTupper.PseudoDiversity.theorem_four.{u_1} {X : Type u_1} (D : PseudoDiversity X) (S : Finset X) :
+  D.diam S ≤ D.δ S ∧ D.δ S ≤ D.steiner S ∧ D.steiner S ≤ ↑(S.card - 1) * D.diam S
+BryantTupper.FourSites.euclidean (x y : FourSites.Site) :
+  FourSites.model.pair x y = dist (FourSites.point x) (FourSites.point y)
+BryantTupper.FourSites.proper_diameter {A : Finset FourSites.Site} (ha : A ≠ Finset.univ) :
+  FourSites.model.δ A = Metric.diam (FourSites.point '' ↑A)
+BryantTupper.FourSites.equal_hulls :
+  (convexHull ℝ) (FourSites.point '' ↑(insert FourSites.Site.Z FourSites.base)) =
+    (convexHull ℝ) (FourSites.point '' ↑FourSites.base)
+BryantTupper.FourSites.values :
+  FourSites.model.δ FourSites.base = 6 ∧ FourSites.model.δ (insert FourSites.Site.Z FourSites.base) = 7
+BryantTupper.FourSites.not_submodular : ¬FourSites.model.IntersectingSubmodular
+'BryantTupper.PseudoDiversity.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.PseudoDiversity.pair_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.PseudoDiversity.pair_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.PseudoDiversity.toPseudoMetricSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.PseudoDiversity.toMetricSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.PseudoDiversity.insert_convexHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.PseudoDiversity.eq_of_convexHull_eq_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.PseudoDiversity.eq_of_convexHull_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.PseudoDiversity.ofIntersecting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.diameter_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.diameter_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.PseudoDiversity.le_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.PseudoDiversity.theorem_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.PseudoDiversity.steinerDiversity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.PseudoDiversity.steiner_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.FourSites.zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.FourSites.table_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.FourSites.table_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.FourSites.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.FourSites.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.FourSites.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.FourSites.euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.FourSites.proper_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.FourSites.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.FourSites.equal_hulls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.FourSites.values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.FourSites.not_submodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BryantTupper.PseudoDiversity.pullback_intersecting' depends on axioms: [propext, Classical.choice, Quot.sound]
++ mkdir -p .local
++ lake env lean scripts/StandaloneAPI.lean
++ python3 scripts/compatibility.py standalone .local/standalone-interface.log
+standalone: 127 frozen signatures and axiom lists preserved (0 other exported names)

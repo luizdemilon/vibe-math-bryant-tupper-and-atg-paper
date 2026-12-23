@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bryant–Tupper diversities in Lean 4 · Reading edition</title><style>
+*{box-sizing:border-box}
+html{scroll-padding-top:4.5rem}
+body{margin:auto;color:#1c2b35;background:#fcfbf6;font:18px/1.54 Georgia,serif}
+main,header,footer,nav{width:min(95%,1460px);margin:auto}
+a{color:#085d62;text-underline-offset:.19em;text-decoration-thickness:1px}
+a:hover{color:#a34429}
+header{padding:3.5rem 0 1rem}
+h1,h2,p{margin:0 0 .6em}
+h1,h2{font-weight:400;line-height:1.09;letter-spacing:-.028em}
+h1{font-size:clamp(2.3rem,5vw,4.6rem);margin:.3em 0}
+h2{font-size:clamp(1.8rem,3vw,2.6rem);margin:.27em 0 .36em}
+header p,footer p{max-width:76ch}
+small,nav,.meta,aside a{font:600 .78rem/1.6 -apple-system,BlinkMacSystemFont,sans-serif}
+small,aside a{color:#964329;letter-spacing:.08em;text-transform:uppercase}
+nav{position:sticky;top:0;background:#fcfbf6;border-block:1px solid #b5c7c6;white-space:nowrap;
+overflow-x:auto;padding:.83rem .1rem;z-index:1}
+nav a{display:inline-block;margin-right:1.35rem;text-decoration:none}
+section{padding:3rem 0 1rem}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;padding-bottom:1em;color:#526479}
+article{display:grid;grid-template-columns:32% minmax(0,1fr);gap:2.4%;padding:1rem 0;border-top:1px solid #d5deda}
+article:target{background:#fff1c9;box-shadow:0 0 0 .4rem #fff1c9}
+aside p{font-size:1.06rem;margin-top:.34rem}
+pre{font:14px/1.6 "SFMono-Regular",Menlo,Consolas,monospace;background:#eef3ef;border-radius:.2rem;
+color:#183b3e;margin:0;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+footer{border-top:1px solid #b5c7c6;padding:2rem 0 4rem}
+@media(max-width:980px){article{display:block}aside p{max-width:76ch}pre{margin-top:.6rem;font-size:13px}}
+@media print{nav{display:none}article{display:block;break-inside:avoid}pre{font-size:9pt}section{break-before:page}}
+</style></head>
+<body id="top"><header><small>Mathematical commentary &nbsp; / &nbsp; Lean 4</small>
+<h1>Bryant–Tupper diversities</h1>
+<p>In <a href="https://github.com/mathcommunity/oai-math-revised/issues/99">issue 99</a>, Paul Tupper traced properties of tensor prices back to
+<a href="https://arxiv.org/pdf/1312.5408v3#page=3">diversity theory</a>. How much follows from the cost of each pair?
+Start with <a href="#Basics">the axioms</a>, follow the bounds through <a href="#Steiner">Theorem 4</a>,
+then test what happens when we <a href="#FourSites">insert a midpoint</a>.</p>
+<p>The notes identify steps supplied here. Line numbers refer to the original Lean source.
+Each file link opens the version with inline comments.</p>
+</header><nav aria-label="Proofs"><a href="#top">↑</a><a href="#Basics" title="D1, D2 and the induced distance">01 · Basics</a><a href="#Overlap" title="Recovering the bridge inequality">02 · Overlap</a><a href="#Diameter" title="The diameter bound">03 · Diameter</a><a href="#Trees" title="Paying for one edge at a time">04 · Trees</a><a href="#Steiner" title="Which trees count?">05 · Steiner</a><a href="#FourSites" title="A midpoint that raises the price">06 · Four sites</a><a href="#Hulls" title="Why free insertions form a convex set">07 · Hulls</a><a href="#Pullback" title="When two labels occupy one site">08 · Pullback</a><a href="#Adapter" title="From diagonal prices to a diversity">09 · Adapter</a><a href="#Library" title="The standalone library">10 · Library</a><a href="#Audit" title="Assumptions of the general results">11 · Audit</a><a href="#AdapterAudit" title="Assumptions of the application">12 · Adapter audit</a></nav>
+<main><section id="Basics"><small>01 / 12</small><h2>D1, D2 and the induced distance</h2><div class="meta"><a href="BryantTupper.lean">BryantTupper.lean · annotated Lean</a><span><a href="https://arxiv.org/pdf/1312.5408v3#page=3">§2 · p. 3</a></span></div><article id="Basics-1"><aside><a href="#Basics-1">L1–13</a><p>Imports and file setup.</p></aside><pre><code>import Mathlib.Analysis.Normed.Affine.Convex
+import Mathlib.Data.Finset.Interval
+
+/-! # Pseudodiversities and convex hulls
+
+We use the relaxed form of D1 from Bryant and Tupper, §2. The bridge
+inequality D2 gives monotonicity, an induced pseudometric and subadditivity
+on overlaps. Separation upgrades the pseudometric to a metric.
+
+Under intersecting submodularity, points that cost nothing to insert
+continue to cost nothing on larger configurations. On an isometric convex
+patch those points form a convex set, which gives the hull theorem. -/
+
+</code></pre></article><article id="Basics-14"><aside><a href="#Basics-14">L14–17</a><p>Bryant and Tupper, Diversities and the Geometry of Hypergraphs, §2, p. 3. Read the two paragraphs together. The authors first state D1 with separation and then allow zero on larger sets. <a href="https://arxiv.org/pdf/1312.5408v3#page=3">Source</a></p></aside><pre><code>noncomputable section
+open scoped Classical
+namespace BryantTupper
+
+</code></pre></article><article id="Basics-18"><aside><a href="#Basics-18">L18–19</a><p>The ground type X is arbitrary. A Finset forgets order and repeated labels. Quantifying over all Finsets also tests the empty configuration.</p></aside><pre><code>structure PseudoDiversity (X : Type*) where
+  δ : Finset X → ℝ
+</code></pre></article><article id="Basics-20"><aside><a href="#Basics-20">L20–21</a><p>The fields nonneg and small are relaxed D1. Allowing a zero on a larger set matters when a map sends two labels to one site.</p></aside><pre><code>  nonneg : ∀ A, 0 ≤ δ A
+  small : ∀ A : Finset X, A.card ≤ 1 → δ A = 0
+</code></pre></article><article id="Basics-22"><aside><a href="#Basics-22">L22–26</a><p>This is D2. A and C may be empty. The witness of B.Nonempty will do real work in the triangle and overlap arguments.</p></aside><pre><code>  bridge : ∀ A B C : Finset X, B.Nonempty → δ (A ∪ C) ≤ δ (A ∪ B) + δ (B ∪ C)
+
+namespace PseudoDiversity
+variable {X : Type*} (D : PseudoDiversity X)
+
+</code></pre></article><article id="Basics-27"><aside><a href="#Basics-27">L27–28</a><p>Adding this converse to small recovers strict D1. We keep it separate to see exactly where the proofs need it.</p></aside><pre><code>def Separated : Prop := ∀ A, D.δ A = 0 → A.card ≤ 1
+
+</code></pre></article><article id="Basics-29"><aside><a href="#Basics-29">L29–32</a><p>The paper reads a distance from a two-point set. When x = y the pair collapses to a singleton, so the diagonal value follows from small.</p></aside><pre><code>def pair (x y : X) := D.δ {x,y}
+
+theorem one (x : X) : D.δ {x} = 0 := D.small _ (by simp)
+
+</code></pre></article><article id="Basics-33"><aside><a href="#Basics-33">L33–35</a><p>The paper states monotonicity in §2. Here is the missing step. Use the empty left set, the one-point bridge {x} and the outer set A. D2 gives δ(A) ≤ δ({x}) + δ({x} ∪ A).</p></aside><pre><code>theorem insert_le (A : Finset X) (x : X) : D.δ A ≤ D.δ (insert x A) := by
+  simpa [D.one] using D.bridge ∅ {x} A (by simp)
+
+</code></pre></article><article id="Basics-36"><aside><a href="#Basics-36">L36–38</a><p>Mathlib iterates the one-point inequality over the finite difference of nested sets. This packages the finite induction.</p></aside><pre><code>theorem mono : Monotone D.δ :=
+  Finset.monotone_iff_forall_le_insert.mpr fun A x _ =&gt; D.insert_le A x
+
+</code></pre></article><article id="Basics-39"><aside><a href="#Basics-39">L39–42</a><p>Nonnegativity comes from D1, symmetry from forgetting order. No metric on X has been assumed.</p></aside><pre><code>theorem pair_nonneg (x y : X) : 0 ≤ D.pair x y := D.nonneg _
+theorem pair_self (x : X) : D.pair x x = 0 := by simp [pair, D.one]
+theorem pair_symm (x y : X) : D.pair x y = D.pair y x :=
+  congrArg D.δ (Finset.pair_comm x y)
+</code></pre></article><article id="Basics-43"><aside><a href="#Basics-43">L43–46</a><p>Use {y} as bridge between {x} and {z}. All three terms of D2 are now values on pairs, exactly the metric triangle inequality.</p></aside><pre><code>theorem pair_triangle (x y z : X) :
+    D.pair x z ≤ D.pair x y + D.pair y z := by
+  simpa [pair] using D.bridge {x} {y} {z} (by simp)
+
+</code></pre></article><article id="Basics-47"><aside><a href="#Basics-47">L47–54</a><p>Separation enters for the first time here. If the pair has zero cost, it contains at most one element, so both of its named elements coincide.</p></aside><pre><code>theorem pair_eq_zero_iff (hs : D.Separated) (x y : X) :
+    D.pair x y = 0 ↔ x = y := by
+  constructor
+  · intro h
+    exact Finset.card_le_one_iff.mp (hs {x,y} h) (by simp) (by simp)
+  · rintro rfl
+    exact D.pair_self x
+
+</code></pre></article><article id="Basics-55"><aside><a href="#Basics-55">L55–61</a><p>Package the four distance laws locally. Two diversities on X can induce different distances, so no global instance is installed.</p></aside><pre><code>/-- Use locally with `letI`. Different diversities can coexist on one type. -/
+abbrev toPseudoMetricSpace : PseudoMetricSpace X where
+  dist := D.pair
+  dist_self := D.pair_self
+  dist_comm := D.pair_symm
+  dist_triangle := D.pair_triangle
+
+</code></pre></article><article id="Basics-62"><aside><a href="#Basics-62">L62–65</a><p>To obtain a metric, add precisely the implication from zero distance to equality just proved above.</p></aside><pre><code>abbrev toMetricSpace (hs : D.Separated) : MetricSpace X where
+  toPseudoMetricSpace := D.toPseudoMetricSpace
+  eq_of_dist_eq_zero := (D.pair_eq_zero_iff hs _ _).mp
+
+</code></pre></article><article id="Basics-66"><aside><a href="#Basics-66">L66–72</a><p>Take x from the intersection. In D2 the bridge {x} enlarges neither set. This gives subadditivity on overlapping sets, which also pays for a single tree edge.</p></aside><pre><code>theorem overlap (A B : Finset X) (x : X) (hx : x ∈ A) (hy : x ∈ B) :
+    D.δ (A ∪ B) ≤ D.δ A + D.δ B := by
+  simpa only [Finset.union_eq_left.mpr (Finset.singleton_subset_iff.mpr hx),
+    Finset.union_eq_right.mpr (Finset.singleton_subset_iff.mpr hy)]
+    using D.bridge A {x} B (by simp)
+
+-- The lower half of Theorem 4, pointwise.
+</code></pre></article><article id="Basics-73"><aside><a href="#Basics-73">L73–76</a><p>A pair contained in S gives a lower bound for δ(S). This observation underlies the first comparison in Theorem 4.</p></aside><pre><code>theorem pair_le (S : Finset X) {x y : X} (hx : x ∈ S) (hy : y ∈ S) :
+    D.pair x y ≤ D.δ S :=
+  D.mono (Finset.insert_subset_iff.mpr ⟨hx, Finset.singleton_subset_iff.mpr hy⟩)
+
+</code></pre></article></section><section id="Overlap"><small>02 / 12</small><h2>Recovering the bridge inequality</h2><div class="meta"><a href="BryantTupper/Overlap.lean">BryantTupper/Overlap.lean · annotated Lean</a><span><a href="https://github.com/mathcommunity/oai-math-revised/issues/99">Issue 99 · point 1</a></span></div><article id="Overlap-1"><aside><a href="#Overlap-1">L1–2</a><p>Imports and file setup.</p></aside><pre><code>import BryantTupper
+
+</code></pre></article><article id="Overlap-3"><aside><a href="#Overlap-3">L3–8</a><p>A converse to the overlap calculation in our formalization of §2. It is useful when the available hypotheses about prices or tree lengths are easier to state on intersecting sets.</p></aside><pre><code>noncomputable section
+open scoped Classical
+namespace BryantTupper.PseudoDiversity
+
+variable {X : Type*}
+
+</code></pre></article><article id="Overlap-9"><aside><a href="#Overlap-9">L9–12</a><p>To recover D2, replace the two outer sets by A ∪ B and B ∪ C. They necessarily intersect because the bridge B is nonempty.</p></aside><pre><code>/-- To prove D2 it suffices to have monotonicity and subadditivity on overlaps. -/
+theorem bridge_of_overlap {f : Finset X → ℝ} (hm : Monotone f)
+    (hu : ∀ A B : Finset X, (A ∩ B).Nonempty → f (A ∪ B) ≤ f A + f B)
+    (A B C : Finset X) (hb : B.Nonempty) : f (A ∪ C) ≤ f (A ∪ B) + f (B ∪ C) := by
+</code></pre></article><article id="Overlap-13"><aside><a href="#Overlap-13">L13–14</a><p>The entire bridge sits in the intersection. The proof needs no distinguished element of the ground type.</p></aside><pre><code>  have hi : B ⊆ (A ∪ B) ∩ (B ∪ C) :=
+    Finset.subset_inter Finset.subset_union_right Finset.subset_union_left
+</code></pre></article><article id="Overlap-15"><aside><a href="#Overlap-15">L15–17</a><p>First enlarge A ∪ C to the union of those two sets by monotonicity. Then use the overlap bound. Its right side already has the two terms of D2.</p></aside><pre><code>  exact (hm (Finset.union_subset_union Finset.subset_union_left Finset.subset_union_right)).trans
+    (hu _ _ (hb.mono hi))
+
+</code></pre></article><article id="Overlap-18"><aside><a href="#Overlap-18">L18–24</a><p>This constructor accepts a stronger price law. Monotonicity is supplied explicitly here, so using it to derive D2 does not invoke the conclusion circularly.</p></aside><pre><code>/-- A constructor suited to prices. The intersection term pays for D2. -/
+def ofIntersecting (f : Finset X → ℝ) (hn : ∀ A, 0 ≤ f A)
+    (he : f ∅ = 0) (ho : ∀ x, f {x} = 0) (hm : Monotone f)
+    (hs : ∀ A B : Finset X, (A ∩ B).Nonempty →
+      f (A ∪ B) + f (A ∩ B) ≤ f A + f B) : PseudoDiversity X where
+  δ := f
+  nonneg := hn
+</code></pre></article><article id="Overlap-25"><aside><a href="#Overlap-25">L25–30</a><p>Zero on the empty set and on singletons gives small. In the nonempty case the cardinality bound puts every element into the chosen singleton.</p></aside><pre><code>  small A h := by
+    rcases A.eq_empty_or_nonempty with rfl | ⟨x, hx⟩
+    · exact he
+    have sub : A ⊆ {x} := fun _ hy =&gt;
+      Finset.mem_singleton.mpr (Finset.card_le_one_iff.mp h hy hx)
+    exact le_antisymm ((hm sub).trans (ho x).le) (hn A)
+</code></pre></article><article id="Overlap-31"><aside><a href="#Overlap-31">L31–34</a><p>The intersection term is nonnegative. Dropping it gives precisely the overlap estimate consumed by the preceding lemma.</p></aside><pre><code>  bridge := bridge_of_overlap hm fun A B h =&gt;
+    (le_add_of_nonneg_right (hn (A ∩ B))).trans (hs A B h)
+
+end BryantTupper.PseudoDiversity
+</code></pre></article></section><section id="Diameter"><small>03 / 12</small><h2>The diameter bound</h2><div class="meta"><a href="BryantTupper/Diameter.lean">BryantTupper/Diameter.lean · annotated Lean</a><span><a href="https://arxiv.org/pdf/1312.5408v3#page=4">§2.1 · p. 4</a></span></div><article id="Diameter-1"><aside><a href="#Diameter-1">L1–9</a><p>Imports and file setup.</p></aside><pre><code>import BryantTupper.Overlap
+import Mathlib.Topology.MetricSpace.Bounded
+
+/-! # The diameter bound
+
+On a pseudometric space, diameter satisfies D2 by gluing at a common
+point. Applied to the pair distances of a diversity, this gives the
+lower bound in Bryant and Tupper, Theorem 4. -/
+
+</code></pre></article><article id="Diameter-10"><aside><a href="#Diameter-10">L10–13</a><p>The paper&#x27;s first example in §2.1, p. 4, measures the largest distance between two members. Mathlib&#x27;s diameter also handles the empty set. <a href="https://arxiv.org/pdf/1312.5408v3#page=4">Source</a></p></aside><pre><code>noncomputable section
+open scoped Classical
+namespace BryantTupper
+
+</code></pre></article><article id="Diameter-14"><aside><a href="#Diameter-14">L14–17</a><p>Start from a pseudometric. The construction works even when distinct points have distance zero.</p></aside><pre><code>/-- Diameter diversity, with zero for the empty set, on any pseudometric space. -/
+def diameter (X : Type*) [PseudoMetricSpace X] : PseudoDiversity X where
+  δ A := Metric.diam (A : Set X)
+  nonneg _ := Metric.diam_nonneg
+</code></pre></article><article id="Diameter-18"><aside><a href="#Diameter-18">L18</a><p>A finite set with at most one member has zero diameter. This is the small-set clause in D1.</p></aside><pre><code>  small _ h := Metric.diam_subsingleton (fun _ hx _ hy =&gt; Finset.card_le_one_iff.mp h hx hy)
+</code></pre></article><article id="Diameter-19"><aside><a href="#Diameter-19">L19–23</a><p>Use the overlap form of D2. Finite subsets are bounded, which justifies monotonicity for mathlib&#x27;s real-valued diameter.</p></aside><pre><code>  bridge := PseudoDiversity.bridge_of_overlap
+    (fun _ B h =&gt; Metric.diam_mono (Finset.coe_subset.mpr h) B.finite_toSet.isBounded)
+    (by
+      intro A B h
+      rw [Finset.coe_union]
+</code></pre></article><article id="Diameter-24"><aside><a href="#Diameter-24">L24–27</a><p>The common point joins the two parts. A cross distance is at most the distance to that point plus the distance from it.</p></aside><pre><code>      exact Metric.diam_union' (by rwa [← Finset.coe_inter, Finset.coe_nonempty]))
+
+variable {X : Type*}
+
+</code></pre></article><article id="Diameter-28"><aside><a href="#Diameter-28">L28–31</a><p>On a pair, the largest distance is the given distance. Thus this construction recovers the starting pseudometric.</p></aside><pre><code>theorem diameter_pair [PseudoMetricSpace X] (x y : X) :
+    (diameter X).pair x y = dist x y := by
+  simp [diameter, PseudoDiversity.pair, Metric.diam_pair]
+
+</code></pre></article><article id="Diameter-32"><aside><a href="#Diameter-32">L32–38</a><p>In a metric space, zero diameter forces any two members to agree. This recovers the converse direction of strict D1.</p></aside><pre><code>theorem diameter_separated [MetricSpace X] : (diameter X).Separated := by
+  intro A h
+  refine Finset.card_le_one_iff.mpr fun {x y} hx hy =&gt; dist_le_zero.mp ?_
+  simpa only [diameter_pair, h] using (diameter X).pair_le A hx hy
+
+namespace PseudoDiversity
+
+</code></pre></article><article id="Diameter-39"><aside><a href="#Diameter-39">L39–43</a><p>Reverse the perspective for Theorem 4. Begin with D and use the pseudometric it induces. Keep this choice local to avoid changing unrelated distances.</p></aside><pre><code>/-- The diameter in the induced pseudometric. No instance escapes this definition. -/
+def diam (D : PseudoDiversity X) (S : Finset X) : ℝ :=
+  let _ := D.toPseudoMetricSpace
+  (diameter X).δ S
+
+</code></pre></article><article id="Diameter-44"><aside><a href="#Diameter-44">L44–48</a><p>Theorem 4, first inequality. Each pair in S costs at most δ(S). Taking the diameter yields the same upper bound, even if S is empty. <a href="https://arxiv.org/pdf/1312.5408v3#page=6">Source</a></p></aside><pre><code>theorem diam_le (D : PseudoDiversity X) (S : Finset X) : D.diam S ≤ D.δ S := by
+  let _ := D.toPseudoMetricSpace
+  exact Metric.diam_le_of_forall_dist_le (s := (S : Set X)) (D.nonneg S)
+    (fun _ hx _ hy =&gt; D.pair_le S hx hy)
+
+</code></pre></article><article id="Diameter-49"><aside><a href="#Diameter-49">L49–55</a><p>The converse comparison for an individual pair will bound each edge of a star by a single diameter.</p></aside><pre><code>theorem pair_le_diam (D : PseudoDiversity X) (S : Finset X) {x y : X}
+    (hx : x ∈ S) (hy : y ∈ S) : D.pair x y ≤ D.diam S := by
+  let _ := D.toPseudoMetricSpace
+  exact Metric.dist_le_diam_of_mem S.finite_toSet.isBounded hx hy
+
+end PseudoDiversity
+end BryantTupper
+</code></pre></article></section><section id="Trees"><small>04 / 12</small><h2>Paying for one edge at a time</h2><div class="meta"><a href="BryantTupper/Tree.lean">BryantTupper/Tree.lean · annotated Lean</a><span><a href="https://arxiv.org/pdf/1312.5408v3#page=6">Theorems 3–4 · p. 6</a></span></div><article id="Trees-1"><aside><a href="#Trees-1">L1–5</a><p>Imports and file setup.</p></aside><pre><code>import BryantTupper
+
+/-! Finite weighted trees by successive leaf attachment.
+The vertex set and total weight are indices. An attachment adds exactly one
+fresh vertex, so it cannot create a cycle. The empty tree is permitted. -/
+</code></pre></article><article id="Trees-6"><aside><a href="#Trees-6">L6–11</a><p>The paper&#x27;s Theorem 3 treats weighted hypergraphs. This file proves the tree estimate needed for Theorem 4 directly, using one edge at a time. <a href="https://arxiv.org/pdf/1312.5408v3#page=6">Source</a></p></aside><pre><code>noncomputable section
+open scoped Classical
+namespace BryantTupper
+
+variable {X : Type*}
+
+</code></pre></article><article id="Trees-12"><aside><a href="#Trees-12">L12–20</a><p>Our representation records the vertices and the total weight in the type. The root pays nothing. A fresh leaf prevents a cycle and adds exactly one charge.</p></aside><pre><code>/-- The edge from parent x to new leaf y costs w x y. -/
+inductive Tree (w : X → X → ℝ) : Finset X → ℝ → Prop
+  | empty : Tree w ∅ 0
+  | root (x : X) : Tree w {x} 0
+  | grow {V : Finset X} {a : ℝ} (t : Tree w V a)
+      {x y : X} (hx : x ∈ V) (hy : y ∉ V) : Tree w (insert y V) (a + w x y)
+
+namespace PseudoDiversity
+
+</code></pre></article><article id="Trees-21"><aside><a href="#Trees-21">L21–25</a><p>The terminals S can be a proper subset of the vertices V. The weight of an edge may exceed the induced pair distance. These two freedoms make the estimate useful for every Steiner competitor.</p></aside><pre><code>/-- Any edge weights dominating the induced distances bound the diversity
+of all terminals covered by the tree. -/
+theorem le_tree (D : PseudoDiversity X) {w : X → X → ℝ}
+    (hw : ∀ x y, D.pair x y ≤ w x y)
+    {S V : Finset X} {a : ℝ} (h : S ⊆ V) (t : Tree w V a) : D.δ S ≤ a := by
+</code></pre></article><article id="Trees-26"><aside><a href="#Trees-26">L26–27</a><p>First enlarge the terminal set to all vertices by monotonicity. This removes S from the induction.</p></aside><pre><code>  apply (D.mono h).trans
+  clear h
+</code></pre></article><article id="Trees-28"><aside><a href="#Trees-28">L28–30</a><p>An empty tree or a root alone costs zero, which agrees with relaxed D1.</p></aside><pre><code>  induction t with
+  | empty =&gt; exact (D.small _ (by simp)).le
+  | root x =&gt; exact (D.one x).le
+</code></pre></article><article id="Trees-31"><aside><a href="#Trees-31">L31–34</a><p>Suppose the last edge attaches y to x. The old vertex set intersects the pair {x,y} at x.</p></aside><pre><code>  | @grow V a _ x y hx _ ih =&gt;
+    calc
+      D.δ (insert y V) ≤ D.δ (V ∪ {x,y}) :=
+        D.mono (Finset.insert_subset_iff.mpr ⟨by simp, Finset.subset_union_left⟩)
+</code></pre></article><article id="Trees-35"><aside><a href="#Trees-35">L35–37</a><p>Apply overlap subadditivity, which was proved from D2. The induction hypothesis pays for the old vertices and the edge hypothesis pays for the new pair.</p></aside><pre><code>      _ ≤ D.δ V + D.pair x y := D.overlap V {x,y} x hx (by simp)
+      _ ≤ a + w x y := add_le_add ih (hw x y)
+
+</code></pre></article><article id="Trees-38"><aside><a href="#Trees-38">L38–41</a><p>For the final bound in Theorem 4 we use a star instead of ordering the points along a path. Here S is the set of leaves, with the center r kept separate.</p></aside><pre><code>/-- An explicit star, used for the cardinality estimate and existence. -/
+theorem star (D : PseudoDiversity X) (r : X) (S : Finset X) (hr : r ∉ S)
+    {M : ℝ} (h : ∀ y ∈ S, D.pair r y ≤ M) :
+    ∃ a, Tree D.pair (insert r S) a ∧ a ≤ (S.card : ℝ) * M := by
+</code></pre></article><article id="Trees-42"><aside><a href="#Trees-42">L42–46</a><p>Induct on the leaves. At each step the smaller star still satisfies the same edge bound M.</p></aside><pre><code>  induction S using Finset.induction_on with
+  | empty =&gt; exact ⟨0, Tree.root r, by simp⟩
+  | @insert y S hy ih =&gt;
+    obtain ⟨a, t, ha⟩ := ih (fun hr' =&gt; hr (Finset.mem_insert_of_mem hr'))
+      (fun z hz =&gt; h z (Finset.mem_insert_of_mem hz))
+</code></pre></article><article id="Trees-47"><aside><a href="#Trees-47">L47–51</a><p>The next leaf is distinct from the center and absent from the smaller leaf set. Both facts are required by grow.</p></aside><pre><code>    have hne : y ≠ r := by rintro rfl; exact hr (Finset.mem_insert_self _ _)
+    have hcard : (insert y S).card = S.card + 1 := by
+      simp [hy]
+    rw [Finset.insert_comm r y, hcard, Nat.cast_add,
+      Nat.cast_one, add_mul, one_mul]
+</code></pre></article><article id="Trees-52"><aside><a href="#Trees-52">L52–56</a><p>One new leaf costs at most M. This gives the product of the number of leaves and the common bound.</p></aside><pre><code>    exact ⟨_, t.grow (Finset.mem_insert_self r S) (y := y) (by simp [hy, hne]),
+      add_le_add ha (h y (Finset.mem_insert_self _ _))⟩
+
+end PseudoDiversity
+end BryantTupper
+</code></pre></article></section><section id="Steiner"><small>05 / 12</small><h2>Which trees count?</h2><div class="meta"><a href="BryantTupper/Steiner.lean">BryantTupper/Steiner.lean · annotated Lean</a><span><a href="https://arxiv.org/pdf/1312.5408v3#page=6">Theorem 4 · p. 6</a></span></div><article id="Steiner-1"><aside><a href="#Steiner-1">L1–11</a><p>Imports and file setup.</p></aside><pre><code>import BryantTupper.Diameter
+import BryantTupper.Tree
+import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
+
+/-! # Steiner length
+
+Trees may use any finite set of extra vertices in `X`, even when `X` is
+infinite. A star supplies a finite upper bound. The tree inequality gives
+a uniform lower bound. To check D2, merge two trees and take the infimum
+over their costs. None of these arguments requires a minimizing tree. -/
+noncomputable section
+</code></pre></article><article id="Steiner-12"><aside><a href="#Steiner-12">L12–15</a><p>Compare §2.1, example 5, with Theorem 4 on p. 6. The paper speaks of a minimum. We prove the comparison for an infimum, without assuming an optimal tree exists. <a href="https://arxiv.org/pdf/1312.5408v3#page=6">Source</a></p></aside><pre><code>open scoped Classical
+namespace BryantTupper.PseudoDiversity
+variable {X : Type*} (D : PseudoDiversity X)
+
+</code></pre></article><article id="Steiner-16"><aside><a href="#Steiner-16">L16–18</a><p>The inclusion S ⊆ V allows extra vertices. Each is a point of the same X. A realization of X in a larger space does not make other points of that space eligible.</p></aside><pre><code>/-- Costs of all trees covering S, with edge weights given by the induced distance. -/
+def costs (S : Finset X) : Set ℝ := {a | ∃ V, S ⊆ V ∧ Tree D.pair V a}
+
+</code></pre></article><article id="Steiner-19"><aside><a href="#Steiner-19">L19–20</a><p>The costs form a set of real numbers. To use its infimum as a genuine lower envelope we must exhibit a competitor and a lower bound.</p></aside><pre><code>def steiner (S : Finset X) : ℝ := sInf (D.costs S)
+
+</code></pre></article><article id="Steiner-21"><aside><a href="#Steiner-21">L21–23</a><p>Choose one terminal r as center and remove it from the leaves. Each edge of the star costs at most the diameter of S.</p></aside><pre><code>theorem star_cost (S : Finset X) :
+    ∃ a ∈ D.costs S, a ≤ ((S.card - 1 : ℕ) : ℝ) * D.diam S := by
+  rcases S.eq_empty_or_nonempty with rfl | ⟨r, hr⟩
+</code></pre></article><article id="Steiner-24"><aside><a href="#Steiner-24">L24–30</a><p>The empty set needs its own competitor. For a nonempty set, erasing r leaves |S| − 1 elements. The subtraction takes place in ℕ.</p></aside><pre><code>  · exact ⟨0, ⟨∅, Finset.Subset.refl _, Tree.empty⟩, by simp⟩
+  obtain ⟨a, t, ha⟩ := D.star r (S.erase r) (by simp)
+    (fun _ hy =&gt; D.pair_le_diam S hr (Finset.mem_of_mem_erase hy))
+  rw [Finset.insert_erase hr] at t
+  rw [Finset.card_erase_of_mem hr] at ha
+  exact ⟨a, ⟨S, Finset.Subset.refl _, t⟩, ha⟩
+
+</code></pre></article><article id="Steiner-31"><aside><a href="#Steiner-31">L31–34</a><p>The star has a second role. It proves the set of costs is nonempty, including for a singleton.</p></aside><pre><code>theorem costs_nonempty (S : Finset X) : (D.costs S).Nonempty :=
+  let ⟨a, ha, _⟩ := D.star_cost S
+  ⟨a, ha⟩
+
+</code></pre></article><article id="Steiner-35"><aside><a href="#Steiner-35">L35–41</a><p>For any covering tree, apply the weighted-tree estimate with edge costs equal to induced distances. The old diversity value bounds all costs from below.</p></aside><pre><code>theorem le_cost (S : Finset X) {a : ℝ} (ha : a ∈ D.costs S) : D.δ S ≤ a := by
+  obtain ⟨_, h, t⟩ := ha
+  exact D.le_tree (fun _ _ =&gt; le_rfl) h t
+
+private theorem costs_bddBelow (S : Finset X) : BddBelow (D.costs S) :=
+  ⟨D.δ S, fun _ =&gt; D.le_cost S⟩
+
+</code></pre></article><article id="Steiner-42"><aside><a href="#Steiner-42">L42–44</a><p>Keep the two directions distinct. A specific competitor bounds the infimum from above. This step uses boundedness below.</p></aside><pre><code>theorem steiner_le_cost (S : Finset X) {a : ℝ} (ha : a ∈ D.costs S) : D.steiner S ≤ a :=
+  csInf_le (D.costs_bddBelow S) ha
+
+</code></pre></article><article id="Steiner-45"><aside><a href="#Steiner-45">L45–47</a><p>Theorem 4, middle inequality. A bound valid for every competitor passes to the infimum. This step uses nonemptiness.</p></aside><pre><code>theorem le_steiner (S : Finset X) : D.δ S ≤ D.steiner S :=
+  le_csInf (D.costs_nonempty S) (fun _ =&gt; D.le_cost S)
+
+</code></pre></article><article id="Steiner-48"><aside><a href="#Steiner-48">L48–52</a><p>Theorem 4, last inequality. The star is one admissible competitor. It need not minimize cost.</p></aside><pre><code>theorem steiner_le_card (S : Finset X) :
+    D.steiner S ≤ ((S.card - 1 : ℕ) : ℝ) * D.diam S :=
+  let ⟨_, ha, h⟩ := D.star_cost S
+  (D.steiner_le_cost S ha).trans h
+
+</code></pre></article><article id="Steiner-53"><aside><a href="#Steiner-53">L53–58</a><p>The three comparisons now follow from the diameter, tree and star estimates. None of them required separation.</p></aside><pre><code>/-- All three comparisons in Bryant and Tupper, Theorem 4. -/
+theorem theorem_four (S : Finset X) :
+    D.diam S ≤ D.δ S ∧ D.δ S ≤ D.steiner S ∧
+      D.steiner S ≤ ((S.card - 1 : ℕ) : ℝ) * D.diam S :=
+  ⟨D.diam_le S, D.le_steiner S, D.steiner_le_card S⟩
+
+</code></pre></article><article id="Steiner-59"><aside><a href="#Steiner-59">L59–64</a><p>It remains to show that the infimum itself defines a diversity. If S ⊆ T, every competitor for T also covers S. This reverses inclusion on the sets of costs.</p></aside><pre><code>theorem steiner_mono : Monotone D.steiner := by
+  intro S T h
+  apply csInf_le_csInf (D.costs_bddBelow S) (D.costs_nonempty T)
+  rintro a ⟨V, hV, t⟩
+  exact ⟨V, h.trans hV, t⟩
+
+</code></pre></article><article id="Steiner-65"><aside><a href="#Steiner-65">L65–73</a><p>When joining two trees a proposed leaf may already be present. Skipping that edge preserves coverage and can only reduce the charge.</p></aside><pre><code>-- If the new vertex already belongs to the tree, skip the edge.
+private theorem attach {V : Finset X} {a : ℝ} (t : Tree D.pair V a)
+    {x y : X} (hx : x ∈ V) :
+    ∃ c, Tree D.pair (insert y V) c ∧ c ≤ a + D.pair x y := by
+  by_cases hy : y ∈ V
+  · rw [Finset.insert_eq_of_mem hy]
+    exact ⟨a, t, le_add_of_nonneg_right (D.pair_nonneg _ _)⟩
+  exact ⟨_, t.grow hx hy, le_rfl⟩
+
+</code></pre></article><article id="Steiner-74"><aside><a href="#Steiner-74">L74–82</a><p>To combine competitors, choose a common vertex z. Induct on the construction of the second tree while allowing the first tree and z to change.</p></aside><pre><code>/-- Split at a chosen common point. If it is the new leaf, attach its
+parent to the first tree before the induction. Otherwise add the leaf last. -/
+theorem merge {U V : Finset X} {a b : ℝ} (t : Tree D.pair U a)
+    (s : Tree D.pair V b) (h : (U ∩ V).Nonempty) :
+    ∃ c, Tree D.pair (U ∪ V) c ∧ c ≤ a + b := by
+  obtain ⟨z, hz⟩ := h
+  obtain ⟨hu, hv⟩ := Finset.mem_inter.mp hz
+  clear hz
+  induction s generalizing U a z with
+</code></pre></article><article id="Steiner-83"><aside><a href="#Steiner-83">L83–87</a><p>The empty case contradicts the common vertex. If the second tree is a root alone, that root is already in the first tree.</p></aside><pre><code>  | empty =&gt; simp at hv
+  | root x =&gt;
+    obtain rfl := Finset.mem_singleton.mp hv
+    rw [Finset.union_eq_left.mpr (Finset.singleton_subset_iff.mpr hu)]
+    exact ⟨a, t, by simp⟩
+</code></pre></article><article id="Steiner-88"><aside><a href="#Steiner-88">L88–89</a><p>The new leaf y may be the only common vertex. Deleting it too soon would lose the hypothesis needed for the induction.</p></aside><pre><code>  | @grow V b s x y hx hy ih =&gt;
+    rcases Finset.mem_insert.mp hv with rfl | hz
+</code></pre></article><article id="Steiner-90"><aside><a href="#Steiner-90">L90–91</a><p>If y is the common vertex, attach its parent x to the first tree. The smaller second tree now meets the first one at x.</p></aside><pre><code>    · obtain ⟨d, td, hd⟩ := D.attach (y := x) t hu
+      obtain ⟨c, tc, hc⟩ := ih td x (Finset.mem_insert_self _ _) hx
+</code></pre></article><article id="Steiner-92"><aside><a href="#Steiner-92">L92–95</a><p>We traversed the edge in reverse. Symmetry of the induced distance gives the original edge charge.</p></aside><pre><code>      rw [D.pair_symm] at hd
+      rw [Finset.insert_union, Finset.insert_eq_of_mem (Finset.mem_union_right U hx)] at tc
+      rw [Finset.union_insert, Finset.insert_eq_of_mem (Finset.mem_union_left V hu)]
+      exact ⟨c, tc, by linarith⟩
+</code></pre></article><article id="Steiner-96"><aside><a href="#Steiner-96">L96–100</a><p>Otherwise z survives the deletion. Join the smaller trees first, then attach y. In either case the total cost is at most a + b.</p></aside><pre><code>    · obtain ⟨d, td, hd⟩ := ih t z hu hz
+      obtain ⟨c, tc, hc⟩ := D.attach (y := y) td (Finset.mem_union_right U hx)
+      rw [Finset.union_insert]
+      exact ⟨c, tc, by linarith⟩
+
+</code></pre></article><article id="Steiner-101"><aside><a href="#Steiner-101">L101–105</a><p>Lift this construction to infima. The two trees are chosen independently, so the possible sums form the pointwise sum of the two sets of costs.</p></aside><pre><code>open scoped Pointwise in
+theorem steiner_overlap (A B : Finset X) (h : (A ∩ B).Nonempty) :
+    D.steiner (A ∪ B) ≤ D.steiner A + D.steiner B := by
+  -- The independent choices of trees give the pointwise sum of the two cost sets.
+  unfold steiner
+</code></pre></article><article id="Steiner-106"><aside><a href="#Steiner-106">L106–109</a><p>The infimum of sums equals the sum of infima under the nonemptiness and boundedness hypotheses already established.</p></aside><pre><code>  rw [← csInf_add (D.costs_nonempty A) (D.costs_bddBelow A)
+    (D.costs_nonempty B) (D.costs_bddBelow B)]
+  apply le_csInf ((D.costs_nonempty A).add (D.costs_nonempty B))
+  rintro _ ⟨a, ⟨U, ha, ta⟩, b, ⟨V, hb, tb⟩, rfl⟩
+</code></pre></article><article id="Steiner-110"><aside><a href="#Steiner-110">L110–112</a><p>A terminal in both sets is also a vertex in both competitors. The merge lemma gives a competitor for the union with no larger cost than their sum.</p></aside><pre><code>  obtain ⟨c, tc, hc⟩ := D.merge ta tb (h.mono (Finset.inter_subset_inter ha hb))
+  exact (D.steiner_le_cost _ ⟨_, Finset.union_subset_union ha hb, tc⟩).trans hc
+
+</code></pre></article><article id="Steiner-113"><aside><a href="#Steiner-113">L113–120</a><p>Package the laws. Nonnegativity comes from the lower bound by δ. The cardinality estimate gives zero on the empty set and singletons. Overlap and monotonicity supply D2.</p></aside><pre><code>def steinerDiversity : PseudoDiversity X where
+  δ := D.steiner
+  nonneg S := (D.nonneg S).trans (D.le_steiner S)
+  small S h := by
+    refine le_antisymm ((D.steiner_le_card S).trans ?_) ((D.nonneg S).trans (D.le_steiner S))
+    simp [Nat.sub_eq_zero_of_le h]
+  bridge := bridge_of_overlap D.steiner_mono D.steiner_overlap
+
+</code></pre></article><article id="Steiner-121"><aside><a href="#Steiner-121">L121–127</a><p>The Steiner construction preserves the original pair distances. The lower bound holds for all finite sets. For the upper bound take the one-edge tree, skipping the edge if x = y.</p></aside><pre><code>theorem steiner_pair (x y : X) : D.steinerDiversity.pair x y = D.pair x y := by
+  apply le_antisymm _ (D.le_steiner {x,y})
+  obtain ⟨a, ta, ha⟩ := D.attach (y := y) (Tree.root x) (Finset.mem_singleton_self _)
+  rw [zero_add] at ha
+  exact (D.steiner_le_cost _ ⟨_, (Finset.pair_comm x y).le, ta⟩).trans ha
+
+end BryantTupper.PseudoDiversity
+</code></pre></article></section><section id="FourSites"><small>06 / 12</small><h2>A midpoint that raises the price</h2><div class="meta"><a href="BryantTupper/FourSites.lean">BryantTupper/FourSites.lean · annotated Lean</a><span>Project example</span></div><article id="FourSites-1"><aside><a href="#FourSites-1">L1–11</a><p>Imports and file setup.</p></aside><pre><code>import BryantTupper.Diameter
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Tactic.DeriveFintype
+
+/-! # Equal planar hulls with unequal values on a four-site domain
+
+The diversity is defined on `Site`. The map `point` realizes its pair metric
+in the plane. The midpoint Z preserves the convex hull of X, Y, W but raises
+the value from six to seven. The two sets `line` and `base` exhibit exactly
+where the intersecting inequality fails. -/
+
+</code></pre></article><article id="FourSites-12"><aside><a href="#FourSites-12">L12</a><p>This example was devised for the reconstruction. It tests whether one can omit intersecting submodularity in an argument about the images of finite configurations.</p></aside><pre><code>namespace BryantTupper.FourSites
+</code></pre></article><article id="FourSites-13"><aside><a href="#FourSites-13">L13–16</a><p>The ground type has exactly four elements. The map into the plane comes later. A diversity evaluated on Site has no value at an arbitrary fifth point of the plane.</p></aside><pre><code>inductive Site | X | Y | Z | W
+  deriving DecidableEq, Fintype
+open Site
+
+</code></pre></article><article id="FourSites-17"><aside><a href="#FourSites-17">L17–30</a><p>On each proper set we intend to charge the longest occupied pair. The exceptional value 7 on all four sites exceeds the distance 6 between X and Y.</p></aside><pre><code>/-- Integral table in checks.py, expressed by the longest pair present
+except at the full set. -/
+def value (A : Finset Site) : ℕ :=
+  if X ∈ A ∧ Y ∈ A ∧ Z ∈ A ∧ W ∈ A then 7
+  else if X ∈ A ∧ Y ∈ A then 6
+  else if W ∈ A ∧ (X ∈ A ∨ Y ∈ A) then 5
+  else if W ∈ A ∧ Z ∈ A then 4
+  else if Z ∈ A ∧ (X ∈ A ∨ Y ∈ A) then 3
+  else 0
+
+/-! ## Finite certificate
+
+Monotonicity and the overlap inequality suffice for every nonempty bridge.
+All four table facts are checked by reduction in the kernel. -/
+</code></pre></article><article id="FourSites-31"><aside><a href="#FourSites-31">L31–33</a><p>There are 16 finite subsets. Lean reduces the finite zero test, including the converse needed for strict D1.</p></aside><pre><code>theorem zeros : ∀ A, value A = 0 ↔ A.card ≤ 1 := by decide
+
+section Certificate
+</code></pre></article><article id="FourSites-34"><aside><a href="#FourSites-34">L34–35</a><p>The larger heartbeat budget allows reduction of the finite tables. The proof terms below still pass through the kernel.</p></aside><pre><code>set_option maxHeartbeats 4000000
+
+</code></pre></article><article id="FourSites-36"><aside><a href="#FourSites-36">L36–40</a><p>A monotonicity check and an overlap check on pairs of sets suffice. The general overlap lemma then proves D2 for every nonempty bridge.</p></aside><pre><code>theorem table_mono : ∀ A B, A ⊆ B → value A ≤ value B := by decide
+
+theorem table_overlap : ∀ A B : Finset Site, (A ∩ B).Nonempty →
+    value (A ∪ B) ≤ value A + value B := by decide
+
+</code></pre></article><article id="FourSites-41"><aside><a href="#FourSites-41">L41–47</a><p>Record a pair attaining the value of each nonempty proper set. On a singleton this can be the same point twice. The full set is deliberately excluded.</p></aside><pre><code>theorem attained : ∀ A : Finset Site, A ≠ Finset.univ → A.Nonempty →
+    ∃ x ∈ A, ∃ y ∈ A, value A = value {x,y} := by decide
+
+end Certificate
+
+noncomputable section
+
+</code></pre></article><article id="FourSites-48"><aside><a href="#FourSites-48">L48–52</a><p>The executable table uses decidable equality on four constructors. The abstract lemmas use classical equality. Proof irrelevance allows their decisions to be identified.</p></aside><pre><code>-- Match the classical equality used in D2 with the executable equality on Site.
+private theorem concrete :
+    (fun a b : Site =&gt; Classical.propDecidable (a = b)) = instDecidableEqSite :=
+  Subsingleton.elim _ _
+
+</code></pre></article><article id="FourSites-53"><aside><a href="#FourSites-53">L53–63</a><p>Cast natural costs to real values and use the overlap constructor. This turns the finite checks into a diversity with the same laws as the abstract development.</p></aside><pre><code>def model : PseudoDiversity Site where
+  δ A := value A
+  nonneg _ := Nat.cast_nonneg _
+  small A h := by rw [(zeros A).mpr h, Nat.cast_zero]
+  bridge := PseudoDiversity.bridge_of_overlap
+    (fun A B h =&gt; Nat.cast_le.mpr (table_mono A B h))
+    (by
+      rw [concrete]
+      intro A B h
+      exact_mod_cast table_overlap A B h)
+
+</code></pre></article><article id="FourSites-64"><aside><a href="#FourSites-64">L64–75</a><p>Casting preserves zero. The finite zero test therefore gives separation as well.</p></aside><pre><code>theorem separated : model.Separated := by
+  intro A h
+  apply (zeros A).mp
+  exact Nat.cast_eq_zero.mp (show (value A : ℝ) = 0 from h)
+
+/-! ## Realization of distances and diameters -/
+
+private theorem pair_value (x y : Site) : model.pair x y = (value {x,y} : ℝ) := by
+  unfold PseudoDiversity.pair
+  rw [concrete]
+  rfl
+
+</code></pre></article><article id="FourSites-76"><aside><a href="#FourSites-76">L76–82</a><p>Only the distance comparison takes place in the Euclidean plane. All finite-set values above remain on Site.</p></aside><pre><code>abbrev Plane := EuclideanSpace ℝ (Fin 2)
+def point : Site → Plane
+  | X =&gt; !₂[0, 0]
+  | Y =&gt; !₂[6, 0]
+  | Z =&gt; !₂[3, 0]
+  | W =&gt; !₂[3, 4]
+
+</code></pre></article><article id="FourSites-83"><aside><a href="#FourSites-83">L83–88</a><p>Expand the two coordinate differences, square the claimed nonnegative length and check each of the sixteen ordered pairs.</p></aside><pre><code>theorem euclidean (x y : Site) : model.pair x y = dist (point x) (point y) := by
+  rw [pair_value, EuclideanSpace.dist_eq, Fin.sum_univ_two]
+  symm
+  apply (Real.sqrt_eq_iff_eq_sq (by positivity) (Nat.cast_nonneg _)).mpr
+  cases x &lt;;&gt; cases y &lt;;&gt; norm_num [point, Real.dist_eq, value] &lt;;&gt; simp +decide
+
+</code></pre></article><article id="FourSites-89"><aside><a href="#FourSites-89">L89–103</a><p>For a proper subset, the pair isometry identifies the two diameters. Theorem 4 supplies one inequality. The finite attainment certificate supplies the other.</p></aside><pre><code>theorem proper_diameter {A : Finset Site} (ha : A ≠ Finset.univ) :
+    model.δ A = Metric.diam (point '' (A : Set Site)) := by
+  letI := model.toPseudoMetricSpace
+  have hi : Isometry point := Isometry.of_dist_eq fun x y =&gt; (euclidean x y).symm
+  rw [hi.diam_image]
+  apply le_antisymm _ (model.diam_le A)
+  rcases A.eq_empty_or_nonempty with rfl | hn
+  · rw [model.small _ (by simp)]
+    exact Metric.diam_nonneg
+  obtain ⟨x, hx, y, hy, he⟩ := attained A ha hn
+  exact ((congrArg (Nat.cast : ℕ → ℝ) he).trans (pair_value x y).symm).le.trans
+    (model.pair_le_diam A hx hy)
+
+/-! ## The failed inequality and the two equal hulls -/
+
+</code></pre></article><article id="FourSites-104"><aside><a href="#FourSites-104">L104–110</a><p>The two sets share X and Y. Their union is the full set. Their intersection has value 6.</p></aside><pre><code>def base : Finset Site := {X,Y,W}
+def line : Finset Site := {X,Y,Z}
+
+theorem values : model.δ base = 6 ∧ model.δ (insert Z base) = 7 := by
+  change (value base : ℝ) = 6 ∧ (value (insert Z base) : ℝ) = 7
+  exact_mod_cast (show value base = 6 ∧ value (insert Z base) = 7 by decide)
+
+</code></pre></article><article id="FourSites-111"><aside><a href="#FourSites-111">L111–120</a><p>The intersecting inequality would require 7 + 6 ≤ 6 + 6. Its failure occurs even though every instance of D2 passed.</p></aside><pre><code>theorem not_submodular : ¬model.IntersectingSubmodular := by
+  unfold PseudoDiversity.IntersectingSubmodular
+  rw [concrete]
+  intro hs
+  have h := hs line base (by decide)
+  have hn : value line + value base &lt; value (line ∪ base) + value (line ∩ base) := by decide
+  apply not_lt.mpr h
+  change (value line : ℝ) + value base &lt; value (line ∪ base) + (value (line ∩ base) : ℝ)
+  exact_mod_cast hn
+
+</code></pre></article><article id="FourSites-121"><aside><a href="#FourSites-121">L121–124</a><p>The coordinates make Z the midpoint of X and Y, so the extra point lies in the old planar hull.</p></aside><pre><code>theorem midpoint : point Z = (1/2 : ℝ) • point X + (1/2 : ℝ) • point Y := by
+  ext i
+  fin_cases i &lt;;&gt; norm_num [point]
+
+</code></pre></article><article id="FourSites-125"><aside><a href="#FourSites-125">L125–131</a><p>One inclusion is monotonicity of the hull. For the reverse inclusion, check that every generator of the larger set lies in the smaller hull.</p></aside><pre><code>theorem equal_hulls :
+    convexHull ℝ (point '' (↑(insert Z base) : Set Site)) =
+    convexHull ℝ (point '' (base : Set Site)) := by
+  rw [Finset.coe_insert, Set.image_insert_eq]
+  apply Set.Subset.antisymm _ (convexHull_mono (Set.subset_insert _ _))
+  apply convexHull_min _ (convex_convexHull _ _)
+  refine Set.insert_subset_iff.mpr ⟨?_, subset_convexHull _ _⟩
+</code></pre></article><article id="FourSites-132"><aside><a href="#FourSites-132">L132–138</a><p>Only Z remains. Its midpoint expression finishes the proof. Equal image hulls coexist with costs 6 and 7. This does not settle the question for a diversity defined on the entire plane.</p></aside><pre><code>  rw [midpoint]
+  apply convex_convexHull ℝ _ _ _ (by norm_num) (by norm_num) (by norm_num)
+  · exact subset_convexHull _ _ ⟨X, by decide, rfl⟩
+  · exact subset_convexHull _ _ ⟨Y, by decide, rfl⟩
+
+end
+end BryantTupper.FourSites
+</code></pre></article></section><section id="Hulls"><small>07 / 12</small><h2>Why free insertions form a convex set</h2><div class="meta"><a href="BryantTupper.lean">BryantTupper.lean · annotated Lean</a><span><a href="https://github.com/mathcommunity/oai-math-revised/issues/99">Issue 99 · reason (ii)</a></span></div><article id="Hulls-77"><aside><a href="#Hulls-77">L77–82</a><p>From here we reconstruct the hull implication suggested in issue 99. The next inequality is an extra premise. Relaxed D1 and D2 alone have supplied no intersection credit. <a href="https://github.com/mathcommunity/oai-math-revised/issues/99">Source</a></p></aside><pre><code>/-! ## Intersecting submodularity and the cost of insertion -/
+
+/-- An additional hypothesis used for the hull theorem. -/
+def IntersectingSubmodular : Prop := ∀ A B : Finset X, (A ∩ B).Nonempty →
+  D.δ (A ∪ B) + D.δ (A ∩ B) ≤ D.δ A + D.δ B
+
+</code></pre></article><article id="Hulls-83"><aside><a href="#Hulls-83">L83–87</a><p>The main device is to prove a zero increase on a small set and then transport it. Write S ⊆ T, and suppose inserting x already costs nothing on S.</p></aside><pre><code>/-- A point with zero marginal cost on a nonempty set also has zero
+marginal cost on every larger set. The original set lies in the overlap. -/
+private theorem insert_free_mono (hs : D.IntersectingSubmodular)
+    {S T : Finset X} {x : X} (hne : S.Nonempty) (hst : S ⊆ T)
+    (hx : D.δ (insert x S) ≤ D.δ S) : D.δ (insert x T) = D.δ T := by
+</code></pre></article><article id="Hulls-88"><aside><a href="#Hulls-88">L88–89</a><p>The two sets T and S ∪ {x} overlap in at least S. Nonemptiness of S is exactly what permits use of the intersecting inequality.</p></aside><pre><code>  have hi : S ⊆ T ∩ insert x S := Finset.subset_inter hst (Finset.subset_insert _ _)
+  have hu := hs T (insert x S) (hne.mono hi)
+</code></pre></article><article id="Hulls-90"><aside><a href="#Hulls-90">L90–91</a><p>Their union is T ∪ {x}. The intersection has value at least δ(S) by monotonicity, enough to cancel the entire cost of S ∪ {x}.</p></aside><pre><code>  rw [Finset.union_insert, Finset.union_eq_left.mpr hst] at hu
+  have he := hx.trans (D.mono hi)
+</code></pre></article><article id="Hulls-92"><aside><a href="#Hulls-92">L92–93</a><p>Cancellation bounds the enlarged value from above. Monotonicity supplies the reverse bound. This is why the conclusion is equality.</p></aside><pre><code>  exact le_antisymm (le_of_add_le_add_right ((add_le_add le_rfl he).trans hu)) (D.insert_le T x)
+
+</code></pre></article><article id="Hulls-94"><aside><a href="#Hulls-94">L94–99</a><p>A point z between x and y in the induced distance gives the first zero increase. The following argument still makes sense on an arbitrary ground type.</p></aside><pre><code>/-- Betweenness for the induced distance suffices, even before
+introducing a normed vector space. -/
+theorem insert_between (hs : D.IntersectingSubmodular)
+    (S : Finset X) {x y z : X} (hx : x ∈ S) (hy : y ∈ S)
+    (h : D.pair x z + D.pair z y = D.pair x y) :
+    D.δ (insert z S) = D.δ S := by
+</code></pre></article><article id="Hulls-100"><aside><a href="#Hulls-100">L100</a><p>Reduce to the pair {x,y}. In this specialization the comparison on the intersection is exactly the pair lower bound.</p></aside><pre><code>  apply D.insert_free_mono hs (S := {x,y}) (by simp) (by simp [Finset.insert_subset_iff, hx, hy])
+</code></pre></article><article id="Hulls-101"><aside><a href="#Hulls-101">L101–107</a><p>Split the triple into two pairs that share z. Subadditivity bounds its value by the sum of their distances. The assumed equality turns this sum into the old pair value.</p></aside><pre><code>  have hu : ({x,z} : Finset X) ∪ {z,y} = insert z {x,y} := by
+    rw [Finset.insert_union, Finset.union_insert, ← Finset.insert_eq,
+      Finset.insert_idem, Finset.insert_comm]
+  rw [← hu]
+  exact (D.overlap {x,z} {z,y} z (by simp) (by simp)).trans h.le
+
+-- Free points can be added together by intersecting submodularity.
+</code></pre></article><article id="Hulls-108"><aside><a href="#Hulls-108">L108–117</a><p>If x and y each cost nothing on S, first add y, then transport the zero cost of x to that larger set. The two points may coincide.</p></aside><pre><code>theorem join_free (hs : D.IntersectingSubmodular)
+    {S : Finset X} (hne : S.Nonempty) {x y : X}
+    (hx : D.δ (insert x S) = D.δ S) (hy : D.δ (insert y S) = D.δ S) :
+    D.δ (insert x (insert y S)) = D.δ S :=
+  (D.insert_free_mono hs hne (Finset.subset_insert y S) hx.le).trans hy
+
+/-! ## Isometric convex patches -/
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+</code></pre></article><article id="Hulls-118"><aside><a href="#Hulls-118">L118–124</a><p>Only now introduce the ambient real normed space. Pair agreement is required on a convex patch C. This is weaker than requiring it throughout the whole space.</p></aside><pre><code>-- Pair agreement need only hold on the convex patch containing S.
+theorem insert_convexHull_on (P : PseudoDiversity E)
+    (hs : P.IntersectingSubmodular) {C : Set E} (hc : Convex ℝ C)
+    (hd : ∀ x ∈ C, ∀ y ∈ C, P.pair x y = dist x y)
+    (S : Finset E) (hne : S.Nonempty) (hSC : (S : Set E) ⊆ C) {z : E}
+    (hz : z ∈ convexHull ℝ (S : Set E)) :
+    P.δ (insert z S) = P.δ S := by
+</code></pre></article><article id="Hulls-125"><aside><a href="#Hulls-125">L125</a><p>For fixed S, collect the points of C whose insertion leaves its value unchanged. Call this set F. Convexity of F will imply much more than checking a particular convex combination.</p></aside><pre><code>  let F : Set E := {w | w ∈ C ∧ P.δ (insert w S) = P.δ S}
+</code></pre></article><article id="Hulls-126"><aside><a href="#Hulls-126">L126–130</a><p>S lies in F because a repeated insertion changes no finite set.</p></aside><pre><code>  have sub : (S : Set E) ⊆ F := by
+    intro w hw
+    change w ∈ S at hw
+    refine ⟨hSC hw, ?_⟩
+    rw [Finset.insert_eq_of_mem hw]
+</code></pre></article><article id="Hulls-131"><aside><a href="#Hulls-131">L131–133</a><p>Choose x and y in F. Convexity of C keeps every point w of their segment inside the region of pair agreement.</p></aside><pre><code>  have cv : Convex ℝ F := by
+    refine convex_iff_segment_subset.mpr fun x hx y hy w hw =&gt; ?_
+    have hwC := hc.segment_subset hx.1 hy.1 hw
+</code></pre></article><article id="Hulls-134"><aside><a href="#Hulls-134">L134–136</a><p>This is the one use of the ambient distance law. Along a normed-space segment the distances add. The preceding lemma turns that equality into a finite-set statement.</p></aside><pre><code>    have hseg : P.pair x w + P.pair w y = P.pair x y := by
+      rw [hd x hx.1 w hwC, hd w hwC y hy.1, hd x hx.1 y hy.1]
+      exact dist_add_dist_of_mem_segment hw
+</code></pre></article><article id="Hulls-137"><aside><a href="#Hulls-137">L137–140</a><p>Adjoin both endpoints first. Their joint insertion is free. The augmented set T now contains both endpoints, as required by insert_between.</p></aside><pre><code>    let T := insert x (insert y S)
+    have hST : S ⊆ T := (Finset.subset_insert y S).trans (Finset.subset_insert _ _)
+    have hT : P.δ T = P.δ S := P.join_free hs hne hx.2 hy.2
+    have hi := P.insert_between hs T (by simp [T] : x ∈ T) (by simp [T] : y ∈ T) hseg
+</code></pre></article><article id="Hulls-141"><aside><a href="#Hulls-141">L141–142</a><p>Compare S ∪ {w} with T ∪ {w}, then drop the endpoints again in the estimate. Both bounds end at δ(S).</p></aside><pre><code>    have hm := P.mono (Finset.insert_subset_insert w hST)
+    exact ⟨hwC, le_antisymm (hm.trans (hi.trans hT).le) (P.insert_le S w)⟩
+</code></pre></article><article id="Hulls-143"><aside><a href="#Hulls-143">L143–145</a><p>The convex hull is the least convex set containing S. Since F is one such set, every point of the hull is free.</p></aside><pre><code>  exact (convexHull_min sub cv hz).2
+
+-- The convex-hull step suggested in mathcommunity/oai-math-revised #99.
+</code></pre></article><article id="Hulls-146"><aside><a href="#Hulls-146">L146–153</a><p>The global statement is the patch statement with C equal to the entire space.</p></aside><pre><code>theorem insert_convexHull (P : PseudoDiversity E)
+    (hs : P.IntersectingSubmodular) (hd : ∀ x y, P.pair x y = dist x y)
+    (S : Finset E) (hne : S.Nonempty) {z : E}
+    (hz : z ∈ convexHull ℝ (S : Set E)) :
+    P.δ (insert z S) = P.δ S :=
+  P.insert_convexHull_on hs convex_univ (fun x _ y _ =&gt; hd x y)
+    S hne (Set.subset_univ _) hz
+
+</code></pre></article><article id="Hulls-154"><aside><a href="#Hulls-154">L154–164</a><p>The hull lemma added a single point. The application needs a whole finite set T, so prove the stronger assertion that T ∪ S has the same value as S.</p></aside><pre><code>/-- Each point of T can be inserted into S at zero cost.
+The insertion rule transports this fact through the finite induction. -/
+theorem le_of_subset_convexHull_on (P : PseudoDiversity E)
+    (hs : P.IntersectingSubmodular) {C : Set E} (hc : Convex ℝ C)
+    (hd : ∀ x ∈ C, ∀ y ∈ C, P.pair x y = dist x y)
+    {S T : Finset E} (hSC : (S : Set E) ⊆ C)
+    (ht : (T : Set E) ⊆ convexHull ℝ (S : Set E)) :
+    P.δ T ≤ P.δ S := by
+  suffices P.δ (T ∪ S) = P.δ S from
+    (P.mono (Finset.subset_union_left (s₁ := T) (s₂ := S))).trans this.le
+  induction T using Finset.induction_on with
+</code></pre></article><article id="Hulls-165"><aside><a href="#Hulls-165">L165–169</a><p>The induction starts with the empty set. In the successor step every remaining point still belongs to the original hull.</p></aside><pre><code>  | empty =&gt; simp
+  | @insert x T _ ih =&gt;
+    have hx := ht (show x ∈ insert x T from Finset.mem_insert_self _ _)
+    have hT : (T : Set E) ⊆ convexHull ℝ (S : Set E) :=
+      fun _ hy =&gt; ht (Finset.mem_insert_of_mem hy)
+</code></pre></article><article id="Hulls-170"><aside><a href="#Hulls-170">L170–171</a><p>No extra nonemptiness assumption is needed. A point in the hull certifies that S is nonempty, and the empty induction case used no point at all.</p></aside><pre><code>    have hn : S.Nonempty := Finset.coe_nonempty.mp (convexHull_nonempty_iff.mp ⟨x,hx⟩)
+    have hf := P.insert_convexHull_on hs hc hd S hn hSC hx
+</code></pre></article><article id="Hulls-172"><aside><a href="#Hulls-172">L172–173</a><p>Transport the zero increase for x from S to T ∪ S. Apply the induction hypothesis to the remaining union.</p></aside><pre><code>    rw [Finset.insert_union, P.insert_free_mono hs hn Finset.subset_union_right hf.le, ih hT]
+
+</code></pre></article><article id="Hulls-174"><aside><a href="#Hulls-174">L174–183</a><p>Equal hulls give the two required inclusions, one in each direction. Antisymmetry compares the original finite values without ever defining δ on infinite convex sets.</p></aside><pre><code>theorem eq_of_convexHull_eq_on (P : PseudoDiversity E)
+    (hs : P.IntersectingSubmodular) {C : Set E} (hc : Convex ℝ C)
+    (hd : ∀ x ∈ C, ∀ y ∈ C, P.pair x y = dist x y)
+    {S T : Finset E} (hSC : (S : Set E) ⊆ C) (hTC : (T : Set E) ⊆ C)
+    (he : convexHull ℝ (S : Set E) = convexHull ℝ (T : Set E)) :
+    P.δ S = P.δ T :=
+  le_antisymm
+    (P.le_of_subset_convexHull_on hs hc hd hTC (he ▸ subset_convexHull ℝ (S : Set E)))
+    (P.le_of_subset_convexHull_on hs hc hd hSC (he.symm ▸ subset_convexHull ℝ (T : Set E)))
+
+</code></pre></article><article id="Hulls-184"><aside><a href="#Hulls-184">L184–192</a><p>Again take the patch to be the whole space. The argument works in every real normed space, without a finite-dimensional hypothesis.</p></aside><pre><code>theorem eq_of_convexHull_eq (P : PseudoDiversity E)
+    (hs : P.IntersectingSubmodular) (hd : ∀ x y, P.pair x y = dist x y)
+    {S T : Finset E} (he : convexHull ℝ (S : Set E) = convexHull ℝ (T : Set E)) :
+    P.δ S = P.δ T :=
+  P.eq_of_convexHull_eq_on hs convex_univ (fun x _ y _ =&gt; hd x y)
+    (Set.subset_univ _) (Set.subset_univ _) he
+
+end PseudoDiversity
+end BryantTupper
+</code></pre></article></section><section id="Pullback"><small>08 / 12</small><h2>When two labels occupy one site</h2><div class="meta"><a href="BryantTupper/Pullback.lean">BryantTupper/Pullback.lean · annotated Lean</a><span>Project construction</span></div><article id="Pullback-1"><aside><a href="#Pullback-1">L1–2</a><p>Imports and file setup.</p></aside><pre><code>import BryantTupper.Overlap
+
+</code></pre></article><article id="Pullback-3"><aside><a href="#Pullback-3">L3–7</a><p>This transport step connects the finite-set laws of §2 to indexed data. It is part of our reconstruction. The labels live in Y, while the original diversity lives in X.</p></aside><pre><code>noncomputable section
+open scoped Classical
+namespace BryantTupper.PseudoDiversity
+variable {X Y : Type*} (D : PseudoDiversity X)
+
+</code></pre></article><article id="Pullback-8"><aside><a href="#Pullback-8">L8–11</a><p>Charge the occupied sites f(S). Even a large set of labels can map to one site, so separation need not survive.</p></aside><pre><code>/-- Repeated labels are collapsed by image. No injectivity is required. -/
+def pullback (f : Y → X) : PseudoDiversity Y where
+  δ S := D.δ (S.image f)
+  nonneg _ := D.nonneg _
+</code></pre></article><article id="Pullback-12"><aside><a href="#Pullback-12">L12</a><p>An image cannot have more elements than its source. This is the direction needed for relaxed D1.</p></aside><pre><code>  small _ h := D.small _ (Finset.card_image_le.trans h)
+</code></pre></article><article id="Pullback-13"><aside><a href="#Pullback-13">L13–16</a><p>Images commute with unions, and an image of a nonempty bridge stays nonempty. Apply D2 in X.</p></aside><pre><code>  bridge A B C hb := by
+    simp only [Finset.image_union]
+    exact D.bridge _ _ _ (hb.image f)
+
+</code></pre></article><article id="Pullback-17"><aside><a href="#Pullback-17">L17–20</a><p>This identity supplies the pair calculation needed later for isometric charts.</p></aside><pre><code>theorem pullback_pair (f : Y → X) (x y : Y) :
+    (D.pullback f).pair x y = D.pair (f x) (f y) := by
+  simp [pullback, pair]
+
+</code></pre></article><article id="Pullback-21"><aside><a href="#Pullback-21">L21–23</a><p>For a noninjective f, the image of an intersection can be smaller than the intersection of the images. Replacing the inclusion by an equality would lose the collision case.</p></aside><pre><code>theorem pullback_intersecting (h : D.IntersectingSubmodular) (f : Y → X) :
+    (D.pullback f).IntersectingSubmodular := by
+  intro A B hab
+</code></pre></article><article id="Pullback-24"><aside><a href="#Pullback-24">L24–26</a><p>The smaller intersection still contains the image of any shared label. Apply the original inequality to the two image sets.</p></aside><pre><code>  have hi := Finset.image_inter_subset f A B
+  have hu := h _ _ ((hab.image f).mono hi)
+  simp only [pullback, Finset.image_union]
+</code></pre></article><article id="Pullback-27"><aside><a href="#Pullback-27">L27–29</a><p>Monotonicity lowers the intersection term on the left. This is the direction required for the pulled-back inequality.</p></aside><pre><code>  exact (add_le_add le_rfl (D.mono hi)).trans hu
+
+end BryantTupper.PseudoDiversity
+</code></pre></article></section><section id="Adapter"><small>09 / 12</small><h2>From diagonal prices to a diversity</h2><div class="meta"><a href="adapter/Adapter.lean">adapter/Adapter.lean · annotated Lean</a><span><a href="https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/LinearAlgebra/SpectralBooks">SpectralBooks · 25d68c0</a></span></div><article id="Adapter-1"><aside><a href="#Adapter-1">L1–6</a><p>Imports and file setup.</p></aside><pre><code>import BryantTupper.Pullback
+import OAI.LinearAlgebra.SpectralBooks.DiagonalMonotonicity
+import OAI.LinearAlgebra.SpectralBooks.IntersectingSubmodularity
+
+/-! This module imports the actual spectral price laws. It neither constructs
+a price system nor identifies the resulting diversity with mean width. -/
+</code></pre></article><article id="Adapter-7"><aside><a href="#Adapter-7">L7–13</a><p>This file uses the separate Lean toolchain pinned to the inspected OpenAI revision. Its input is a spectral price system P. The conclusion concerns its finite diagonal prices.</p></aside><pre><code>noncomputable section
+open scoped Classical
+open BryantTupper
+namespace OAI.LinearAlgebra.SpectralBooks.SpectralPlacementPrices
+
+variable {K : Type*} [Field K] {X : Type} [MetricSpace X] (P : SpectralPlacementPrices K X)
+
+</code></pre></article><article id="Adapter-14"><aside><a href="#Adapter-14">L14–18</a><p>Use the existing diagonal nonnegativity, small-set values, monotonicity and intersecting inequality to construct the object of §2. The constructor derives D2. This step assumes no hull law.</p></aside><pre><code>/-- Use the existing monotonicity and intersecting inequality to discharge D2. -/
+def asDiversity : PseudoDiversity X :=
+  PseudoDiversity.ofIntersecting P.diagonal P.diagonal_nonneg P.diagonal_empty
+    P.diagonal_singleton P.diagonal_mono (fun _ _ h =&gt; P.intersectingSubmodular h)
+
+</code></pre></article><article id="Adapter-19"><aside><a href="#Adapter-19">L19–21</a><p>Keep the stronger intersection estimate available. Once the diversity has been built, D2 alone would give only the overlap bound.</p></aside><pre><code>theorem asDiversity_intersecting : P.asDiversity.IntersectingSubmodular :=
+  fun _ _ h =&gt; P.intersectingSubmodular h
+
+</code></pre></article><article id="Adapter-22"><aside><a href="#Adapter-22">L22–24</a><p>The existing diagonal pair theorem supplies the metric agreement that the abstract hull result requires.</p></aside><pre><code>theorem asDiversity_pair (x y : X) : P.asDiversity.pair x y = dist x y :=
+  P.diagonal_pair x y
+
+</code></pre></article><article id="Adapter-25"><aside><a href="#Adapter-25">L25–30</a><p>If a diagonal has value zero, monotonicity forces each occupied pair to have value zero. The ambient metric then identifies the two sites.</p></aside><pre><code>theorem asDiversity_separated : P.asDiversity.Separated := by
+  intro S h
+  refine Finset.card_le_one_iff.mpr fun {x y} hx hy =&gt; dist_eq_zero.mp ?_
+  have hl := P.asDiversity.pair_le S hx hy
+  rw [P.asDiversity_pair, h] at hl
+  exact le_antisymm hl dist_nonneg
+</code></pre></article><article id="Adapter-31"><aside><a href="#Adapter-31">L31–39</a><p>A binary diagonal records the image of its index set. Several indices may occupy one site, so taking the finite image matters here.</p></aside><pre><code>
+/-- An indexed binary diagonal with repeated placements uses the occupied sites. -/
+theorem binary_price {I : Type} [Fintype I] [Nonempty I] (p : I → X) :
+    P.price (SiteTensor.Raw.diagonal I K (Fin 2)) p =
+      P.asDiversity.δ (Finset.univ.image p) :=
+  P.price_binaryDiagonal_eq p
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+</code></pre></article><article id="Adapter-40"><aside><a href="#Adapter-40">L40–44</a><p>A chart can preserve distances only on C. Pull the diagonal diversity back along e and apply the patch theorem on C.</p></aside><pre><code>theorem diagonal_insert_chart {C : Set E} (hc : Convex ℝ C)
+    {e : E → X} (he : ∀ x ∈ C, ∀ y ∈ C, dist (e x) (e y) = dist x y)
+    (S : Finset E) (hS : S.Nonempty) (hSC : (S : Set E) ⊆ C)
+    {z : E} (hz : z ∈ convexHull ℝ (S : Set E)) :
+    P.diagonal ((insert z S).image e) = P.diagonal (S.image e) := by
+</code></pre></article><article id="Adapter-45"><aside><a href="#Adapter-45">L45–47</a><p>The finite-set proof enters here. The intersecting inequality survives pullback, and the hypothesis he supplies the pair agreement on the patch.</p></aside><pre><code>  apply (P.asDiversity.pullback e).insert_convexHull_on
+    (P.asDiversity.pullback_intersecting P.asDiversity_intersecting e) hc _ S hS hSC hz
+  intro x hx y hy
+</code></pre></article><article id="Adapter-48"><aside><a href="#Adapter-48">L48–49</a><p>This calculation has three steps. Compute the pulled-back pair, replace the diagonal pair by its distance, then use the chart isometry.</p></aside><pre><code>  rw [PseudoDiversity.pullback_pair, P.asDiversity_pair, he x hx y hy]
+
+</code></pre></article><article id="Adapter-50"><aside><a href="#Adapter-50">L50–54</a><p>For two configurations use mutual hull containment. No convex hull operation on the spectral space X is required.</p></aside><pre><code>theorem diagonal_equal_hulls_chart {C : Set E} (hc : Convex ℝ C)
+    {e : E → X} (he : ∀ x ∈ C, ∀ y ∈ C, dist (e x) (e y) = dist x y)
+    {S T : Finset E} (hSC : (S : Set E) ⊆ C) (hTC : (T : Set E) ⊆ C)
+    (h : convexHull ℝ (S : Set E) = convexHull ℝ (T : Set E)) :
+    P.diagonal (S.image e) = P.diagonal (T.image e) := by
+</code></pre></article><article id="Adapter-55"><aside><a href="#Adapter-55">L55–60</a><p>Both original sets must lie in the chart patch. The conclusion concerns diagonal values on their images. It leaves the spectral extension and arithmetic comparison to separate arguments.</p></aside><pre><code>  apply (P.asDiversity.pullback e).eq_of_convexHull_eq_on
+    (P.asDiversity.pullback_intersecting P.asDiversity_intersecting e) hc _ hSC hTC h
+  intro x hx y hy
+  rw [PseudoDiversity.pullback_pair, P.asDiversity_pair, he x hx y hy]
+
+end OAI.LinearAlgebra.SpectralBooks.SpectralPlacementPrices
+</code></pre></article></section><section id="Library"><small>10 / 12</small><h2>The standalone library</h2><div class="meta"><a href="BryantTupper/All.lean">BryantTupper/All.lean · annotated Lean</a><span>Library imports</span></div><article id="Library-1"><aside><a href="#Library-1">L1–4</a><p>Imports and file setup.</p></aside><pre><code>import BryantTupper.Pullback
+import BryantTupper.Steiner
+import BryantTupper.FourSites
+
+</code></pre></article><article id="Library-5"><aside><a href="#Library-5">L5–9</a><p>Reading order. Start with BryantTupper.lean. For the comparisons of Theorem 4 continue with Diameter, Tree and Steiner. For the spectral application read Overlap and Pullback. FourSites explains the role of the extra inequality.</p></aside><pre><code>/-! # Bryant–Tupper diversities
+
+Import `BryantTupper` for the pair metric and convex hull results.
+This entry point also includes pullbacks, diameter, the tree and Steiner
+bounds of Theorem 4, and the four-site example. -/
+</code></pre></article></section><section id="Audit"><small>11 / 12</small><h2>Assumptions of the general results</h2><div class="meta"><a href="Audit.lean">Audit.lean · annotated Lean</a><span><a href="evidence/standalone.log">Standalone transcript</a></span></div><article id="Audit-1"><aside><a href="#Audit-1">L1–5</a><p>Imports and file setup.</p></aside><pre><code>import BryantTupper.All
+
+/-! Check the definitions and the statements first, then report the axioms
+of the general results, the examples and the finite certificate. -/
+
+</code></pre></article><article id="Audit-6"><aside><a href="#Audit-6">L6–9</a><p>First inspect the structure and the additional hypotheses. A successfully checked theorem type does not by itself tell us how the proof was obtained.</p></aside><pre><code>open BryantTupper
+#print BryantTupper.PseudoDiversity
+#print PseudoDiversity.Separated
+#print PseudoDiversity.IntersectingSubmodular
+</code></pre></article><article id="Audit-10"><aside><a href="#Audit-10">L10–48</a><p>The hull statements should show both intersecting submodularity and agreement on pairs. The four-site result concerns a different ground type.</p></aside><pre><code>#check PseudoDiversity.insert_convexHull
+#check PseudoDiversity.eq_of_convexHull_eq
+#check PseudoDiversity.eq_of_convexHull_eq_on
+#check PseudoDiversity.le_tree
+#check PseudoDiversity.theorem_four
+#check FourSites.euclidean
+#check FourSites.proper_diameter
+#check FourSites.equal_hulls
+#check FourSites.values
+#check FourSites.not_submodular
+#print axioms BryantTupper.PseudoDiversity.mono
+#print axioms BryantTupper.PseudoDiversity.pair_eq_zero_iff
+#print axioms BryantTupper.PseudoDiversity.pair_triangle
+#print axioms PseudoDiversity.toPseudoMetricSpace
+#print axioms PseudoDiversity.toMetricSpace
+#print axioms BryantTupper.PseudoDiversity.insert_convexHull
+#print axioms PseudoDiversity.eq_of_convexHull_eq_on
+#print axioms PseudoDiversity.eq_of_convexHull_eq
+#print axioms PseudoDiversity.ofIntersecting
+#print axioms diameter
+#print axioms diameter_pair
+#print axioms diameter_separated
+#print axioms PseudoDiversity.le_tree
+#print axioms PseudoDiversity.theorem_four
+#print axioms PseudoDiversity.steinerDiversity
+#print axioms PseudoDiversity.steiner_pair
+#print axioms FourSites.zeros
+#print axioms FourSites.table_mono
+#print axioms FourSites.table_overlap
+#print axioms FourSites.attained
+#print axioms FourSites.model
+#print axioms FourSites.separated
+#print axioms FourSites.euclidean
+#print axioms FourSites.proper_diameter
+#print axioms FourSites.midpoint
+#print axioms FourSites.equal_hulls
+#print axioms FourSites.values
+#print axioms FourSites.not_submodular
+#print axioms PseudoDiversity.pullback_intersecting
+</code></pre></article></section><section id="AdapterAudit"><small>12 / 12</small><h2>Assumptions of the application</h2><div class="meta"><a href="adapter/AuditAdapter.lean">adapter/AuditAdapter.lean · annotated Lean</a><span><a href="evidence/adapter.log">Adapter transcript</a></span></div><article id="AdapterAudit-1"><aside><a href="#AdapterAudit-1">L1–3</a><p>Imports and file setup.</p></aside><pre><code>import Adapter
+
+open OAI.LinearAlgebra.SpectralBooks.SpectralPlacementPrices
+</code></pre></article><article id="AdapterAudit-4"><aside><a href="#AdapterAudit-4">L4–13</a><p>Inspect the construction before its consequences. The printed axiom lists record logical dependencies. The explicit hypotheses in the types supply the spectral inputs.</p></aside><pre><code>#print asDiversity
+#check diagonal_insert_chart
+#check diagonal_equal_hulls_chart
+#print axioms asDiversity
+#print axioms asDiversity_intersecting
+#print axioms asDiversity_pair
+#print axioms asDiversity_separated
+#print axioms binary_price
+#print axioms diagonal_insert_chart
+#print axioms diagonal_equal_hulls_chart
+</code></pre></article></section></main>
+<footer><p>Luiz de Milon · Reading edition with AI-assisted commentary.
+The <a href="README.md">guide</a> explains how to reproduce the builds.
+The comparison covers the diversity library and its spectral adapter. It leaves the remaining
+ATG arguments and the independent historical review separate.</p><a href="#top">Back to the start</a></footer>
+</body></html>
