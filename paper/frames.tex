@@ -1,0 +1,79 @@
+\section{Invariant systems assuming all finite dimensions}
+\label{sec:frames}
+
+A diversity is by definition a function of a set. A general tensor
+has labeled legs. Even if every diagonal price is known, a priori
+two congruent placements of the same tensor could be distinguished
+by the chosen system. The argument below gives a way to choose
+systems simultaneously. It has an explicit hypothesis about
+existence in every positive finite dimension.
+
+In fact it suffices to have modular flats in arbitrarily large
+finite dimensions. Given a dimension \(d\), choose any such flat
+of dimension at least \(d\) and restrict its prices along a
+coordinate isometry. The systems chosen this way need not agree
+with one another. The construction below is what makes the choices
+compatible. Conversely, evaluation of the resulting family on
+\(\mathbb R^d\) gives a modular \(d\)-flat. Thus the existence
+questions in Theorem~5.8 and Corollary~5.9 of \cite{atg} are
+equivalent in the formalization.
+
+\begin{proposition}\label{prop:invariant}
+Suppose there is a modular system on every positive finite-dimensional
+Euclidean space. There is a family of modular systems on real inner
+product spaces for which the price of every placed rational tensor
+depends only on the labeled distances of its legs. The prices are
+jointly convex and absolutely homogeneous of degree one in the
+positions. A binary wire has its prescribed length.
+\end{proposition}
+\begin{proof}
+We give details of the concentration step in the construction of
+\cite[Corollary 5.9]{atg}. Work on a finite-dimensional span \(V\).
+For \(n>0\) and a list \(u=(u_1,\ldots,u_n)\) of orthogonal maps set
+\[
+       J_u x=n^{-1/2}(u_1^{-1}x,\ldots,u_n^{-1}x)
+              \in V^{\oplus n}.
+\]
+Each \(J_u\) is an exact isometry. Take a homogeneous modular system
+on the range space by rescaling and taking a limit, using a line
+if the span is zero. For a fixed tensor \(T\) and placement \(x\)
+put \(f(u)=H(T,J_u x)\) and
+\(B=\sum_i\|x_i\||\log d_i|\), with \(d_i\) the leg dimension and
+the zero tensor treated separately. Congruent lists are related by
+a rigid motion. Translation drops out of the price and the orthogonal
+part changes \(u\) by left multiplication by a fixed list \(g\).
+
+Write \(d_1(u,v)=\sum_j\|u_j^{-1}-v_j^{-1}\|_{\mathrm{op}}\).
+Transport and the diameter bound two give
+\[
+ |f(u)-f(v)|\leq B\sqrt{2d_1(u,v)/n}
+             \leq s+\frac{B^2}{sn}d_1(u,v) \qquad(s>0).
+\]
+The infimum over \(v\) of \(f(v)+B^2d_1(u,v)/(sn)\) lies between
+\(f(u)-s\) and \(f(u)\). It changes by at most \(2B^2/(sn)\) on
+replacing one coordinate. For independent Haar rotations, a function
+whose changes in one coordinate are bounded by \(c\) has variance
+at most \(nc^2\). Indeed, integrate out the last coordinate, split
+the variance into its conditional variance and the variance of the
+average, and iterate. Left invariance and the squared triangle
+inequality now give the convenient bound
+\[
+          \mathbb E|f(u)-f(gu)|^2
+                \leq 8s^2+\frac{32 B^4}{n s^2}.
+\]
+For finitely many comparisons, sum these estimates. Choose \(s\)
+small, then \(n\) large. Some frame meets all the requested
+tolerances at once.
+
+For a finite collection of tests in several domains, embed the
+sampled spans into one finite orthogonal sum and apply this argument
+there. Order tests by inclusion and precision by refinement. Along
+one ultrafilter extending this order the distances stabilize on each
+finite list. The modular limit theorem preserves the evaluation laws
+on each domain. The differences in the congruence tests have limit
+zero. Scaling is inherited from the homogeneous systems, reflection
+from congruence, and joint convexity from the flat geometry.
+\end{proof}
+
+The hypothesis of Proposition~\ref{prop:invariant} is precisely the
+part of the dimension induction which a line alone cannot supply.

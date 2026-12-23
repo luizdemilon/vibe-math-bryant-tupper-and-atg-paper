@@ -1,0 +1,93 @@
+\section{Finite tests and the cost of denominators}
+\label{sec:terminals}
+
+We now fix a Euclidean space carrying a modular system and turn
+to the approximation question of Section~\ref{sec:atg-overview}.
+Two finite comparisons will be used. The first tests every subset
+of the original terminals. The second tests a fixed tensor on an
+enlarged list of sites. In each case the aim is to replace a
+condition on a whole space by one finite construction.
+
+\subsection{Testing all subsets of the terminals}
+
+Suppose an enriched system is given on a Euclidean flat.
+Let \(S\) contain at least two distinct terminals there, and let
+\(W\) be its reference width. In a second enriched system take a
+marked placement of \(S\), allowing collisions. Write \(D\) for
+the pullback of its diagonal semidiversity. The least factor
+in the simultaneous inequalities \(D(A)\leq tW(A)\) is
+\[
+ t=\max_{\substack{A\subseteq S\\|A|\geq 2}}\frac{D(A)}{W(A)}.
+\]
+Only the denominator requires separation. Indeed, it bounds from
+below the length of a pair of distinct terminals. Taking a maximum
+over pairs alone can lose information for abstract semidiversities,
+as the first example in Section~\ref{sec:examples} illustrates.
+That example makes no such assertion for realizable systems.
+
+For \(b>0\), make one alternative for each nonsingleton \(A\)
+by placing \(\lceil b/W(A)\rceil\) independent binary labels
+on \(A\). Give all other terminals trivial legs and sum the
+alternatives directly. In the candidate system the alternative
+maximizing the ratio costs at least \(bt\). At positive scale the
+whole menu costs at least this much, by restriction. At a constant
+placement \(t=0\), so the same lower bound is immediate. With the reference
+width each alternative costs at most \(b+W(S)\). If there are
+\(N\) alternatives, the whole menu costs at most
+\(b+W(S)(1+\log N)\) in the reference system, by the direct
+sum formula. This explains why the comparison uses all terminal
+subsets and why the alternatives can be chosen before the test
+point is known.
+
+\input{terminal}
+
+
+\subsection{Finite tests for an upper bound}
+Write \(\mathcal P(T)\) for the supremum over all ordinary systems
+on a given Euclidean space, at the prescribed terminal placement.
+The following finite reduction works for an arbitrary field.
+\begin{lemma}[{\cite[Lemma 8.2]{atg}}]
+Let \(T\ne0\) be placed on a finite set \(S\), let \(o\) be a
+point, and suppose \(\mathcal P(T)\leq b<b'\). There exist a finite
+\(U\supseteq S\cup\{o\}\) and a product of binary wires \(V\) on
+\(U\) such that every nonexpanding map \(p\) of \(U\) into an
+ordinary spectral space satisfies
+\[
+                  H(T,p)+H(V,p)\leq b'+w(V),
+\]
+where \(w(V)\) uses the original distances.
+\end{lemma}
+\begin{proof}
+Use \(n\) copies of every ordered pair of \(U\), including the
+harmless loops. The loss \(w(V)-H(V,p)\) is \(n\) times the sum
+of the distance deficits. If no pair \((U,n)\) worked, take a
+violating example for each, ordered by inclusion and increasing
+\(n\). Gathering all legs at \(p(o)\) gives a uniform bound for
+\(H(T,p)\). Thus every fixed distance deficit tends to zero.
+Values of \(p\) outside \(U\) may be filled arbitrarily since each
+finite list is eventually included. The spectral limit at scale one
+therefore realizes all the original distances, with price at least
+\(b'\) for \(T\). This contradicts the whole-space bound.
+\end{proof}
+
+For a finite list of tensors take the union of the testing sets and
+the largest repetition count. Every added loss is nonnegative.
+There is a second useful operation when a map on a smaller set must
+first be extended. Embed its target into the complete spectral
+CAT(0) extension. Center the source at a new point and denote the
+old source and image lists by \(a_i,b_i\). Minimize
+\[
+ F(u,y)=\max_i\{d(y,b_i)^2+\|u+a_i\|^2-2\|a_i\|^2\}.
+\]
+The midpoint inequality makes any minimizing sequence Cauchy.
+At a minimizer, comparison toward \((a_i,b_i)\) and passage to
+zero interpolation time yield
+\[
+ F(u,y)+\|u-a_i\|^2+d(y,b_i)^2
+        \leq F(a_i,b_i)\leq 2\|a_i\|^2 .
+\]
+The last inequality follows from nonexpansion and the parallelogram
+law. Inserting the \(i\)-th term in the maximum on the left gives
+\(d(y,b_i)^2+\|u\|^2\leq\|a_i\|^2\). Hence \(y\) is an admissible
+new image. Iteration extends the map to finitely many new points
+and the original tensor evaluations survive the embedding.

@@ -1,0 +1,158 @@
+\section{Correlation and simultaneous averaging}
+\label{app:correlation}
+
+The stability estimate also controls how well a lower-priced tensor
+can correlate with a product of shared labels. We first determine
+the sharp coefficient for one label. We then explain how to use
+one measure for a family of tests.
+
+\subsection{How much correlation can cost}
+The coefficient in the general correlation inequality can
+already be determined for one common label. Keep \(r\) of \(q\)
+diagonal entries with \(1\leq r\leq q\), and call the resulting
+array \(X\), with \(Y\) the full diagonal. The ambient format stays
+fixed. Extension by zero and projection onto the retained symbols
+give restrictions in both directions between \(X\) and a diagonal
+of size \(r\). Thus every ordinary system charges
+\(\delta(S)\log r\) for \(X\). The inner product with \(Y\) is
+\(r\), and their squared Frobenius norms are \(r\) and \(q\).
+Writing \(\gamma\) for the absolute Frobenius cosine gives, on a flat,
+\[
+       \mathcal P(X)+W(S)\log(\gamma^{-2})
+        = W(S)\log r+W(S)\log(q/r)=W(S)\log q .
+\]
+For \(r<q\) any coefficient that works in the lower
+bound must be at least \(W(S)\). The same example is extremal
+among nonzero arrays with at most \(r\) nonzero entries in this format.
+Any such array is a restriction of the diagonal on its support,
+by reading coordinates and inserting the coefficient on one leg.
+Cauchy--Schwarz on the occupied diagonal positions gives
+\(\gamma^2\leq r/q\).
+
+Fix \(F=\mathbb R\) or \(\mathbb C\) and a finite-dimensional real
+Euclidean flat admitting a rational modular system.
+Take nonempty finite lists of legs, with \(S\) the image of the
+entire placement. A label has one reader per site of its support.
+Different labels may use the same site. Products use disjoint leg
+lists, with all positions retained and coincident sites grouped
+when evaluating the price.
+
+\begin{theorem}\label{thm:signed}
+For every array \(X\) of the format of \(Y\) with absolute
+Frobenius cosine \(\gamma>0\),
+\[
+  w(Y)\leq \mathcal P(X)+W(S)\log(\gamma^{-2}).
+\]
+\end{theorem}
+
+\begin{proof}
+For a single label, permute the alphabet identically at every
+reader. At all but one reader attach an independent sign to each
+symbol and at the last reader attach the product of the sign lists.
+An inconsistent word has a sign occurring once, so its contribution
+averages to zero. Signs cancel on the consistent words and the common
+permutation makes their weights uniform. For one reader only the
+permutation is needed. This is the orthogonal projection onto the
+diagonal line. Independent actions give the tensor product projection.
+Grouping just permutes the word coordinates. In particular every
+orbit element acts by invertible local matrices and preserves norm.
+This also handles powers and products of lists on different sites.
+
+At power \(b\) write \(y=Y^{\otimes b}\). Scale all images of
+\(X^{\otimes b}\) by the reciprocal of its projection coefficient
+onto \(y\). This gives a finite family with mean \(y\) and squared
+norm \(\gamma^{-2b}\|y\|^2\), since inner products and norms multiply.
+A scalar can be inserted at any one leg.
+
+We need a finite sampling estimate. Work in
+a real inner product space, using the underlying real space in the
+complex case. Let a finite nonempty family \(f_i\) have mean \(y\)
+and \(\|f_i\|^2\leq R\). For every \(n>0\) some list of \(n\)
+members with repetitions has its average within \(\sqrt{R/n}\)
+of \(y\). Indeed if the centered sum so far is \(z\), take an
+index with \(\langle z-y,f_i-y\rangle\leq0\), possible by averaging.
+Expanding the square gives
+\[
+     \|z+f_i-y\|^2\leq \|z\|^2+\|f_i\|^2-\|y\|^2 .
+\]
+Iterate and divide by \(n^2\).
+
+For a projected orbit at power \(b\), put \(\rho=\gamma^{-2}\)
+and take \(R=\rho^b\|y\|^2\), \(n=\lceil16\rho^b\rceil\).
+The relative error is at most \(1/4\). The nonzero average \(Z\)
+therefore satisfies, for every system \(H\) simultaneously,
+\[
+  H(Z)\leq b H(X)+W(S)(\log 17+b\log\rho).
+\]
+Indeed the sum bound needs a selector of size \(n\leq17\rho^b\).
+The normalized average also has cosine at least \(1/2\) with \(y\),
+by Cauchy--Schwarz and \(\|Z\|\leq5\|y\|/4\).
+If the lower bound failed, the deficit \(bw(Y)-\mathcal P(Z)\)
+would grow linearly. For a positive deficit the residual has excess
+at most \(W(S)\) by the ordinary sum bound. The no-grid case of Theorem~\ref{thm:two}
+with relative error at most \(1/4\) bounds the deficit by
+\(W(S)(1+\log 3)/(1-\log(7/4))\).
+This is independent of \(b\), a contradiction.
+\end{proof}
+
+Grouping the legs at their occupied sites preserves the price
+of every coefficient array by compatibility. Distinct readers
+within each support identify the grouped target with an ordinary
+list of shared labels, up to independent basis permutations.
+The same permutations preserve the Frobenius error. Thus the
+no-grid theorem applies to every power, as formalized in
+\texttt{ATG.Mesh.correlation}.
+
+\subsection{From multiplicities to a single measure}
+Powers and disjoint products preserve the distinct-reader condition
+within each support. We can therefore use the correlation theorem
+on such products with a single scalar field and ambient flat.
+On a fixed metric space with at least one ordinary system, equip
+the systems with the topology of pointwise evaluation on all finite
+placed tensors. These coordinates separate systems, since binary
+diagonals also recover the underlying diversity. The space is compact
+Hausdorff. To see compactness, take an ultrafilter of systems and
+use the spectral limit with scale one and constant representatives
+of each site. The limiting system has the same distances and realizes
+all the coordinate limits.
+
+Let \(f_i\) be a family of continuous real functions on this compact
+space. Suppose that for every finite list and nonnegative integer
+multiplicities the supremum of \(\sum_i m_i f_i\) is nonnegative.
+Then there exists one regular probability measure integrating each
+\(f_i\) to a nonnegative number. Rational weights follow by clearing
+denominators. For any fixed finite list, boundedness of the
+\(f_i\) permits uniform approximation of real weighted sums.
+Their nonnegative cone therefore misses the open cone of strictly
+negative continuous functions. Separation in the uniform norm gives
+a nonzero linear functional nonnegative on the first cone and
+nonpositive on the second. By continuity it is positive on nonnegative
+functions. Its value on the constant one is strictly positive, since
+that function bounds every element up to scaling. Normalize and
+apply the Riesz representation theorem.
+
+Take \(f_i=H(X_i)+W(S_i)\log(\gamma_i^{-2})-w(Y_i)\).
+The resulting integral is additive on nonzero tensor products.
+For clarity, put \(u_i=W(S_i)\log(\gamma_i^{-2})\).
+For each test the signed average above gives nonzero arrays
+\(Z_i(b)\) with
+\[
+ H(Z_i(b))\leq b\bigl(H(X_i)+u_i\bigr)+B_i .
+\]
+Here \(B_i=5W(S_i)\) suffices. For fixed nonnegative integer
+multiplicities \(m_i\) of positive sum, multiply the arrays
+\(Z_i(b)^{\otimes m_i}\) on disjoint legs and likewise the targets.
+Their cosine is at least \(2^{-\sum_i m_i}\). Apply
+Theorem~\ref{thm:signed} to this one product test. Its price supremum
+is at least \(b\sum_i m_i w(Y_i)-C\), where one may take
+\(C=2W(\bigcup_i S_i)\sum_i m_i\) independently of \(b\).
+Product additivity bounds the supremum of \(\sum_i m_i f_i\)
+from below by \(-(C+\sum_i m_i B_i)/b\). Letting \(b\) grow gives
+the required multiplicity bound. Only the term that disappears uses
+the width of the union. The resulting single probability measure
+therefore keeps all the separate widths. For the placement convention
+above, \texttt{ATG.Mesh.simultaneous} gives this measure
+and the additive product identity in one statement. The parallel
+result \texttt{Sample.labels\_measure} allows repeated readers of
+one label at one site and assumes stability on those additional
+formats as well.

@@ -1,0 +1,57 @@
+\subsection{What has to agree across sets of sites}\label{sec:systems}
+
+The slides linked from issue~\#99 describe the compatibility of
+tensor evaluations across sets of sites~\cite[slides~14--15]{slides}.
+In their preprint Bryant and Tupper~\cite[Definition~1]{euclidean-diversity} start
+with a functional \(\varphi_A\) and scale \(\delta(A)\) for each finite
+set. If \(\varnothing\ne A\subseteq B\), one can regard a tensor on
+\(A\) as a tensor on \(B\) by giving every extra site a
+one-dimensional factor. Write this operation as \(\mathrm{pad}_B\).
+For a nonzero \(T\) the compatibility they require is
+\[
+  \delta(A)\log_2\varphi_A(T)
+    =\delta(B)\log_2\varphi_B(\mathrm{pad}_B T).
+\]
+At zero scale their functional takes value one on nonzero tensors.
+Their Theorem~2 derives a semidiversity from a spectral system.
+Their Corollary~4 characterizes spectrality on finite sets of size at
+least two by a single spectral point and gives a criterion by finite
+restrictions for infinite sets.
+
+Our input consists of prices for tensors whose legs are placed at
+sites. A site with no legs receives a unit factor when legs are
+grouped. This explains the occurrence of padding. A site with two
+legs receives their tensor product. Forgetting repetitions in a
+binary diagonal therefore needs an argument about this product,
+given in Proposition~\ref{prop:ordinary-comparison}. That proposition
+starts with the compatible evaluations already supplied on one
+side of the correspondence. It leaves the construction from a
+single spectral point in Corollary~4 outside its scope.
+
+The distinction affects what we can offer in response to the
+authors' question about intersecting submodularity
+\cite[\S7, item~1]{euclidean-diversity}. The adapter imports that
+inequality from the tensor library. It uses the inequality to
+explain the hull step. A direct proof of the inequality from
+their spectral axioms remains a separate problem.
+
+There is a similar distinction on three sites. In their Theorem~5
+the supremum of the sum of the three pair values divided by the
+triple value, over all nonzero spectral semidiversities on those
+sites, gives the matrix multiplication exponent. Our example in
+Section~\ref{sec:examples} excludes one table by an upper bound on
+the triple value. It does not compute that supremum. Their
+Section~6 interprets the Euclidean price result in terms of
+mean width. The flat law below identifies the diagonal price on
+a patch given a system of prices there.
+
+\paragraph{Why the order of proof matters.}
+Just before the flat diagonal law, ATG credits Bryant and Tupper
+with recognizing the price as mean width~\cite[\S4]{atg}. The next
+paragraph uses convexity of the price in one additional site to
+obtain hull invariance. If the mean width formula were already
+available, hull invariance would follow from it. But the argument
+needs hull invariance to establish that formula. This is where the
+order suggested in issue~\#99 makes a difference. We first derive
+hull invariance from the finite-set inequality and pair distances,
+then ask which later steps still use convexity.

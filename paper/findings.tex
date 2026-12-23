@@ -1,0 +1,86 @@
+\phantomsection
+\section*{What the formalization established}
+\addcontentsline{toc}{section}{What the formalization established}
+\label{sec:findings}
+
+\noindent\textbf{How far does the reconstruction succeed?}
+For the cost of sharing a bit, ATG specializes Bryant and Tupper's
+theory of diversities. It enriches this geometry with rules for pricing
+other tensors. Of 59 entries in ATG~\cite{atg}, the project classifies
+49 as reconstructed, one as reused and two as definitions.
+The remaining seven are listed below.
+
+\medskip
+\noindent{\sffamily\bfseries\color{deep}What can be recovered from diversities}\par
+\smallskip
+\noindent Think of a group of sites reading the same bit. What does it cost
+to add another reader? The Lean formalization derives a pseudometric from the relaxed
+Bryant--Tupper axioms, a metric under separation, and the diameter
+and tree bounds~\cite{bt}. A four-site example shows the limit of these axioms.
+Adding a midpoint can raise the cost from 6 to 7 even when all pair
+distances agree with the Euclidean ones.
+
+For the shared bit, ATG supplies two facts on a convex region.
+Pair prices are Euclidean distances, and the prices of overlapping groups
+satisfy an inequality called \emph{intersecting submodularity}. Together
+these facts imply that adding a reader inside the group's convex
+hull costs nothing. This implements Tupper's suggestion~\cite{discussion}.
+The Lean code imports the inequality from the existing tensor proofs
+(Sections~\ref{sec:strategy}--\ref{sec:hull}).
+
+\medskip
+\noindent{\sffamily\bfseries\color{deep}Where tensor geometry adds information}\par
+\smallskip
+\noindent Take three sites at distance one from each other. A diversity satisfying
+the same overlap inequality can charge two for the triple. A spectral
+tensor price can charge at most \(3/2\) (Section~\ref{sec:examples}).
+Thus only a proper subclass of diversities can arise this way. To recover prices
+for arbitrary tensors, the diversity must also carry compatible rules for
+evaluating those tensors (Proposition~\ref{prop:ordinary-comparison}).
+The arithmetic construction preserves old prices while adding new
+sites. This gives price systems on the line and in the plane
+(Sections~\ref{sec:insertion}--\ref{sec:plane}).
+
+\medskip
+\noindent{\sffamily\bfseries\color{deep}Which proofs remain open in this reconstruction?}\par
+\smallskip
+\noindent The central gap is ATG~5.8. In the source argument, the five partial
+constructions below feed into the step from one dimension to the next.
+Proving 5.8 would also settle 5.9 here. These seven gaps were already recorded when Codex found
+Bryant and Tupper's preprint~\cite{euclidean-diversity}. All remain open. Each number
+links to the corresponding gap in Section~\ref{sec:seven}, pp.~\pageref{sec:seven}--\pageref{end:seven}.
+
+\medskip
+{\small\noindent
+\begin{tabular}{@{}p{.177\linewidth}@{\hspace{.027\linewidth}}p{.795\linewidth}@{}}
+\toprule
+\textbf{ATG} & \textbf{What remains to be proved}\\
+\midrule
+\hyperref[gap:5.8]{\textbf{5.8}}\enspace Conditional &
+Construct modular spectral flats in every positive finite dimension. The line and plane are covered. Dimension three is the first missing case.\\[4pt]
+\hyperref[gap:5.9]{\textbf{5.9}}\enspace Conditional &
+Obtain compatible invariant prices on Hilbert spaces. Both directions of the equivalence with 5.8 are checked. Existence is still conditional.\\[4pt]
+\hyperref[gap:9.1]{\textbf{9.1}}\enspace Partial &
+Speed up programs uniformly under cube exclusion. Costly blocks still need a positive
+price gap and the required precision for every allowed placement.\\[4pt]
+\hyperref[gap:10.1]{\textbf{10.1}}\enspace Partial &
+Compress to the prescribed precision while meeting both error bounds
+and the limits on work, messages and decoding at the same time.\\[4pt]
+\hyperref[gap:11.1]{\textbf{11.1}}\enspace Partial &
+Complete one compression step. Selection works once the addresses and
+masks are supplied. Construct them and move the data within budget.\\[4pt]
+\hyperref[gap:13.1]{\textbf{13.1}}\enspace Partial &
+Route one tagged layer uniformly. The proof handles a fixed history.
+The current cost bound for trying every history is too large.\\[4pt]
+\hyperref[gap:14.1]{\textbf{14.1}}\enspace Partial &
+Reduce the cost of the next stage beyond the small cases already
+covered, preserving capacity, precision and the price gap together.\\
+\bottomrule
+\end{tabular}\par}
+
+\medskip
+\noindent{\small\hyperref[sec:controller]{Dimension step}\enspace
+\textbar\enspace\hyperref[sec:scope]{Scope}\enspace
+\textbar\enspace\hyperref[sec:guide]{Appendix guide}\enspace
+\textbar\enspace\hyperref[sec:evidence]{Evidence}\enspace
+\textbar\enspace\hyperref[sec:credits]{Mathematical credit}}\par

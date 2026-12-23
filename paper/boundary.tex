@@ -1,0 +1,97 @@
+\section{Stability on a modular flat}
+\label{sec:boundary}
+
+Theorem~\ref{thm:two} below bounds the possible saving in price
+when a shared-label tensor is approximated with both a divisible
+error and a small error in norm. Its hypothesis throughout is a
+modular system on the Euclidean space in question.
+
+The proof compares two estimates for the same sum of tensors.
+A boundary construction forces the sum to be expensive. A count
+of the two kinds of error bounds the price of each summand.
+The cost of choosing a summand must be small enough for these
+estimates to constrain the price of the approximation.
+
+\subsection{Reducing the estimate to one finite sum}
+ Write \(\Delta=w-P\) for the price deficit of a
+proposed approximation, \(K,L\geq0\) for two excess charges and
+\(W_0\geq0\) for the label cost of one selector. Set
+\[
+ a=\log(1+3\epsilon),\qquad b=\frac{B}{B+Q},\qquad
+ \epsilon,B\geq0,\quad Q>0,\quad a+b<1 .
+\]
+For \(p,q\geq0\) with \(p+q\leq1\), put
+\[
+ \mathcal H(p,q)=-p\log p-q\log q-(1-p-q)\log(1-p-q),
+ \qquad C(p,q)=pK+qL+W_0\mathcal H(p,q),
+\]
+with \(0\log0=0\).
+
+\begin{definition}
+The \emph{boundary sum condition} requires the following data for
+every \(l>a,\ u>b,\ l+u<1\) and every \(\tau>0\).
+There are an enriched system over the chosen field, a placement
+\(x\) with occupied set \(S\), and a finite family of tensors
+\(T_j\) of one format with nonzero sum. For some scale \(N>0\)
+and \(w'\in\mathbb R\), writing \(m\) for the family size, require
+\[
+ H\Bigl(\sum_jT_j,x\Bigr)\geq N(w'-\tau),\qquad
+ \delta(S)\log m\leq N\tau .
+\]
+For each nonzero \(T_j\) there must be \(0\leq p_j\leq l\) and
+\(0\leq q_j\leq u\) such that
+\[
+ H(T_j,x)\leq N\bigl(w'-(1-p_j-q_j)\Delta+C(p_j,q_j)+\tau\bigr).
+\]
+\end{definition}
+
+\begin{proposition}
+The boundary sum condition implies
+\[
+ (1-a-b)(w-P)\leq aK+bL+W_0\mathcal H(a,b).
+\]
+\end{proposition}
+\begin{proof}
+By the ordinary sum estimate, one nonzero summand costs at least
+\(N(w'-2\tau)\). Its two fractions \(p,q\) satisfy
+\((1-p-q)\Delta\leq C(p,q)+3\tau\).
+To move the fractions to the cutoffs we need a ratio estimate,
+since the entropy itself can decrease when one fraction increases.
+
+Set \(r=1-p-q\), \(s=1-l-u\). The entropy comparison with the
+strictly positive distribution \((l,u,s)\) gives
+\[
+ \mathcal H(p,q)\leq -p\log l-q\log u-r\log s.
+\]
+Indeed apply \(\ln t\leq t-1\) to the ratio of the reference
+weight to the actual weight on each positive coordinate, multiply
+by the actual weight and sum. Omitted reference weights are
+nonnegative. Multiplying by \(s\) and using \(sp\leq rl\)
+and \(sq\leq ru\) yields \(s\mathcal H(p,q)\leq r\mathcal H(l,u)\).
+The two linear charges obey the same comparison. Since \(0<s\leq r\)
+we deduce \(s\Delta\leq C(l,u)+3\tau\). Take \(l=a+\tau\),
+\(u=b+\tau\) and let \(\tau\) decrease to zero. Continuity also
+covers \(a=0\) or \(b=0\).
+\end{proof}
+
+The formal result is \texttt{ATG.Modular.two\_error\_of\_boundary}.
+The main point of Theorem~\ref{thm:two} below is to produce both
+bounds for one family.
+
+There is a separate, unconditional asymptotic result in the scope of
+the upstream \texttt{RobustPrice} specification. For a planar
+wire and triple target of price \(w\), fix \(u,v\in\mathbb N\),
+\(g>0\), \(h\geq0\) and \(uh<vg\). At all sufficiently large
+powers \(n\), the result excludes a pair of arrays with the
+upstream upper price predicates at \((w-g)n\) and \((w+h)n\),
+respective grids \(2^{-un}\mathbb Z\) and \(2^{vn}\mathbb Z\),
+and absolute residual of \(\ell^1\) norm at most \(2^{-n}\).
+The proof of \texttt{ATG.no\_discount} identifies the label price
+by the width diversity and uses the upstream amplification and
+obstruction arguments \cite{robust}. It gives neither the finite
+Frobenius estimate for general supports nor the boundary sum condition.
+
+\input{flux}
+\input{interpolate}
+\input{copy}
+\input{retention}

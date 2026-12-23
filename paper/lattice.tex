@@ -1,0 +1,210 @@
+\subsection{A lift with a denominator charge}
+
+\begin{theorem}\label{thm:lattice-lift}
+Let \(T,X\) be integral arrays on \(I\), with \(i=|I|\geq2\)
+and some entry of \(X\) equal to one. Fix \(F=\mathbb R\) or
+\(\mathbb C\) and an even integer \(D_0\geq2\).
+Along a sequence of positive integers \(n\to\infty\), suppose that
+\(f(A_n)<f(X)^n\) for every normalized ordinary \(F\)-point \(f\)
+and that, entrywise,
+\[
+ T^n=A_n+P_n+N_n,\qquad
+ P_n\in D_0^{\lceil\lambda_n n\rceil}\mathbb Z,\qquad
+ |N_n|\leq D_0^{-\lambda_n n},\qquad D_0^{h_n}N_n\in\mathbb Z ,
+\]
+where \(\lambda_n\to\infty\) and \(h_n\in\mathbb N\). If
+\(k_0\in\mathbb N\) and
+\(\limsup_n n^{-1}\log(2+h_n)\leq k_0\), then
+\[
+                 T\preceq_{\mathrm M} X\otimes D_I(2^{k_0}).
+\]
+\end{theorem}
+
+\begin{proof}
+We give the counting argument for the charged case of
+\cite[Lemma 6.2]{atg}. First we construct maps at powers \(nb\)
+for one fixed \(n\) and all sufficiently large \(b\).
+Fix \(0<\delta\leq1\) and an integer accuracy rate \(c\geq1\).
+Write \(D=D_0\) locally. Choose nonnegative integers \(w,d_0,t_0\)
+such that
+\(D\leq2^w,\ |\Omega_X|\leq2^{d_0},\ \|X\|_\infty\leq2^{t_0}\).
+Choose an integer \(r\geq1\) with
+\(|\Omega_T|\leq2^{\delta r/16}\). Put
+\[
+ \begin{aligned}
+  \eta&=\delta n/16, & k&=cn, & U&=(k_0+1)n,\\
+  d&=d_0n, & t&=t_0n, & v&=d+t+wi .
+ \end{aligned}
+\]
+Take positive integers \(J,p\) with
+\[
+ J\geq U+wk+1+v+(k+1),\qquad
+ p\geq\bigl(w(k+1)+J\bigr)r .
+\]
+Taking equality makes \(p/n\) bounded independently of \(n\).
+We can therefore select one \(n\) so large that
+\[
+ \eta\geq1,\qquad \lambda_n n\geq p,\qquad
+ h+2\leq2^{k_0n+\eta},\qquad h=h_n .
+\]
+Suppress the index \(n\) and write \(Y=X^n\),
+\(Z=T^n-P=A+N\). Then \(Z\) and \(D^hA\) are integral,
+\(P\in D^p\mathbb Z\) and \(|N|\leq2^{-p}\).
+In particular \(A\) is rational even for complex comparison.
+In the remainder of the construction \(n\) and \(h\) are fixed. Set
+\[
+ x=2^\eta,\quad B=x^b,\quad Q=B^{1/(h+2)},\quad
+ R=2^v,\quad \tau=2^{-Jb}.
+\]
+
+\emph{Digit expansions of the ordinary restrictions.}
+As in the absolute case, strict comparison and repetition of a
+fixed batch give exact maps for \(A^s\) on at most \(C x^s\)
+copies of \(Y^s\), of entry magnitude at most \(2^{K(s+1)}\).
+Take integer \(K\geq1\). Taking real parts expands each product
+into at most \(2^i\) real products with the same bound on the
+factors. A sign can be included at one site. Put
+\(L=2Ki\), \(M=(h+2)L\). We claim that for every \(0\leq s\leq b\)
+there is an expansion
+\[
+ A^s=\sum_{\nu}D^{e_\nu}F_\nu+E,\qquad
+ \#\{\nu\}\leq Qx^s,\quad e_\nu\in\mathbb Z,\quad e_\nu\leq Lb,
+ \qquad \|E\|_\infty\leq\tau D^{-Mb}.
+\]
+Each \(F_\nu\) is the output of one copy of \(Y^s\) by integer
+maps of magnitude at most \(D\), with
+\(\|F_\nu\|_\infty\leq R^s\). For \(s=0\) take the unit exactly.
+
+Indeed, for \(1\leq s\leq b\) round down the real maps to
+\(f\) fractional places in base \(D\). The error per entry
+is at most \(2^{-f}\). There are at most
+\(2^i C x^s 2^{ds}\leq2^{ub}\) summands per output coordinate
+for a fixed \(u\). Telescoping the \(i\) factors gives total error
+at most
+\[
+          2^{(u+t)b}\,2^{(2Kb+2)i-f}.
+\]
+Thus \(f=\lceil(J+wM+u+t)b+(2Kb+2)i\rceil\) suffices.
+Each rounded entry times \(D^f\) is an integer of magnitude
+at most \(D^{2Kb+f}\). Successive division gives a signed digit
+expansion with places from \(-f\) through \(2Kb\).
+Choose one place per site for the entire local matrix and
+distribute the products. The sum of the selected places is at
+most \(Lb\), a bound fixed before choosing \(f\).
+The digit maps give
+\(\|F_\nu\|_\infty\leq2^{(d+t)s}D^i\leq R^s\).
+The extra count \(2^i C(f+2Kb+1)^i\) is at most \(Q\) for all
+large \(b\), since \(h\) is fixed.
+
+\emph{Removing the unbounded entries.}
+Expand \((P+Z)^b\) by the subset of positions occupied by \(P\).
+With \(a\) such positions the term vanishes modulo \(D^{kb}\)
+if \(pa\geq kb\), since \(Z\) is integral. Otherwise \(a\leq b/r\).
+Replace the entire product on these positions entrywise by its
+residue in \([0,D^{kb})\). This preserves the congruence before
+we approximate any \(Z\) factors. Pinning a unit coordinate of
+\(Y^a\) supplies each coordinate tensor of the residue separately,
+using at most
+\[
+                   |\Omega_T|^{na}\leq B
+\]
+copies, with map entries bounded by \(D^{kb}\).
+
+\emph{Returning to integral factors.}
+Expand the remaining \(Z\)'s as \(A+N\) and apply one digit
+expansion to all selected \(A\)'s together. Each digit term leaves
+a product \(D^e N^\ell\) on the remaining \(\ell\) positions.
+Here and below the specified positions are restored by local
+permutations. Allow \(q\) more generations of digit expansions,
+maintaining
+\[
+           (h+1)\ell\leq qb,\qquad e+qLb\leq Mb .
+\]
+Initially \(q=h+1\), since the first group contributes \(e\leq Lb\).
+If \(\ell\leq b/r\), supply the product exactly with real maps by
+the same coordinate construction, using at most \(B\) copies
+with entries bounded by \(D^{Mb}\). This includes \(q=0\).
+If \(\ell>b/r\) and \(e<(k+1)b\), omit the product at cost
+\[
+             D^e\|N\|_\infty^\ell
+             \leq 2^{w(k+1)b-p\ell}\leq\tau .
+\]
+
+In the remaining case expand \(N^\ell=(Z-A)^\ell\).
+Let \(a\) factors be \(-A\). If \((h+1)a<b\), then
+\(e-ha\geq kb\), so the whole term is divisible by \(D^{kb}\).
+In every retained term expand the remaining \(Z\)'s as \(A+N\).
+Collect all \(s\) factors of \(A\), of either sign, and use a
+single digit expansion. For a digit of exponent \(e'\) the new
+state has \(\ell-s\) positions, exponent \(e+e'\) and \(q-1\)
+generations. Both inequalities persist because
+\((h+1)s\geq b\) and \(e'\leq Lb\). The incoming multiplier is at
+most \(D^{Mb}\), and the unprocessed \(N\)'s have magnitude at
+most one. Thus each new expansion costs at most \(\tau\) in
+absolute error. Its integer outputs \(F_\nu\) preserve every
+subsequent lattice error and multiply subsequent absolute errors
+by at most \(R^s\).
+
+\emph{Counting the choices.}
+For \(D^e N^\ell\) the number of copies and total absolute error
+modulo \(D^{kb}\) are bounded respectively by \(C_q(\ell)\)
+and \(C_q(\ell)E_q(\ell)\), where
+\[
+ C_q(\ell)=B Q^q\bigl((2q+1)x\bigr)^\ell,\qquad
+ E_q(\ell)=(q+1)\tau R^\ell .
+\]
+The two stopping cases satisfy these bounds. At a recursive step
+fix the disjoint sets of negative and positive \(A\) positions.
+Their combined size \(s\) gives a count bound
+\(H=Qx^s C_{q-1}(\ell-s)\geq1\) and error at most
+\[
+           \tau+H R^s E_{q-1}(\ell-s)\leq H E_q(\ell).
+\]
+Summing \(H\) over the choices gives at most
+\[
+ B Q^q\sum_{s=0}^\ell\binom{\ell}{s}(2x)^s
+                  \bigl((2q-1)x\bigr)^{\ell-s}=C_q(\ell).
+\]
+This counts a sign only when a position leaves the recursion.
+The initial expansion of \(Z\) has just one choice of sign and
+satisfies the same estimate with \(q=h+2\) and incoming exponent
+zero. There are at most \(2^b\) choices of the \(P\) positions.
+Multiplying by their residues therefore gives the bounds
+\[
+ \mathcal C=2^b B C_{h+2}(b)
+          =2^b B^2 Q^{h+2}\bigl((2h+5)x\bigr)^b,\qquad
+ \mathcal E=\mathcal C D^{kb}(h+3)\tau R^b .
+\]
+Along any branch the local maps multiply at most \(h+2\) digit
+entries, one terminal coordinate entry and one residue entry.
+Their magnitudes are at most \(D^{h+2+(M+k)b}\).
+
+\emph{Conversion to modular comparison.}
+Since \(2h+5\leq4(h+2)\) and \(Q^{h+2}=B\), we have
+\[
+ \log\mathcal C\leq (k_0 n+3+5\eta)b
+   \leq(k_0+\delta/2)nb\leq Ub.
+\]
+For large \(b\), \(h+3\leq2^b\), so
+\(\mathcal E\leq2^{(U+wk+1+v-J)b}\leq2^{-(k+1)b}\).
+Keep the lattice multiples fixed and round the final real maps
+to dyadics. There are at most \(2^{(U+d)b}\) summands per output
+entry, with input magnitude at most \(2^{tb}\). The same
+telescoping estimate as above gives error at most \(2^{-kb-1}\)
+with height \(O_n(b)\). The combined error is at most \(2^{-kb}\),
+and \(2^{kb}\) divides \(D^{kb}\).
+
+Each copy of \((X\otimes D_I(2^{k_0}))^{nb}\) provides
+\(2^{k_0nb}\) copies of \(X^{nb}\). Thus
+\(\lceil2^{\delta nb/2}\rceil\leq2^{\delta nb}\) copies suffice,
+padding unused labels by zero. Finally, for a requested rate
+\(c_*\) and copy exponent \(\epsilon>0\), run the argument with
+\(c=c_*+1\) and \(0<\delta<\min(1,\epsilon)\).
+For a power \(nb+j\), \(0\leq j<n\), supply the integral factor
+\(T^j\) exactly by pinning and coordinate expansion. The finitely
+many remainders have bounded cost and magnitude. They preserve
+divisibility and for large \(b\) the extra \(nb\) bits cover both
+the magnitude loss and \(c_*j\). The copy count is then at most
+\(2^{\epsilon(nb+j)}\) and the height is linear in \(nb+j\).
+This proves the comparison at the stated endpoint.
+\end{proof}

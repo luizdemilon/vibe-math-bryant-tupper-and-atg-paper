@@ -1,0 +1,30 @@
+\resizebox{.97\linewidth}{!}{\begin{tikzpicture}[x=1bp,y=1bp,
+  font=\sffamily\small,text=deep,line cap=round]
+\definecolor{hair}{HTML}{ABC1CA}
+\definecolor{copper}{HTML}{AB451B}
+\draw[hair] (0,0)--(446,0) (0,150)--(446,150) (201,9)--(201,141);
+\node[anchor=west] at (3,136) {\textbf{A}\quad Three equal distances};
+\node[anchor=west] at (211,136) {\textbf{B}\quad Two different cuts};
+\draw[teal,line width=1.65bp] (52,44)--node[left=3bp] {\(1\)}
+ (96,120.21)--node[right=3bp] {\(1\)}
+ (140,44)--node[below=2bp] {\(1\)}cycle;
+\foreach \point in {(52,44),(96,120.21),(140,44)}
+  \fill[deep] \point circle (3bp);
+\node[text=copper,font=\large] at (96,71) {\(2\)};
+\node at (96,15) {Triple price exceeds \(3/2\)};
+\foreach \x/\cut in {292/I,376/II}{
+ \draw[hair,dashed] (\x,30)--(\x,102);
+ \node at (\x,113) {Cut \cut};
+}
+\draw[hair] (250,88)--(418,88) (250,48)--(418,48);
+\draw[teal,line width=2.35bp] (250,88)--node[above=1bp,xshift=-8bp,text=teal] {\(d\)}(334,88);
+\draw[copper,line width=2.35bp] (334,48)--node[above=1bp,xshift=-8bp,text=copper] {\(d\)}(418,48);
+\node[text=teal] at (221,88) {\(A\)};
+\node[text=copper] at (221,48) {\(B\)};
+\foreach \x/\mark in {250/0,334/1,418/2}{
+ \fill[deep] (\x,88) circle (3bp);
+ \fill[deep] (\x,48) circle (3bp);
+ \node at (\x,36) {\(\mark\)};
+}
+\node at (326,15) {The larger cut rank switches from \(A\) to \(B\)};
+\end{tikzpicture}}

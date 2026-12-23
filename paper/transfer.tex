@@ -1,0 +1,149 @@
+\subsection{Transfer for the whole plane}
+There is a second way to use the arithmetic estimates. It handles
+the price on the entire ambient space at once. Its geometric input is
+\texttt{Mesh.TraceLaw} for complex arrays in that space. This
+hypothesis packages existence of a compatible system and a lower
+bound for a shared-label array written as a sum of a main term, a
+small Frobenius error and a divisible error. On the plane this
+follows from Theorems~\ref{thm:plane} and~\ref{thm:two}. On a line
+the same conclusion uses only modular segment insertion and limits.
+
+Here is the reduction, with explicit growth quantifiers. All
+logarithms in this subsection are binary. Let \(Y\) be a product of
+shared labels with nonempty support of width at most three. Denote
+the whole-space supremum by \(w\). In \texttt{ATG.Radix.Cert} a certificate for \(V\)
+is a family \(p_i\in\mathbb Z[z_1,\ldots,z_n]\), one polynomial
+per entry, and a common \(v\in\mathbb C^n\) with \(p_i(v)=V_i\).
+Only finitely many variables occur. Degree means total degree,
+coefficient size means the largest entrywise sum of absolute
+coefficients, and parameter size means \(\max_j|v_j|\)
+(zero for no parameters). The price bound holds for
+\((p_i(z))_i\) at every complex assignment \(z\).
+Let \(J\to\infty\), let \(P\) eventually exceed every fixed power of
+\(J\), and suppose \(g\to0\), \(gJ^k\ge1\) eventually. Fix an
+integer \(k\ge2\) bounding the polynomial data before choosing
+\(B\ge 2k+1\). Put \(t=\lceil J^B\rceil\) and
+\(q=\lfloor P^{1/10}\rfloor\).
+
+\begin{proposition}
+For planar placements, for all sufficiently large indices there
+is no decomposition
+\[
+ Y^{\otimes t}=\sum_{j=1}^m a_j\bigotimes_{i=1}^t V_{ji}+G+L
+\]
+with \(G\) integral and divisible by \(2^q\),
+\(\|L\|_F\le t^{-8}\), and the following bounds. The sum of the certificate bounds
+in each row is at most \(t(w-g/2)\). The logarithm of
+the number of entries of \(Y\) and each certificate degree are at
+most \(J^k\). The log coefficient bounds are \(J^k\), and log
+sizes of the parameters and multipliers are bounded by
+\((1+t)^k2^{J^k}\). Finally
+\(\log m\le tg/100+J^k+k\log(1+t)\).
+\end{proposition}
+\begin{proof}
+Take the real part by pairing each summand with its conjugate. Absorb
+the factor \(1/2\) into each scalar multiplier before rounding. Replace the real and
+imaginary parameters by dyadic approximations. A monomial of degree
+\(d\) at inputs of magnitude at most \(2^M\) changes by at most
+\(d\,2^{-s}2^{(d-1)(M+1)}\) for digit error \(2^{-s}\), by
+telescoping. Multiplication by the coefficient norm and the square
+root of the format size still permits the required precision with
+\(\log s=O(J^k+k\log(1+t))\) for fixed \(k\).
+Use one formal radix variable in all the expansions, including the
+conjugates. The formal digit polynomials have Gaussian integer
+coefficients. Because the certificate coefficients are integers,
+each paired coefficient has the form \(a+\overline a\) with
+\(a\in\mathbb Z[i]\), hence is integral. Split the result
+at the low powers for which the geometric series times the largest
+coefficient norm is negligible. The retained functional is a linear
+combination of evaluations by interpolation. This is why the
+certificate bound must hold away from the specified assignment.
+
+The finite estimates in \texttt{ATG.Radix.scale\_at} and
+\texttt{exclude\_decomposition} choose the cut simultaneously with
+the precision. They clear the retained denominator, apply the
+two-error lower bound, and account for the interpolation nodes.
+The summation charge is at most \(3\log m\) before the node charge.
+After subtracting its \(3tg/100\) contribution the saving is
+\(47tg/100\). The remaining logarithmic costs are absorbed since
+\(tg\ge J^{B-k}\). All choices precede the field, tensor and
+certificates at that index.
+\end{proof}
+
+\paragraph{Common bounds for the two inputs.}
+For the varying field \(K\) of degree \(r\) require
+\[
+ \log r,\quad \log(r|\operatorname{disc}K|^{1/r}),\quad
+ \log(\#\text{entries of }Y),\quad d\ \le J^k .
+\]
+Here \(d\) bounds all certificate degrees. Their coefficient
+and parameter sizes have logarithms at most \(J^k\) and \(2^{J^k}\),
+respectively. Bound the maximum archimedean height and the weighted
+sum of finite heights of \(T\) \emph{each} by \(H\).
+
+\paragraph{Archimedean input.}
+In \texttt{Radix.Arch} the tensor \(T\) has size at most \(H\ge P\)
+and certificates of bound \(w+1\) at all embeddings. Away from a
+distinguished place a set of weight \(\rho\) admits approximations of
+accuracy \(2^{-Q}\) at \(w-g\), with \(\rho Q\ge H/g^4\).
+Require \(0\le Q\le2^{J^k}\). The distinguished embedding approximates
+\(Y\) within \(2^{-P^{1/5}}\), or a certified integer representative
+of its residue within \(2^{-H_0/g^4}\) for \(P\le H_0\le H\).
+The representative agrees with \(Y\) modulo \(2^q\), has
+Frobenius norm at most \(2^{H_0}\) and a certificate at \(w+1\).
+
+In the second case interpolate towards the representative and keep
+terms through degree \(\lfloor g^2t\rfloor\). At selected embeddings
+truncate the expansion about their approximants at this same degree.
+At most \(2g^2t\) factors pay the larger price. The logarithm of
+the number of error subsets is \(o(tg)\) by the binomial bound.
+The covering argument chooses a multiplier clearing denominators
+with the required divisibility. Its distinguished value is close to
+the reciprocal of the local real degree. The two embeddings at a
+complex place then contribute one copy together. The other
+unselected contributions are small. Taking the trace leaves the
+displayed decomposition with exponent \(k+1\) in place of \(k\).
+
+\paragraph{Finite input.}
+Use the fixed regular monic chart above, an extension of the ground
+field, a prime \(p\), and a set of places over \(p\) of weight at
+least \(J^{-k}\). Now \(P\le H\le PJ^k\), \(Q/P\) eventually exceeds
+every power of \(J\), and \(\log Q\le J^k\). Require the direct
+distinguished approximation. At each selected place a polynomial
+tensor of degree at most \(P\) and joint coefficient size at most
+\(QJ^k\) approximates \(T\) within \(2^{-Q}\) at a local point.
+At each archimedean place on a measurable half of the base disc,
+on every sheet, its values admit certified approximations within
+\(2^{-QJ^c}\) at price \(w-g\). The halves may vary. The same
+polynomial tensor must occur in the local and complex tests.
+
+The first multiplier can introduce a denominator at \(p\).
+Reduce the powered polynomial using the monic equation and clear a
+common chart denominator. Lift the scalar attached to each resulting
+coefficient tensor with its own denominator constraint. Subtract
+these corrections before taking the trace. At selected places the
+difference has the required divisibility, while at other finite
+places the lifts vanish to the required precision. At infinity,
+invert the sheet evaluation matrices and interpolate the remaining
+base polynomials on the good halves. One list of nodes works for all
+coefficients of a given polynomial family. Thus the corrected terms
+are sums of products of certified values with controlled scalar
+multipliers. The finite estimates in \texttt{Cover.Chart.assemble}
+give the decomposition with exponent \(3k\). In particular one may
+take \(B=6k+1\) and any fixed \(c\ge8(B+1)\). The threshold may
+depend on \(c\).
+
+\begin{corollary}
+For placements in the plane or on the real line, each of the two
+Archimedean alternatives and the finite-prime hypotheses just
+described is eventually impossible.
+\end{corollary}
+\begin{proof}
+Apply the proposition to the decompositions with the enlarged
+exponents. In Lean, \texttt{Radix.plane\_modular},
+\texttt{Radix.plane\_archimedean} and
+\texttt{Radix.plane\_finite\_prime} apply \texttt{Mesh.plane\_law}.
+The line versions use \texttt{Mesh.line\_law} in the same
+ambient-space proofs. The tensor coefficients are complex in both
+cases.
+\end{proof}

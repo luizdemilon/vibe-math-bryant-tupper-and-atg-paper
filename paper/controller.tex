@@ -1,0 +1,327 @@
+\section{The missing step from one dimension to the next}
+\label{sec:controller}
+
+The target is a saving in the price of \(E\) binary wires, each
+of length two. A saving alone is insufficient. It must exceed the
+loss allowed by the denominator and both errors in the lower bound
+of Section~\ref{sec:boundary}.
+
+Proposition~\ref{prop:execution} counts branches assuming a program
+with the specified outputs. Proposition~\ref{prop:two-constructions}
+uses this count to reduce induction to uniform descent and execution
+on the original tensor factors, following \cite[\S15]{atg}.
+Both are hypotheses. The later estimates for individual operations
+leave open whether one program can meet all the bounds simultaneously.
+Appendix~\ref{app:axes} gives a test on \(2d\) marked points and
+explains where estimates from individual cuts fall short.
+Proposition~\ref{prop:corner-comparison} reduces each positive
+dimension to a single specified comparison. In dimension three,
+Proposition~\ref{prop:fixed-six} does so on six sites.
+
+\subsection{The lower bound that an upper construction must violate}
+In a modular \(k\)-flat, Theorem~\ref{thm:two} supplies
+the lower estimate in dimension \(k\). If the next flat fails to
+exist, Theorem~\ref{thm:modular-extension} supplies a uniform
+corner gap. One must still construct the upper estimate from this
+gap. In particular the compression, routing and recovery arguments
+must meet the specified height and error rates using only the
+current flat.
+In the checked reduction these tasks meet at an array of \(E\)
+binary wires joining opposite coordinate vectors. The exact squared
+Frobenius norm is \(2^E\), while the entry count is \(2^{2E}\).
+An entrywise small error \(2^{-4E}\) therefore gives relative error
+at most \(2^{-7E/2}\). Gathering at zero makes both excesses vanish.
+For \(E\geq6\) and \(2(1+B/(4E))\leq2^{3E/2}\), the frame estimate gives
+\[
+  2E-\mathcal P(Z)\leq W(S_k)\bigl(\log(2(1+B/(4E)))+4/\ln2\bigr),
+\]
+where \(S_k=\{\pm e_i\}_{i=1}^k\) and \(2^B\) clears the
+denominator of \(Z\). Here the assumed high error is divisible
+by \(2^{4E}\). The complementary construction has to realize,
+for arbitrarily large \(h\), such arrays with
+\(2(1+B/(4E))\leq2^h\), \(h\leq3E/2\) and a saving of at least
+\(h^2\). The two demands are incompatible for fixed \(k\).
+The opposite-coordinate estimate is \texttt{ATG.Mesh.barrier}.
+Its asymptotic version gives a logarithmic bound when
+\(\log(B+1)=o(E)\), and excludes any fixed positive power saving
+for \(B\leq E^2\) eventually. The reduction
+\texttt{ATG.Mesh.dimensions\_of\_network} takes the upper
+construction alone as its remaining argument.
+Proposition~\ref{prop:two-constructions} derives that argument
+from uniform descent and compilation. Lemma~\ref{lem:board} in Appendix~\ref{app:controller}
+supplies the routing graph for a single interval split.
+
+In particular, for fixed \(k\) the proposed network would imply
+\[
+ h^2\leq W(S_k)\bigl(h+4/\ln 2\bigr).
+\]
+Dividing by \(h^2\) and letting \(h\) grow gives a contradiction.
+The unresolved implication is from the corner gap to the existence
+of such networks. Section~\ref{sec:plane} bypasses this implication
+in dimension two. It does so by detecting a failure of the tree
+four-point condition. A Euclidean plane already exhibits this failure,
+so the same criterion cannot force a third dimension.
+
+
+\subsection{Recovering a saving from a prescribed execution}
+Work on \(E\) pairs of binary pins. The two ends of rail \(i\)
+are at \(-e_{a(i)}\) and \(+e_{a(i)}\) in the existing \(k\)-flat.
+Let \(I\) denote the indicator of equality on every pair. Denote the
+width of the full set of \(2k\) possible sites by \(W_k\).
+For an array \(A\), write \(A\in\mathcal E_{p,q}\) when each entry
+is in \(2^p\mathbb Z+[-2^{-q},2^{-q}]\). Let \(\mathcal P\) be the
+supremum over ordinary real spectral systems on the whole \(k\)-flat.
+
+A pair of histories with opposite signs has the same sum as
+an empty list. The execution requirement below keeps track of
+each nonzero occurrence at a given boundary.
+
+\begin{proposition}\label{prop:execution}
+Let \(0<\delta\leq 2\) and \(E\geq1\).
+For each setting \(z\) of the nonrail pins take arrays \(X_z,Y_z\)
+such that
+\[
+ X_z-Y_z-C_z\in\mathcal E_{1000E,1000E},\qquad
+ C_z\in2^{-B}\mathbb Z,\qquad
+ \mathcal P(C_z)\leq(2-\delta)E .
+\]
+The grid condition is entrywise. Take a set of distinct binary
+selectors \(d\) of lengths at most \(m\), each with an auxiliary
+word of prescribed length at most \(w\). Each request \(r\) consists of
+one selector and one such word. It selects \(z_r\), an integer
+\(j_r\) with \(|j_r|\leq100E\), and a permutation of rails preserving
+each axis and sign. The permutation depends only on the selector.
+Use primes to denote permuted arrays. Put
+\[
+ T=\sum_r2^{j_r}X'_{z_r},\qquad
+ \widehat T=\sum_r2^{j_r}Y'_{z_r},\qquad
+ t=m+1+w .
+\]
+Require \(t\leq800E\) and \(W_kt\leq \delta E/2\).
+
+Suppose the following two finite constructions are available.
+\begin{enumerate}
+\item A chain of signed substitutions with \emph{total} error
+\(\widehat T-A\in\mathcal E_{20E,20E}\) takes \(\widehat T\) to
+\(A=\sum_v2^{q_v}\sum_{s\in S_v}u_{v,s}\).
+Here \(q_v\) is integral, \(u_{v,s}\) is a signed integer array
+bounded in absolute value by one. At each boundary \(x\), at most
+\(2^{9E}\) pairs \((v,s)\) have \(u_{v,s}(x)\ne0\).
+\item At each boundary \(x\), expand every \(X'_{z_r}(x)\)
+as a sum over its computation traces. Multiply each contribution
+by \(2^{j_r}\) and discard zeros. Require a bijection of this list
+with the nonzero occurrences in the list consisting of \(I(x)\)
+and all \(2^{q_v}u_{v,s}(x)\) with \(-30E\leq q_v<20E\).
+Matched terms have the same sign and power of two. The bijection
+may depend on \(x\).
+\end{enumerate}
+Then there is an array \(C\) of denominator dividing \(2^{B+100E}\)
+with
+\[
+ I-C\in\mathcal E_{4E,4E},\qquad
+ \mathcal P(C)\leq 2E-\delta E/2.
+\]
+\end{proposition}
+\begin{proof}
+The number of requests is at most
+\((2^{m+1}-1)2^w\leq2^t\). Set \(C=\sum_r 2^{j_r} C'_{z_r}\).
+Permuting rails preserves the price by grouping pins at their
+unchanged sites. Scalar multiplication can be implemented on one
+leg. For every ordinary system the sum estimate therefore costs at
+most \((2-\delta)E+W_kt\). In the zero case the claimed upper
+bound is nonnegative. The smallest allowed shift gives the
+denominator, and the other extreme shift and the count of requests
+give \(T-\widehat T-C\in\mathcal E_{100E,100E}\).
+
+Let \(F\) be the part of \(A\) in the stated exponent window.
+Terms at or above the upper cutoff are multiples of \(2^{20E}\).
+At a fixed boundary only surviving traces contribute, so the
+lower tail costs at most \(2^{-30E}2^{9E}=2^{-21E}\)
+in absolute value. The chain bound is cumulative. For instance, at most
+\(2^{20E}\) rounds at precision \(40E\) suffice, since the small
+errors sum to at most \(2^{-20E}\) and divisibility persists
+(Section~\ref{sec:histories}).
+Thus \(F-\widehat T\in\mathcal E_{20E,19E}\).
+Summing matched terms at each \(x\) gives \(T(x)=I(x)+F(x)\), even when
+many traces set the same pins. Subtract the two residuals to get
+\(I-C\). Both large terms are divisible by \(2^{4E}\) and
+\(2^{-100E}+2^{-19E}\leq2^{-4E}\).
+\end{proof}
+
+To see the precise asymptotic requirement, take an unbounded set
+of positive integers \(h\) with \(E\geq2^{h/2}\) and \(B\leq Eh^q\)
+for a fixed \(q\). For large \(h\),
+\[
+ h^2\leq\delta E/2,\quad h\leq3E/2,\qquad
+ 2\left(1+\frac{B+100E}{4E}\right)\leq52+h^q/2\leq2^h.
+\]
+Thus executions at these scales under the cube gap in dimension
+\(k+1\) would give the upper construction required by
+\texttt{Rail.Network}. The trace bijection must account
+for the program reading its own input and for every accepted
+descriptor pair. It remains a construction obligation, as do the
+physical scheduling and cost hypotheses of the substitution chain.
+
+\subsection{A conditional reduction to two constructions}
+\label{sec:two-constructions}
+
+Write \(h=2^\ell,\ V=2^h,\ T_0=2^{\ell^4}\) and \(e=T_0P\).
+Here \(P h^A=V\), and a layout with \(p\) rails per direction
+and factor gives \(E=T_0kp\) and \(64E\leq e\leq128E\).
+An elementary factor has \(P\) binary pins, integral gate entries
+in \(\{-1,0,1\}\), arity at most three, and size at most \(V\).
+For fixed \(k\), consider the following two hypotheses.
+
+\paragraph{Uniform descent.}
+There is a positive \(a\). For each \(0<\kappa<a/10\),
+each sufficiently large fixed \(K\), each \(A\geq1\) and each fixed
+number \(j\) of stages, require a gap \(0<d\leq2\). The same gap
+must serve all \(j\) levels. On all sufficiently
+large layouts, an admissible stage of cost \(Y\) between \(e\)
+and \(T_0V\) can be replaced by another of cost at most
+\[
+ (Yh^{-a}+e)h^{4\kappa}.
+\]
+Its block exponent increases by at most \(b\ell^2\), for fixed \(b\).
+The descriptor bounds at all \(j\) levels are \(V^{o(1)}\).
+On each fixed nonrail row the difference consists of at most
+\(2^{V^{o(1)}}\) discarded arrays of price at most \((2-d)E\)
+and denominator dividing \(2^{eh^q}\), up to
+\(\mathcal E_{1800E,1800E}\).
+The precise uniformity, admissibility and circuit requirements are in
+\texttt{Acceleration.UniformStepAfter}. In particular the replacement
+serves all rows and price tests.
+
+\paragraph{Execution on the original factors.}
+For some \(\epsilon>0\) and arbitrarily large \(K\), choose \(A\ge1\).
+For every fixed positive gap at most two and subpower descriptor
+bound, require unboundedly many \(\ell\) with a layout and one
+elementary program working for every admissible shortened program
+of cost at most \(eh^\epsilon\). It must supply the two finite
+constructions in Proposition~\ref{prop:execution} and the stated
+selector bounds. In the concrete formulation
+\texttt{Rail.Programs}, the elementary program has no free scalar.
+Its accepting assignments at each boundary must correspond to
+the nonzero signed branch terms assigned to the request, preserving
+their signs. More precisely, the assignment \(f\) of branches to
+requests satisfies \(j_{f(y)}=q_v\) for a retained \(y=(v,s)\)
+and gives shift zero for the identity. The matching of nonzero
+assignments within a fibre may vary with the boundary
+(\texttt{Rail.Compiled} in \texttt{RailPrograms.lean}).
+Rejected assignments contribute zero.
+The order of choices is essential. The block may depend on the
+gap and the descriptor bound. It must be fixed before the particular
+shortened program. Only the plan for executing that program comes
+later.
+
+For this application both hypotheses may use the same restricted
+class of layouts. For example, choose identical pin positions for
+corresponding rail ends across copies. In every copy reserve \(2kp\)
+distinct pins indexed by sign, direction and local rail, then number
+the other pins independently. This gives such a layout because
+\(2kp\le P\). A shortening restricted in this way would suffice
+for dimension induction, while a shortening theorem for arbitrary
+positions in each copy would require a further argument.
+
+The distinction occurs even with the stated numerical bounds.
+Take two copies and the same local rail label in both. Starting
+from a common layout, exchange the two ends of that rail in just
+the first copy. Each end still belongs to the correct copy, the
+axis map is unchanged, and every count is preserved. If the new
+layout were common, comparison with the unchanged second copy
+would identify the two pin positions of the first rail,
+contradicting injectivity. Thus the permitted layouts form
+different classes. This example says nothing about the cost
+of converting between them.
+
+\begin{proposition}\label{prop:two-constructions}
+If the two hypotheses hold under the gap in dimension \(k+1\)
+for every existing modular \(k\)-flat, then modular flats exist
+in every positive finite dimension.
+\end{proposition}
+\begin{proof}
+Choose \(\epsilon\) first. Take \(0<\kappa<\min(a/10,\epsilon/8)\), then a common \(K\), then \(A\).
+Starting from \(Y_0/e\le h^A\), the first estimate gives
+\[
+ \frac{Y_j}{e}\le h^{A-j(a-4\kappa)}
+        +h^{4\kappa}\sum_{i<j}h^{-i(a-4\kappa)}
+\]
+as long as stages continue. A bounded number suffices to leave
+room even for the fixed permutation layers. This choice of \(j\)
+uses only \(A,a,\kappa,\epsilon\). Hence the gap \(d\) may be
+chosen afterwards. If the current cost is below \(e\), retaining
+the same stage gives zero error and meets the stated bound for
+any \(Y\ge e\). Otherwise take \(Y\) equal to the current cost.
+The loss of
+\(O(j\ell^2)\) replica bits leaves at least \(K\ell\) bits.
+Since \(V\le e\le128E\) eventually, the logarithm of the total
+number of discarded arrays is \(o(E)\).
+Their sum costs at most \(W_k\) times this logarithm beyond
+the maximum. The denominator bound persists and addition of the
+fixed number of residuals fits within \(\mathcal E_{1000E,1000E}\).
+This supplies the initial estimate of Proposition~\ref{prop:execution}
+with a fixed gap.
+
+For each request, expand the product of the elementary factors
+over assignments of their internal wires. Discard zero products.
+The correspondence, with the prescribed shifts, identifies each term
+at that boundary with the corresponding weighted branch occurrence.
+The union of the fibers of the assignment map is canonically
+the whole branch set. Thus the trace hypothesis holds, counting
+distinct occurrences even when they have identical data.
+Finally \(E\ge V/128\ge2^{h/2}\) and \(eh^q\le Eh^{q+1}\)
+eventually. The proposition and the preceding asymptotic argument
+supply the upper construction on the original \(k\)-flat. The
+opposite-coordinate lower bound rules out the gap, so the
+line and dimension induction apply.
+\end{proof}
+
+In this reduction the current dimension is fixed throughout the
+price estimates. The construction of a physical descent and of the
+universal program remains open in the formal reconstruction.
+
+\paragraph{Which blocks actually need shortening?}
+There is a range in which the shortening problem can be solved
+for every layout. It is important to check whether the elementary
+factor in the second construction can be chosen in that range.
+
+\begin{proposition}\label{prop:cheap-block}
+Fix \(K\) and \(\epsilon>0\). For all sufficiently large \(\ell\),
+if \(1\leq P\leq V\) and
+\(\operatorname{cost}(X)\leq P h^{\epsilon/2}\), there is an exact
+replacement of cost at most \(eh^\epsilon\), with the required
+replication, address and descriptor bounds. On an existing modular
+\(k\)-flat, for \(k\geq1\), the universal execution hypothesis
+forces a choice of blocks of strictly greater cost at arbitrarily
+large scales. In particular its exponent \(A\) satisfies \(A>\epsilon/2\).
+\end{proposition}
+\begin{proof}
+Start with the \(T_0\) independent copies of \(X\). Realize the
+initial stage on the fixed switch board, including its identity
+permutation. The board costs at most \(56e\ell^4\). Thus the cost
+in units of \(e\) is at most \(h^{\epsilon/2}+56\ell^4\le h^\epsilon\)
+eventually. The initial replication exponent is \(\ell^4\ge K\ell\),
+so the core and board meet both divisibility conditions. Since
+\(P\le V\), the cost also fits the address bound \(V^2\) eventually.
+There are no extra settings beyond the initial metadata. Its
+descriptor bound is subpower. Equality holds before fixing any
+row, so all three error arrays can be zero for every layout.
+
+Now fix the positive gap and this particular descriptor bound
+\emph{before} choosing the elementary factor. If a factor in the
+stated cost range admitted universal execution, apply it to the
+exact board just constructed. Take \(q=0\) in the denominator bound.
+The count inequalities give \(E\ge 2^{h/2}\) and \(e\le Eh\)
+eventually. Proposition~\ref{prop:execution} would then give the
+forbidden upper estimate on the existing flat at arbitrarily large
+scales. Thus the factor must cost more than \(Ph^{\epsilon/2}\),
+while it costs at most \(Ph^A\).
+\end{proof}
+
+Consequently the full shortening statement in \cite[Theorem~9.1]{atg}
+is equivalent to its restriction to the more expensive blocks.
+For the converse direction, enlarge the descriptor allowance to
+include the initial metadata and take the larger of the two scale
+thresholds. This is \texttt{Acceleration.shortens\_iff\_large}.
+The necessity argument is \texttt{Rail.programs\_need\_saving}.
+It does not produce the expensive blocks or a program for them.

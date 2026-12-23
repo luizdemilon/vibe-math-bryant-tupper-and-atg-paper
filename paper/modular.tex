@@ -1,0 +1,348 @@
+\section{Modular comparison of rational tensors}
+\label{sec:modular}
+
+An enriched system records the value of every tensor at each
+placement. This extra information lets us impose an arithmetic condition
+on the spectral points while keeping the same notion of semidiversity.
+We establish the comparison theorems of \cite[Section~5]{atg} in the
+rational tensor semiring of Section~\ref{sec:ordinary}. Throughout this
+section \(I\) is finite, \(p=|I|\geq 2\), and logarithms have base two.
+All linear maps and all entries of the arrays are rational.
+We include zero in \(\mathbb N\).
+
+\subsection{Two errors and bounded maps}
+
+For an array \(Y\) write \(\Omega_Y=\prod_{i\in I} B_i\) for its
+coordinate set in the chosen local bases. Write \(Y^n\) for its tensor
+power with the factors collected at each site, and \(mY\) for the
+direct sum of \(m\) copies. For a target \(X\) with local index sets
+\(A_i\), a restriction of \(mY\) has entries
+\begin{equation}
+\label{eq:modular-map}
+ P(x)=\sum_{a=1}^m\sum_{y\in\Omega_Y}
+       Y(y)\prod_{i\in I} M_{a,i}(x_i,y_i).
+\end{equation}
+Indeed each local matrix splits into column blocks indexed by \(a\).
+The diagonal tensor on the copy labels forces the same block at
+every site. Conversely, concatenating the matrices realizes the sum.
+The empty sum gives the zero array.
+
+\begin{definition}
+A rational number \(v\) has height at most \(h\in\mathbb N\) if
+\(2^hv\in\mathbb Z\) and \(|v|\leq 2^h\). For \(k\in\mathbb N\)
+write \(u\sim_k v\) if
+\[
+ u-v=2^k z+e,\qquad z\in\mathbb Z,\qquad |e|\leq 2^{-k}.
+\]
+For arrays this condition holds separately at each entry. For dyadic
+arrays \(X,Y\) write \(X\preceq_{\mathrm M}Y\) if for every
+\(\epsilon>0\) and integer \(c\geq1\) there is \(C\in\mathbb N\)
+such that for all sufficiently large \(n\) one can choose a copy
+count \(m\in\mathbb N\) with \(m\leq2^{\epsilon n}\) and maps
+of height at most \(Cn\) on \(m\) copies of \(Y^n\) whose output
+in \eqref{eq:modular-map} satisfies \(X^n\sim_{cn}P\).
+\end{definition}
+
+The two terms of an error may occur together. Increasing \(k\) tightens
+both conditions. A sum of \(2^\ell\) or fewer entries of height at most
+\(h\) has height at most \(h+\ell\), since \(2^h\) already clears
+every denominator. Height bounds add under multiplication.
+
+\begin{lemma}
+Exact rational restriction between dyadic arrays implies modular
+comparison. Modular comparison is transitive and defines a preorder
+on \(\mathcal T_I(\mathbb Q)\) independent of the dyadic representatives.
+\end{lemma}
+\begin{proof}
+Suppose local maps \(M_i\) send \(Y\) to \(X\). Choose a positive
+integer \(D\) clearing every matrix entry. The maps
+\((DM_i)^{\otimes n}\) are integral of height \(O(n)\) and produce
+\(D^{pn}X^n\). Choose an integer \(b\geq0\) with
+\(|D^pX(x)|\leq 2^b\) for all \(x\). At one site multiply the map by
+\(D^{-pn}\) rounded down to a multiple of \(2^{-(c+b)n}\).
+The rounding error in the output is at most \(2^{-cn}\), and the
+new height is still linear in \(n\). This gives a comparison with
+one copy.
+
+For transitivity use the elementary estimate
+\[
+ u_j\sim_{k+h+\ell}v_j,\quad
+ \operatorname{height}(w_j)\leq h,\quad |J|\leq 2^\ell
+ \quad\Longrightarrow\quad
+ \sum_{j\in J}w_ju_j\sim_k\sum_{j\in J}w_jv_j .
+\]
+The multiple of \(2^{k+h+\ell}\) remains divisible by \(2^k\) after multiplication
+by each \(w_j\), and the absolute remainders sum to at most
+\(2^\ell 2^h 2^{-(k+h+\ell)}\). Two successive comparisons at
+precision \(k+1\) give one at precision \(k\).
+
+Given \(X\preceq_{\mathrm M}Y\preceq_{\mathrm M}Z\), allow each
+comparison copy exponent \(\min(\epsilon/2,1)\). Fix the outer
+comparison at rate \(c+1\), with height \(An\). The number of
+terms in \eqref{eq:modular-map}, counting the copy index, is at most
+\(2^{Ln}\) for a constant \(L\) depending only on the format of
+\(Y\). Each coefficient multiplying a \(Y^n\) entry has height at
+most \(pAn\). Now choose the inner comparison at rate
+\(c+1+pA+L\). Substitution and the estimate give precision \(cn\).
+The two copy counts multiply. Each composed local entry sums at
+most \(|B_i|^n\) products of entries of linear height, hence has
+linear height.
+
+Finally, multiplying any rational array by a common denominator gives
+an integral representative. A nonzero scalar and its inverse can each be
+applied at one site. Thus mutual rational restriction identifies
+dyadic representatives in both directions of the new preorder.
+In detail, if \(X',Y'\) are alternative dyadic representatives,
+compose the exact restrictions \(X'\leq X\) and \(Y\leq Y'\)
+with the comparison from \(Y\) to \(X\). This gives
+\(X'\preceq_{\mathrm M}Y'\), and exchanging the two pairs gives the
+converse. In particular one may fix the same middle representative
+when composing comparisons of classes.
+\end{proof}
+
+\subsection{Semiring operations and flattening ranks}
+
+\begin{lemma}
+\label{lem:modular-short}
+If \(Y\ne0\), there are integers \(R\geq1\) and \(C\geq0\) such
+that for every \(j,k\geq0\), a restriction of \(R^j\) copies of
+\(Y^j\) approximates \(X^j\) at precision \(k\) with height
+at most \(k+Cj\). Here \(X,Y\) may be arbitrary rational arrays.
+\end{lemma}
+\begin{proof}
+Choose \(u\) with \(Y(u)\ne0\), take \(R\geq|\Omega_X|\), and
+clear the denominators of \(X(x)/Y(u)\) by a positive integer \(D\).
+Write \(v(x)=DX(x)/Y(u)\). Choose nonnegative integers \(a,b\)
+bounding \(|v(x)|\) and \(|DX(x)|\) by \(2^a,2^b\), respectively.
+Assign a separate copy to each word \((x_1,\ldots,x_j)\) of target
+coordinates. In that copy select the constant input word \(u^j\)
+and send it to this target word, multiplying at one site by
+\(\prod_l v(x_l)\). Set unused maps to zero. The output is \(D^j X^j\).
+At the selected site insert also \(D^{-j}\) rounded down to
+\(k+bj\) binary places. The output error is at most \(2^{-k}\)
+and \(C=a+b\) suffices.
+\end{proof}
+
+\begin{theorem}
+\label{thm:modular-order}
+The modular preorder is compatible with products and direct sums.
+Grouping along any \(\sigma\in J^I\) with \(2\leq |J|<\infty\) preserves it,
+including when some fibres are empty. Grouping to one site gives
+exact restriction.
+\end{theorem}
+\begin{proof}
+For a fixed dyadic factor \(Z\) of entry height at most \(d_0\),
+tensor the maps with identities on \(Z^n\). Multiplying by the
+entries of \(Z^n\) costs at most \(d_0n\) bits of precision, supplied
+by starting at rate \(c+d_0\). For grouping, multiply local entries
+over each fibre, separately for every copy. The empty product is one.
+The grouped matrices have height at most \(p\) times the old bound.
+Reindexing the sum leaves the output unchanged.
+
+If \(Y=0\) and \(X\preceq_{\mathrm M}Y\), then \(X=0\).
+Indeed a number of height \(h<k\) that is \(\sim_k0\) must vanish.
+After multiplying by \(2^h\) the small remainder is
+an integer of absolute value below one, and the magnitude bound
+then excludes any nonzero multiple of \(2^k\). Apply this to a
+constant coordinate word of \(X^n\) with \(c\) larger than the
+entry height of \(X\). This also settles grouping to one site,
+where a nonzero vector supplies every vector.
+
+It remains to compare \(X\oplus Z\) with \(Y\oplus Z\) when
+\(Y\ne0\). In power \(n\), every common word in the two summands
+gives one block. A word using the first summand \(j\) times
+requires the comparison from \(Y^j\) to \(X^j\) at precision
+\((c+d_0)n\), followed by identities on \(Z^{n-j}\).
+Choose an integer \(L\geq1\) with \(R\leq2^{\epsilon L}\) in
+Lemma~\ref{lem:modular-short}. For \(Lj\leq n\) that lemma
+uses at most \(2^{\epsilon n}\) copies. For \(Lj>n\) use
+\(X\preceq_{\mathrm M}Y\) at rate \(L(c+d_0)\) and copy exponent
+\(\epsilon\). All such \(j\) exceed the comparison threshold once
+\(n\) is sufficiently large. Both constructions have a common
+linear height bound. Pad each to \(\lfloor2^{\epsilon n}\rfloor\)
+copies with zero maps. Block diagonal local matrices use these
+same copies for every word. To see why the number of words costs
+no additional copies, fix an output coordinate. A nonzero input
+coefficient must have a common word across all sites. A nonzero
+matrix entry forces that word to agree with the local output word.
+Hence at most one word contributes, and the output is zero on
+mixed words. There is no addition of absolute errors across blocks.
+This proves compatibility with addition. Transitivity gives
+compatibility in both arguments of each operation.
+\end{proof}
+
+\begin{proposition}
+Every bipartite flattening rank is monotone for modular comparison.
+On two sites the preorder coincides with rational restriction.
+\end{proposition}
+\begin{proof}
+After grouping, a rank \(r\) matrix restricts to the identity
+\(I_r\) and conversely. Indeed, factor the matrix through its
+range in a chosen basis. The resulting injection has a left inverse
+and the surjection a right inverse. Applying these inverses recovers
+the identity. We may therefore test the order on identities. Suppose
+\(I_r\preceq_{\mathrm M}I_s\) with \(r>s\). Choose \(\ell\) with
+\(r\leq2^\ell\), put \(c=\ell+2\), and choose \(\epsilon>0\) with
+\(2^\epsilon s<r\). Let \(An\) be the resulting height bound.
+In dimension \(N=r^n\) we obtain
+\[
+ I_N-2^{cn}G=P+E,\qquad
+ |E_{ij}|\leq2^{-cn},\qquad t=\operatorname{rank}P\leq ms^n
+\]
+with \(G\) integral. Indeed the output sums \(ms^n\) outer products.
+Thus \(t/N\) tends to zero, and eventually
+\(|P_{ij}|\leq ms^n 2^{2An}\leq2^{bn}\)
+with \(b=\ell+2A\). The integral matrix on the left reduces to
+the identity modulo two, so its determinant is odd. Expand the right
+determinant by choosing rows from \(P\) or \(E\). More than \(t\)
+rows from \(P\) force dependence. There are \(2^N\) choices of
+rows and at most \(N!\leq N^N\leq2^{\ell nN}\) products per
+determinant. The permutation formula therefore gives
+\[
+ 1\leq 2^N N!\,2^{bnt-cn(N-t)}
+   \leq 2^{N-2nN+(b+c)nt}.
+\]
+The last exponent is negative for large \(n\), a contradiction.
+Conversely, restricting an identity to fewer labels realizes every
+rank decrease.
+\end{proof}
+
+\subsection{Comparison by the whole modular spectrum}
+
+Let \(S_{\mathrm M}(I)\) consist of ordinary spectral points on
+\(\mathcal T_I(\mathbb Q)\) monotone for \(\preceq_{\mathrm M}\).
+Each additional inequality defines a closed set in the pointwise
+topology. Thus the modular spectrum is compact by ordinary spectral
+compactness \cite{lean}. It is nonempty because every proper cut
+rank is an ordinary spectral point and satisfies the proposition.
+
+\begin{theorem}
+\label{thm:modular-spectrum}
+For all \(X,Y\in\mathcal T_I(\mathbb Q)\),
+\[
+ X\preceq_{\mathrm M}Y
+ \quad\Longleftrightarrow\quad
+ \varphi(X)\leq\varphi(Y)\quad
+ \text{for every }\varphi\in S_{\mathrm M}(I).
+\]
+\end{theorem}
+\begin{proof}
+Necessity is immediate. Assume the spectral inequalities. If \(Y=0\),
+a proper cut detects every nonzero target, so assume \(Y\ne0\).
+We use the strict comparison theorem
+\texttt{powerComparison\_of\_spectral\_lt} from \cite{lean}.
+It applies to a preordered commutative semiring with monotone
+operations, zero least, each element bounded above by a natural
+number and every nonzero element above one. The last three properties
+follow from exact restriction, using coordinate expansion for the
+upper bound. Its normalized spectrum is precisely \(S_{\mathrm M}(I)\)
+because modular comparison includes exact restriction.
+
+Fix \(\epsilon,c\) and put \(\eta=\min(\epsilon/3,1/3)\).
+Choose \(q>2/\eta\) integral. Every point has
+\(\varphi(X^q)<\varphi(2Y^q)\), since \(\varphi(Y)\geq1\).
+In particular the right-hand tensor is nonzero. Strict comparison
+gives a single positive integer \(C\) with
+\(X^{qa}\preceq_{\mathrm M} C2^aY^{qa}\) for every positive
+integer \(a\). Choose \(a\) with \(C<2^a\). Writing \(j=qa\)
+and \(K=C2^a\), we have \(K<2^{\eta j}\).
+
+Take dyadic representatives of entry heights \(v,u\) for \(X,Y\)
+respectively. Write \(n=jt+r\), \(0\leq r<j\). Apply the comparison
+of \(X^j\) with \(KY^j\) at power \(t\), copy exponent \(\eta\),
+and accuracy rate \(2j(c+1+v)\). Its \(m\leq2^{\eta t}\) copies
+unfold into \(mK^t\) copies of \(Y^{jt}\), since each repetition
+chooses a common label independently. Coordinate permutations preserve
+the height \(Ht\). For large \(n\), \(n\leq2jt\), so the output
+\(P\) has precision at least \(cn+1+vr\).
+
+There are at most \(2^{Ln}\) terms per entry for some fixed \(L\),
+since \(mK^t\leq 2^{2\eta n}\leq2^n\). Thus \(P\) has entry
+height at most \(B=ujt+pHt+Ln\). Use Lemma~\ref{lem:modular-short}
+on the remaining \(r\) factors at precision \(cn+1+B\), obtaining
+\(Q\) from \(R^r\) copies. Entrywise the identity
+\[
+ X^n-P\otimes Q
+  =(X^{jt}-P)\otimes X^r+P\otimes(X^r-Q)
+\]
+gives two errors of precision \(cn+1\). Their sum has precision
+\(cn\). The combined maps have linear height. Finally \(R^r\leq
+R^j\leq2^{\eta n}\) eventually, so \(mK^tR^r\leq2^{\epsilon n}\).
+This proves the required comparison for all sufficiently large powers.
+\end{proof}
+
+\subsection{Changing an even radix}
+
+\begin{proposition}
+\label{prop:modular-radix}
+Fix an even integer \(D\geq2\). For integral representatives define
+\(X\preceq_DY\) by retaining the copy bound and replacing \(2^k\)
+in the precision test by \(D^k\). Require map entries of magnitude
+at most \(D^{An}\) with denominators dividing \(D^{An}\), for a
+constant integer \(A\geq0\) chosen after the rates. Then
+\(X\preceq_DY\) implies \(X\preceq_{\mathrm M}Y\).
+\end{proposition}
+\begin{proof}
+Use rate \(c+1\) and copy exponent \(\min(\epsilon,1)\).
+Evenness preserves the integer multiple at binary precision
+\((c+1)n\). The absolute residual also satisfies this precision.
+Set \(F=D^{An}\leq2^{bn}\) for a fixed integer \(b\).
+Multiply each local map by \(F\). Its entries are now integral
+of magnitude at most \(2^{2bn}\), and the output becomes \(F^pP\).
+Bound the entries of \(Y^n\) by \(2^{tn}\) and the number of
+terms per output entry by \(2^{un}\). Then
+\[
+ |F^pP(x)|\leq2^{wn},\qquad w=u+t+2bp.
+\]
+At a single site multiply by \(F^{-p}\) rounded down to
+\((c+1+w)n\) binary places. This adds absolute error at most
+\(2^{-(c+1)n}\). The maps have height at most
+\((c+1+w+2b)n\) and the copy count is unchanged. For \(n\geq1\)
+the two residuals together meet the binary bound.
+\end{proof}
+
+\begin{corollary}
+Let \(\varphi\in S_{\mathrm M}(I)\) and \(a\geq0\). The metric
+quotient at scale \(a\) carries an enriched system with
+\(\delta(x(I))=a\), where \(x\) is the quotient map. For the
+binary wire \(W_{ij}=D_{\{i,j\}}(2)\) its pair prices satisfy
+\[
+ d(x(i),x(j))=a\log\varphi(W_{ij}).
+\]
+At every placement the resulting tensor prices are monotone for
+modular comparison, and for every even radix on integral arrays.
+\end{corollary}
+\begin{proof}
+The ordinary metric quotient theorem \cite[Section~2.2]{etg}
+supplies simultaneous normalization on each occupied subset at
+its own diagonal scale. In Lean, the subset normalization lemma
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/LinearAlgebra/SpectralBooks/FinitePlacementNormalization.lean#L69-L75}{for embedded lists} is used in forming the ordinary price system.
+We pass to its metric quotient in \texttt{ATG.PricedDiversity.realize}.
+This step is important when grouping leaves sites unoccupied,
+since a direct sum on the original list need not become a full
+direct sum at such a site. A placement of finitely many legs in
+the quotient lifts along \(x\) to a map \(\sigma\) into \(I\),
+possibly with repeated values. For a nonzero tensor \(T\) the
+price there is \(a\log\varphi(\sigma_*T)\). By
+Theorem~\ref{thm:modular-order}, grouping preserves modular comparison
+even for a lift that misses some original sites. Hence monotonicity
+of \(\varphi\) implies the desired inequality after taking logarithms
+and multiplying by \(a\). A zero target is automatic, and zero supply
+forces zero target. Proposition~\ref{prop:modular-radix} now applies
+to each fixed even radix with the very same spectral point.
+\end{proof}
+
+\begin{remark}
+\emergencystretch=3em
+The Lean development imports the ordinary tensor semiring, cut
+spectra and strict comparison theorem from \cite{lean}.
+The modular proofs are in \texttt{ATG.Modular}. The two operations
+on classes are treated in \texttt{ClassCompare.add} and
+\texttt{ClassCompare.mul}. The proof of \texttt{spectral\_iff}
+includes the passage from strict comparison to all large powers.
+The corollary combines \texttt{realize\_system} for metric quotients
+with \texttt{RadixCompare.dyadic} for even radices. The arithmetic
+condition is imposed on all tensor evaluations.
+The existence of an extension retaining modular points at new
+placements is a separate geometric question.
+\end{remark}

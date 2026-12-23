@@ -1,0 +1,143 @@
+\subsection{Filling a cube from its vertices}
+\label{sec:cube}
+
+To turn nonexistence of a flat into a uniform obstruction on
+finitely many sites, we will need to pass from a cube's vertices
+to the solid cube. The geometric step in the modular argument of \cite[Section~5]{atg}
+takes place inside the space carrying the tensor evaluations. This
+matters because a point supplied by a larger ordinary spectral space
+need not satisfy the modular inequalities. We give the metric argument
+behind the coordinate interpolation of \cite[Section~4.4]{etg}, spelling
+out the equality cases that force the Euclidean distance formula.
+
+Let \((X,d)\) be a metric space with a constant speed segment
+\([x,y]_t\) between each pair of points, parametrized by
+\(0\leq t\leq 1\). We use the squared distance comparison for
+\(\operatorname{CAT}(0)\) spaces and joint convexity of distance,
+respectively
+\begin{align}
+ d(z,[x,y]_t)^2
+ &\leq (1-t)d(z,x)^2+t d(z,y)^2-t(1-t)d(x,y)^2,
+ \label{eq:cube-cn}\\
+ d([x,y]_t,[u,v]_t)
+ &\leq (1-t)d(x,u)+t d(y,v).
+ \label{eq:cube-wire}
+\end{align}
+These are the two inequalities in the interface
+\texttt{ATG.Squares}. The first already guarantees uniqueness of a
+point at distances \(t d(x,y)\) and \((1-t)d(x,y)\) from \(x\) and
+\(y\). Substituting these distances on the right gives zero. Thus
+reversing a segment or restricting it to a subinterval gives the
+expected parametrization.
+
+\begin{lemma}
+Suppose \(a,b,c,e\in X\) satisfy
+\[
+ d(a,b)=d(e,c)=A,\qquad d(a,e)=d(b,c)=B,\qquad
+ d(a,c)^2=d(b,e)^2=A^2+B^2.
+\]
+For \(p_s=[a,b]_s\) and \(q_t=[e,c]_t\) one has
+\[
+ d(p_s,q_t)^2=(s-t)^2 A^2+B^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Write \(m(x,y)=[x,y]_{1/2}\), \(o=m(a,c)\) and
+\(R=d(a,c)/2\). Comparison \eqref{eq:cube-cn} at the midpoint gives
+\(d(b,o)^2,d(e,o)^2\leq R^2\). Since \(d(b,e)=2R\), both are
+equalities and \(o=m(b,e)\).
+
+Consider the map \(F(x)=m(o,x)\). By \eqref{eq:cube-wire} it is
+\(1/2\)-Lipschitz. The points \(F(a),F(c)\) lie on the first diagonal
+at distance \(R\) from one another with midpoint \(o\). Applying
+\eqref{eq:cube-cn} there gives
+\[
+ \begin{aligned}
+ d(F(b),o)^2
+ &\leq \frac{d(F(b),F(a))^2+d(F(b),F(c))^2}{2}-\frac{R^2}{4}
+ \\
+ &\leq \frac{A^2+B^2}{8}-\frac{R^2}{4}=\frac{R^2}{4}.
+ \end{aligned}
+\]
+Since \(d(F(b),o)=R/2\), both inequalities are equalities and
+\(d(F(a),F(b))=A/2\). For \(p=p_s\), the upper bounds \(sA/2\)
+and \((1-s)A/2\) on the distances from \(F(p)\) to these endpoints
+must also be sharp. Thus \(F(p)=[F(a),F(b)]_s\).
+
+We now recover the distance to the centre. Comparing first on
+\([o,b]\) and then on \([F(a),F(b)]\), in both cases from \(a\),
+gives
+\[
+ d(a,F(b))^2\leq R^2/4+A^2/2,\qquad
+ d(a,F(p))^2\leq R^2/4+s(1+s)A^2/4.
+\]
+On the other hand comparison on \([o,a]\) from \(F(p)\) gives
+\[
+ \frac{s^2A^2}{4}=d(F(p),F(a))^2
+ \leq \frac{d(o,p)^2}{8}+\frac{d(a,F(p))^2}{2}-\frac{R^2}{4}.
+\]
+Substitution yields \(d(o,p)^2\geq R^2-s(1-s)A^2\), with the
+reverse inequality from \eqref{eq:cube-cn} on \([a,b]\).
+Since \(o=m(b,e)\), comparison on this diagonal now implies
+\[
+ d(p,e)^2\geq 2d(o,p)^2+2R^2-d(p,b)^2=B^2+s^2A^2.
+\]
+Comparison on \([a,b]\) gives the opposite bound. Reversing the
+two sides gives \(d(p,c)^2=B^2+(1-s)^2A^2\).
+
+To compare points at equal parameters, recall that the sum of squared
+diagonal lengths in any quadrilateral is at most the sum of squared
+side lengths. Indeed, apply \eqref{eq:cube-cn} from two opposite
+vertices to the midpoint of the other diagonal and use
+\((u+v)^2\leq 2u^2+2v^2\) with the triangle inequality. In
+\(a,p_s,q_s,e\) both squared diagonals equal \(B^2+s^2A^2\) by
+the endpoint calculation. Hence \(d(p_s,q_s)\geq B\), and
+\eqref{eq:cube-wire} gives equality.
+
+Finally the function
+\[
+ t\longmapsto d(p_s,q_t)^2-(s-t)^2 A^2-B^2
+\]
+is convex by \eqref{eq:cube-cn} on each subsegment of \([e,c]\).
+It vanishes at \(0,s,1\). For \(0<s<1\) convexity forces it to
+vanish everywhere, since a negative value on either side of \(s\)
+would give a negative upper bound at \(s\) by interpolation with
+the opposite endpoint. For \(s=0,1\) the endpoint calculation with
+the sides interchanged suffices.
+\end{proof}
+
+\begin{theorem}
+\label{thm:cube}
+Assume \eqref{eq:cube-cn} and \eqref{eq:cube-wire}. For every finite
+index set \(J\) and \(L>0\), every isometry of the vertex set
+\(\{-L,L\}^{J}\) into \(X\) extends to an isometric embedding of
+the solid Euclidean cube \([-L,L]^J\) into \(X\).
+\end{theorem}
+
+\begin{proof}
+For \(S\subseteq J\), let \(C_S\) consist of the points of the cube
+whose coordinates outside \(S\) belong to \(\{-L,L\}\). Start with
+the prescribed map on \(C_{\varnothing}\). Given an isometry \(g\)
+on \(C_S\) and \(i\notin S\), write \(x^-\) and \(x^+\) for the
+points obtained from \(x\in C_{S\cup\{i\}}\) by setting the
+\(i\)-th coordinate to \(-L\) and \(L\), respectively. Set
+\[
+ \widetilde g(x)=[g(x^-),g(x^+)]_{(x_i+L)/(2L)}.
+\]
+This agrees with \(g\) on \(C_S\). For two points \(x,y\) the images
+of \(x^-,x^+,y^+,y^-\) satisfy the lemma with \(A=2L\) and
+\(B^2=\sum_{j\ne i}(x_j-y_j)^2\), since all four lie in the old
+domain. The lemma gives
+\[
+ d(\widetilde g(x),\widetilde g(y))^2=(x_i-y_i)^2+B^2.
+\]
+Induction up to \(S=J\) proves the assertion.
+\end{proof}
+
+The hypothesis on the vertices includes all diagonal distances.
+Once those finite data are present, every interpolation above stays
+in \(X\). In particular a modular space with the stated segment laws
+retains its modular evaluations throughout the cube. No
+higher-dimensional modular flat is assumed. Passing from bounded
+cubes to an entire Euclidean space requires a separate argument.

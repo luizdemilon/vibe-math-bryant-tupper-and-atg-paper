@@ -1,0 +1,163 @@
+\section{Convex hulls from finite-set inequalities}
+\label{sec:sets}\label{sec:hull}
+
+The first question is why a third reader on a segment adds no
+cost. We prove a stronger statement on a convex subset of a real
+normed space, before introducing any tensor evaluations.
+
+
+\begin{definition}
+Write \(\mathcal F(X)\) for all finite subsets of \(X\), including
+the empty set. A semidiversity is a function
+\(\delta:\mathcal F(X)\to\mathbb R\) satisfying relaxed D1 and D2
+of \cite[Section~2]{bt},
+\begin{align*}
+  &0\leq\delta(A),\qquad |A|\leq1\ \Longrightarrow\ \delta(A)=0,\\
+  &\delta(A\cup C)\leq\delta(A\cup B)+\delta(B\cup C)
+                      \qquad (B\ne\varnothing).
+\end{align*}
+It is a diversity when \(\delta(A)=0\) also implies \(|A|\leq1\).
+The additional hypothesis of \emph{intersecting submodularity} is
+\begin{equation}\label{eq:intersect}
+ \delta(A\cup B)+\delta(A\cap B)\leq\delta(A)+\delta(B)
+                   \qquad (A\cap B\ne\varnothing).
+\end{equation}
+The intersection condition allows the singleton normalization.
+For two distinct singletons, unrestricted submodularity would force
+their union to have value zero.
+\end{definition}
+
+D2 with the first set empty and a singleton bridge proves
+\(\delta(C)\leq\delta(C\cup\{x\})\). Finite induction gives
+monotonicity. Thus \(d(a,b)=\delta(\{a,b\})\) is a pseudometric,
+by D2 with a singleton bridge between two singletons.
+Separation makes it a metric. Conversely, if \(d\) separates points,
+monotonicity gives separation on every finite set. Pulling back by a
+map \(f\) means evaluating the image \(f(A)\). This convention
+allows distinct marks to occupy the same site.
+
+\subsection{The range of finite-set costs}
+For any finite \(A\), one has
+\[
+ \operatorname{diam}_d(A)\leq\delta(A)\leq
+ \inf_{T}\sum_{\{x,y\}\in E(T)}d(x,y)
+ \leq (|A|-1)_+\operatorname{diam}_d(A).
+\]
+Here \(T\) ranges over finite trees with vertices in \(X\)
+whose vertex sets contain \(A\). For zero or one terminal we take
+cost zero. Monotonicity gives the lower bound. D2 permits attaching
+one edge to a connected subtree at a common vertex, at cost at most
+the length of that edge. Induction gives the upper bound and taking
+the infimum does not require an optimal tree. For the last
+inequality, join every other terminal to a fixed terminal by a single
+edge. Each edge costs at most the diameter. Each extra Steiner
+vertex must be an available site in \(X\).
+
+This proves the three comparisons of \cite[Theorem~4]{bt} with
+the infimum convention. The proof there uses a result on connected
+hypergraphs and orders the terminals for the final estimate. The
+Lean proof specializes to trees, adding one leaf at a time, and
+uses the star just described for the final estimate.
+
+\subsection{When an insertion costs nothing}
+The key observation is that two sets of the same value as their
+nonempty intersection can be joined at no extra cost. We first
+apply it to a segment and then to pairs of admissible insertions.
+
+\begin{theorem}[Hull invariance on a patch]\label{thm:hull}
+Let \(P\) be a convex subset of a real normed space \(E\). Suppose
+a semidiversity on \(E\) satisfies \eqref{eq:intersect} and
+\(d(x,y)=\|x-y\|\) for \(x,y\in P\).
+For any finite \(A\subseteq P\) and \(z\in\operatorname{conv} A\),
+\(\delta(A\cup\{z\})=\delta(A)\).
+Two finite subsets of \(P\) with the same convex hull have the same value.
+\end{theorem}
+\begin{proof}
+For \(x,y\in P\), the segment joining them lies in \(P\). For \(z\) on it, D2 and
+monotonicity give, with \(B=\{x,z,y\}\),
+\[
+ d(x,y)\leq\delta(B)\leq d(x,z)+d(z,y)=d(x,y).
+\]
+If \(S\) contains the endpoints, \(S\cap B\) already has this
+value. Equation~\eqref{eq:intersect} now gives
+\(\delta(S\cup B)=\delta(S)\).
+
+Assume \(A\ne\varnothing\) and put
+\(F=\{x\in P:\delta(A\cup\{x\})=\delta(A)\}\).
+For \(x,y\in F\), apply \eqref{eq:intersect} to the two separate
+extensions of \(A\). Their intersection contains \(A\), hence
+\(\delta(A\cup\{x,y\})=\delta(A)\). By the first step every point
+of their segment can be adjoined to this enlarged set. Monotonicity
+then puts the segment in \(F\). Thus \(F\) is convex and contains
+\(A\), which proves the insertion statement. The empty case is
+vacuous. When \(A,C\subseteq P\) have equal hulls, insert the points
+of \(C\) successively into \(A\), then interchange their roles.
+Neither induction changes the hull, and both end at \(A\cup C\).
+\end{proof}
+
+\subsection{A midpoint with a price}\label{obs:midpoint}
+
+The work notes for 20--21 December 2026 give a verdict
+on four sites alongside a failure to launch Lean. A Python program
+had checked a table. When Lean became available, the finite proof
+encountered a second difficulty. Two procedures for deciding
+equality on the labels had to be reconciled. The table survived
+both episodes. What changed was the evidence a reader could ask for.
+
+\begin{center}
+\begin{tikzpicture}[scale=.61,thick,every node/.style={font=\small}]
+\draw[deep] (0,0)--node[left]{5}(3,4)--node[right]{5}(6,0)--node[below]{3}(3,0)--node[below]{3}(0,0);
+\draw[teal,dashed](3,0)--node[right]{4}(3,4);
+\foreach \x/\y/\t/\p in {0/0/X/left,6/0/Y/right,3/4/W/above,3/0/Z/below}
+\fill[teal] (\x,\y) circle(3pt) node[\p=2pt]{$\t$};
+\node[anchor=west,align=left,text=deep] at (8,2.2) {Original group\quad $\delta(XYW)=6$\\[5pt]With midpoint\quad $\delta(XYZW)=7$};
+\end{tikzpicture}
+\end{center}
+
+\begin{remark}
+There is a finite obstruction to dropping \eqref{eq:intersect}.
+Use the four sites \((0,0)\), \((6,0)\), \((3,0)\) and \((3,4)\). Give every proper
+subset its diameter and the whole set value seven. Only D2 with the
+whole set on the left needs extra checking. If neither set on the
+right is the whole set, the two sets cover all four sites and
+intersect. Both then contain at least two sites, one contains at
+least three, and their diameters sum to at least \(3+5\).
+Let \(S\) consist of the three outer vertices and \(B\) of the
+three collinear sites. Both diameters are six, as is the diameter
+of their intersection. Thus \eqref{eq:intersect} would require
+\(7+6\leq6+6\). Its failure is exactly the extra unit charged
+for inserting the midpoint into \(S\). This is a diversity on four sites. No extension of this
+example to a convex region is asserted.
+\end{remark}
+
+The Lean proof calls the four-element type \texttt{Site}. The
+function \texttt{point} takes those labels into the plane. The
+equality of hulls concerns their images. The two prices concern
+subsets of the labels. A sketch can make it tempting to assign
+a price to every point of the paper on which it is drawn.
+The types specify where the assignment ends.
+
+\subsection{Cuts and normalized mean width}
+A cut \(U\subseteq X\) assigns one to sets meeting both sides
+and zero otherwise. Write this function as \(c_U\).
+If two sets intersect and their union crosses the cut, at least
+one of them crosses, by comparison with a common point.
+If the intersection crosses, both cross. These observations
+prove \eqref{eq:intersect}. By monotonicity, applying that inequality
+to \(A\cup B\) and \(B\cup C\) gives D2. Nonnegative sums of
+cut functions retain all these properties.
+
+In a finite-dimensional Euclidean space let \(G\) be standard Gaussian.
+Write \(U_{g,t}=\{x:\langle g,x\rangle<t\}\). For nonempty \(A\) put
+\[
+ W(A)=\sqrt{2\pi}\,\mathbb E\max_{x\in A}\langle G,x\rangle
+     =\frac{\sqrt{2\pi}}{2}\,\mathbb E
+       \int_{\mathbb R} c_{U_{G,t}}(A)\,dt ,
+ \qquad W(\varnothing)=0.
+\]
+The inner integral equals the range of the projections. Symmetry
+gives the first equality and the first absolute Gaussian moment
+gives \(W(\{x,y\})=\|x-y\|\). This is a diversity and satisfies
+\eqref{eq:intersect}. The support function also makes the hull
+property immediate here. The point of Theorem~\ref{thm:hull} is that
+it applies to the candidate price \emph{before} identifying it with \(W\).

@@ -1,0 +1,186 @@
+\section{One cut over a number field}\label{sec:places}
+A single cut admits an arithmetic argument that uses a minor in the
+original format. It also illustrates why a proof for every fixed cut
+does not immediately settle the question for an ordinary spectral
+supremum. For the latter we have no single small determinant whose
+vanishing tests the required price.
+
+Return to binary logarithms. For \(K\) of degree \(r\) let
+\(d_v=[K_v:\mathbb Q_{v_0}]/r\), using the absolute value extending
+the one downstairs. For a finite tuple \(A\) put
+\[
+ h_v(A)=\log\max(1,\max_{a\in A}|a|_v),\qquad
+ h(A)=\max_{v\mid\infty}h_v(A)+\sum_{v\nmid\infty}d_v h_v(A).
+\]
+At finite places the library norm already incorporates the local
+degree. Equivalently take its \(m_v\)-th root and give that place
+weight \(m_v/r\). The factors cancel in the weighted logarithm.
+The formal results allow any positive integral \(m_v\) with this
+convention.
+
+\subsection{Simultaneous covering}
+We first record the covering input used by the trace method of
+\cite{atg}. The following proof uses the convex body theorem twice
+and an orthogonal projection argument.
+
+\begin{lemma}[ATG 16.3]
+Prescribe closed balls in the completions with radii \(2^{s_v}\).
+Use radii in the value group at finite places and the integral unit
+ball at almost all of them. If
+\[
+ \sum_v d_v s_v\ \ge\ \log(r|\operatorname{disc}K|^{1/r}),
+\]
+some element of \(K\) lies in all the balls.
+\end{lemma}
+\begin{proof}
+The finite conditions give a coset of a fractional ideal
+\(\mathfrak b\) by clearing denominators and using simultaneous
+congruences. Its absolute norm is
+\(2^{-r\sum_{v\nmid\infty}d_vs_v}\).
+Subtract the coset representative from the other centers and
+scale the Minkowski coordinates by \(2^{-s_v}\), with the usual
+factor \(\sqrt2\) on complex coordinates. An integral functional
+on the resulting lattice is given by a trace pairing with
+\(y\in\mathfrak b^{-1}\mathfrak D^{-1}\), where \(\mathfrak D\)
+is the different. In the dual coordinates the scaling is reciprocal,
+with conjugation on complex factors. For \(y\ne0\), the ideal norm
+bound and the arithmetic--geometric mean give dual length at least
+\[
+ \sqrt r\Bigl(|N(y)|\prod_{v\mid\infty}
+            2^{[K_v:\mathbb R]s_v}\Bigr)^{1/r}
+ \ \ge\ \sqrt r\,2^{\sum_v d_v s_v}|\operatorname{disc}K|^{-1/r}
+ \ \ge\ r\sqrt r.
+\]
+
+In dimension \(n\), if every nonzero dual vector has length at
+least \(n/\rho\), the lattice has a nonzero vector of length at
+most \(2\rho\). Indeed for covolume less than
+\((2\rho/\sqrt n)^n\) apply Minkowski in the coordinate cube of
+half side \(2\rho/\sqrt n\). Otherwise the dual covolume is less
+than \((\sqrt n/\rho)^n\) and its open cube would give a shorter
+dual vector. Project orthogonally along the short lattice vector.
+The image is a lattice, and its dual is the intersection of the
+original dual with the orthogonal hyperplane. By induction the
+squared covering radius there is at most \((n-1)\rho^2\).
+Lift a nearby lattice point and adjust by an integral multiple of
+the forgotten vector. Rounding costs at most \(\rho^2\) more in
+squared distance. Taking \(\rho=1/\sqrt r\) gives the required
+covering radius one. Rescaling proves the claim.
+\end{proof}
+
+\subsection{The determinant obstruction}
+Suppose a target cut matrix \(X\) has rank \(R>0\) and an identity
+minor of order \(R\). For a product of shared labels, fix the
+noncrossing coordinates and use one row and column for each
+crossing assignment. This supplies the identity even if no label
+crosses. Let \(T\) be over \(K\) in this format with \(h(T)\le H\).
+At a special embedding assume either
+\[
+ \|\iota T-X\|_F\le 2^{-P^{1/5}}
+\]
+or the existence of an integral \(Y\) congruent to \(X\) modulo
+\(2^{\lfloor P^{1/10}\rfloor}\) with
+\(\|Y\|_F\le 2^{H_0}\), \(P\le H_0\le H\), and
+\(\|\iota T-Y\|_F\le 2^{-H_0/g^4}\).
+
+\begin{proposition}[One cut, ATG 16.5 and finite-place variant]
+Assume \(0<g\le1/16\), \(1\le P\le H\),
+\(2+\log R\le P\), and \(8(2+\log R)\le gP^{1/5}\).
+At archimedean places of weight \(\alpha\) suppose \(T\) has
+Frobenius approximations within \(2^{-Q}\) of rank at most
+\(R2^{-g}\), with \(Q\ge0\). Then \(\alpha Q<H/g^4\).
+The conclusion also holds for a finite set of nonarchimedean
+places of total weight \(\alpha=\sum_v d_v\), using entrywise
+error at most \(2^{-Q}\) in the absolute values specified above.
+\end{proposition}
+\begin{proof}
+For \(t\)-square matrices \(U,Z\) with entries of \(Z\) bounded
+by \(2^L\) and errors at most \(2^{-q}\), \(L,q\ge0\),
+multilinearity in columns gives
+\[
+ \log|\det U|\le t(1+\log t+L)-(t-\operatorname{rank}Z)q .
+\]
+Indeed each surviving summand uses at least
+\(t-\operatorname{rank}Z\) error columns, with at most \(2^t\)
+choices and \(t!\) products per determinant. At a finite place
+the ultrametric inequality removes the combinatorial factors.
+
+Apply this first to the distinguished minor of the integral
+target, with the corresponding minor of \(\iota T\) as approximant.
+The target minor has determinant of absolute value at least one,
+since in the second case it is odd. With \(M=0\) or \(M=H_0\),
+the approximant entries are bounded by \(2^{M+1}\).
+In both cases \(gq\ge8(2+\log R+M)\). Hence \(T\) has a
+nonzero minor of order \(t\ge (1-g/8)R\), \(t\le R\).
+
+At each selected place the smaller rank bound is at most
+\((1-g/4)R\). The same determinant therefore gains at least
+\(gRQ/8\) bits there. Indeed at a finite place the approximant entries
+are bounded by \(2^{h_v(T)}\) by the ultrametric inequality.
+The determinant expansion then gives
+\(\log|\det|_v\le t h_v(T)-(t-R2^{-g})Q\).
+After weighting, the savings total at least \(gR\alpha Q/8\).
+At other places use the original matrix.
+The total weighted upper bound for its logarithm is at most
+\(3RH-gR\alpha Q/8\), using the joint height bound and
+\(2+\log R\le H\). For \(\alpha Q\ge H/g^4\) this is negative,
+contrary to the product formula.
+\end{proof}
+
+The numerical margins hold eventually when \(\log R\) and
+\(1/g\) have polynomial bounds in \(J\), \(g\to0\), and \(P\)
+grows faster than every polynomial. The proof needs only the ranks
+of the particular approximants. A polynomial certificate bounding
+every assignment supplies these ranks. It also dispenses with the
+global certificate bound \(w+1\) for this cut.
+
+\subsection{A finite place and all complex sheets}
+For the one-cut version of ATG 16.8 use the fixed chart of
+\cite{atg}, Section 16. Its equation \(F(a,b)=0\) is monic of
+degree \(m>0\) in \(b\), and its original coordinates are polynomial
+expressions in \(a,b\) divided by a common \(d(a)\). At every
+embedding of the fixed ground field take a closed base polydisc
+where \(d\ne0\) and the roots are distinct. After choosing the chart,
+no further genericity assumption on a local point is needed.
+
+Let \(P\le H\le P J^k\), \(1/g,\log R,\log Q\le J^k\) eventually,
+with \(P\) and \(Q/P\) superpolynomial and \(g\to0\). Use the
+first special-place condition. At finite places of total weight
+at least \(J^{-k}\), suppose the matrix is within \(2^{-Q}\)
+entrywise of the value of a polynomial matrix of degree at most
+\(P\) and joint coefficient size at most \(QJ^k\). This polynomial
+may vary with the place. Assume that at every complex embedding
+on every sheet over a measurable half of its polydisc the polynomial
+matrix is within \(2^{-QJ^c}\) in Frobenius norm of rank at most
+\(R2^{-g}\). The set may vary with the embedding and required
+precision. For a fixed positive integer \(k\), any fixed
+\(c\ge6k\) suffices for eventual contradiction.
+
+Here is the reason for using every sheet. Consider a minor of size
+\((1-g/8)R<t\le R\) of the polynomial matrix. Multiply by
+\(d^{t\lfloor P\rfloor}\) and reduce modulo \(F\). The result has
+the form \(\sum_{\ell<m} A_\ell(a)b^\ell\). Multiplication by each
+cleared coordinate uses a fixed matrix on the power basis, so
+degrees grow linearly in \(tP\), and finite logarithmic heights
+grow by at most the sum of the coefficient and fixed matrix costs.
+On the ordered tuples of roots over the compact base the inverse
+Vandermonde matrix is uniformly bounded. The determinant estimate
+therefore bounds every \(A_\ell\) on the same half of the base.
+Interpolation on a half-measure set (ATG 16.6) bounds its
+coefficients. The precision gain is at least \(gRQJ^c/8\) before
+the height, evaluation and interpolation losses. The explicit
+inequality in \texttt{Cover.Chart.margin} absorbs these losses
+for \(J^k\ge32\) once this quantity also dominates the fixed chart
+constants. Each coefficient then has negative total logarithmic
+upper bound unless zero. Applying the product formula to these
+scalars forces the minor to vanish at every local chart point.
+
+Consequently the local ranks are at most \((1-g/8)R\).
+Apply the finite-place variant with gap \(g/8\), since
+\(1-g/8\le2^{-g/8}\). Its numerical hypotheses hold eventually.
+Indeed \(\alpha Q/H\ge(Q/P)J^{-2k}\) eventually exceeds
+\((8/g)^4\le 8^4J^{4k}\), a contradiction.
+The Lean statement \texttt{ATG.Cover.Model.transfer} starts with
+the fixed regular monic chart. The choice of a primitive element
+on a dense open set remains the algebraic setup in \cite{atg}.
+Neither one-cut argument uses the covering lemma or a modular plane.

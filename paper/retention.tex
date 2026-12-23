@@ -1,0 +1,205 @@
+\subsection{The same contraction for both bounds}
+
+Let the finite-dimensional Euclidean space \(V\) carry a rational
+modular system. Fix \(F=\mathbb R\) or \(\mathbb C\). We write
+\(\mathcal P(A)\) for the supremum of the ordinary prices over \(F\)
+on the whole space \(V\). To see that this family is nonempty,
+forget the modular condition and extend the rational prices to
+\(F\). ATG Proposition~3.1 preserves joint values on every
+finite set of sites. Take the limit of these finite extensions
+along one ultrafilter containing the family of supersets of
+each finite set. Then every finite compatibility constraint
+holds in the limit. This is \texttt{extendScalars} in
+\texttt{SpectralGeometry.lean}. On a nonempty finite set \(S\subset V\) take a product \(Y\)
+of shared labels of alphabet sizes \(q_i\geq1\) on nonempty
+supports \(P_i\subseteq S\). Its common price is
+\(w=\sum_i W(P_i)\log q_i\). All tensor entries below use the grouped
+coordinate bases of this product.
+
+\begin{theorem}[Two corrections on a modular flat]\label{thm:two}
+Suppose \(Y=Z+L+G\), with \(Z\) on the grid \(D^{-B}\mathbb Z\)
+and \(G\) on \(D^Q\mathbb Z\), for even \(D\geq2\) and integers
+\(B\geq0,\ Q\geq1\). Put \(\epsilon=\|L\|_F/\|Y\|_F\),
+\(a=\log(1+3\epsilon)\), \(b=B/(B+Q)\) and
+\(K_A=\max\{0,\mathcal P(A)-w\}\), with \(K_0=0\).
+If \(a+b<1\), then \(Z\ne0\) and
+\[
+ (1-a-b)(w-\mathcal P(Z))
+ \leq aK_L+bK_G+W(S)\mathcal H(a,b).
+\]
+For \(G=0\), the same conclusion holds with \(b=0\) for arbitrary
+\(Z,L\) over \(F\). In particular the grid case with \(D=2\),
+\(B=0,\ Q=1,\ L=0\) gives \(\mathcal P(Z)\geq w\) for every
+integral \(Z\) congruent to \(Y\) modulo two.
+\end{theorem}
+
+\begin{proof}
+First, \(a+b<1\) gives \(\epsilon<1/3\). If \(Z=0\)
+in the grid case, \(L=Y-G\) is odd at every unit entry of \(Y\)
+since \(D\) is even and \(Q\ge1\). Thus \(\|L\|_F\ge\|Y\|_F\).
+In the unrestricted case \(G=0\), the same supposition gives
+\(L=Y\). Both contradict the error bound. We can therefore use
+the finite price \(\mathcal P(Z)\) even when \(w=0\), in which
+case the inequality follows from nonnegativity. Take \(w>0\), strict
+cutoffs \(l>a,\ u>b,\ l+u<1\), and slack \(\eta>0\). We construct
+the family in the boundary sum condition with tolerance \(4\eta\).
+We use three kinds of sites. The original sites carry the letters
+\(Z,L,G\). An enlarged finite set \(U\) carries auxiliary wires.
+A lattice over \(U\) indexes many translated copies of the enlarged
+format.
+
+\paragraph{One finite test.}
+For each nonzero letter \(A\), and also for the binary diagonal \(J\)
+on \(S\), choose a common product \(P\) of wires on \(U\) so that
+every nonexpanding image into any ordinary system satisfies
+\[
+ H(A)+H(P)\leq \mathcal P(A)+w(P)+\eta .
+\]
+For \(J\), the right side uses \(\mathcal P(J)=W(S)\).
+Here the finite test follows by directing the enlarged sets by
+inclusion and the common wire multiplicity by increase. If a bound
+fails cofinally, one of the finitely many arrays fails along an
+ultrafilter. Gathering it at one original site bounds its price.
+The total loss in the pair distances is therefore at most a constant
+divided by the wire multiplicity. The limit is an isometric copy of
+\(V\) on which the price of that array exceeds its supremum by at
+least \(\eta\), a contradiction. Attach three copies of \(P\) per
+letter and put \(w_*=w+3w(P)\).
+
+\paragraph{Boundary variables.}
+Let \(T=[R]^U\), let \(e_x\) denote the formal unit vector at \(x\),
+and extend \(\pi(e_x)=x\) additively. Use \(t\) parallel copies at
+each centre \(o\in T\). Write \(m=t|T|=RN\). For each label of
+support \(A\), put a check at each
+\(y\in C_A=\bigcup_{x\in A}(T+e_x)\). Require the incident symbols
+to sum to zero in the cyclic alphabet. The port at \(x\) is external
+if \(y-e_x\notin T\). Each internal port can carry an independent
+translation of its alphabet and a sign depending on its symbol.
+
+In a regular direction let \(z\) be the maximizing point of \(A\).
+Read the external ports other than \(z\). At each check the remaining
+unknown is either its external \(z\)-symbol or the common symbol
+of the tile at \(y-e_z\). An internal port \(x\ne z\) refers to the
+unknown at \(y-e_x+e_z\), strictly higher in the chosen direction.
+Descending through the finite checks thus gives a unique completion,
+including for \(|A|=1\). This works for every choice of translations.
+Hence the ideal contraction is supported on a set of words with
+coefficients \(\pm1\), and projection to the read ports is bijective
+in every regular direction.
+
+Place each check at \(\pi(y)/R\). The sum of the incident read
+positions for this label, paired with the direction, equals a linear
+form plus \(|T|/R\) times the maximum support projection. Indeed
+one subtracts the sums on the translates \(T+e_x\) from the sum on
+\(C_A\), omitting the maximizing port. The linear part integrates
+to zero. With alphabet bit weights the exact flux is \(Nw_*\).
+There are \(|A|(|C_A|-|T|)\) external ports for this occurrence,
+and \(R(|C_A|-|T|)\leq 2^{|U|}|T|\) by the one-step enlargement
+of the box. Thus the total boundary bits are at most \(cN\) for
+a constant fixed before \(R,t\), and all normalized positions lie
+in one fixed ball.
+
+\paragraph{Retaining terms.}
+First expand \(Y=L+(Y-L)\) in the \(m\) slots. The relative
+Frobenius norm of the discarded part with more than \(lm\) low
+letters is at most
+\[
+ \sum_{j>lm}\binom mj\epsilon^j(1+\epsilon)^{m-j}
+ \leq 2^{-lm}(1+3\epsilon)^m .
+\]
+For the last inequality give each low letter a factor of two.
+The unchanged probes multiply both norms by the same factor.
+For an array \(A\) on the free internal symbols, write its contraction
+at boundary word \(b'\) as
+\[
+ C_A(s,d,b')=\sum_i M(b',i)\chi_s(i)A(i+d).
+\]
+Here \(M\) is the check indicator, \(s\) assigns signs separately
+at each port and symbol, and \(d\) translates all internal coordinates.
+Averaging the absolute square over signs kills every off-diagonal
+pair, also for complex entries. Averaging over translations then
+multiplies \(\|A\|_F^2\) by a factor independent of \(A\) after
+summing over \(b'\). The ideal signed contraction has squared norm
+at most the number of boundary words, which is at most
+\(2^{cN}\). Some choice therefore makes the contracted
+discarded part have norm at most
+\(2^{cN/2}((1+3\epsilon)2^{-l})^m\).
+
+Now expand the surviving \(Y-L=Z+G\) slots. Discarding the terms
+with \(j>um\) high letters gives entries divisible by
+\(D^{\lceil(uQ-(1-u)B)m\rceil}\), since each such term has
+exponent at least \(jQ-(m-j)B\). The first discarded part lies on
+the grid \(D^{-Bm}\mathbb Z\). All signs, probes and checks are
+integral. When \(G=0\), the second discard vanishes and only the
+absolute norm estimate is used. This order of expansion avoids
+a norm estimate for \(G\).
+
+\paragraph{Order of the choices.}
+Fix a finite mesh of the normalized ball so fine that rounding
+moves the weighted positions by at most \(\xi N\) and changes the
+flux by at most \(\xi N\), where
+\(\xi=\min(w_*,\eta)/4\). This is possible by the bit bound and
+the finite mass of the sphere measure. Only the fixed differences
+of points of \(U\) determine the chambers. The finite assertion of Theorem~\ref{thm:flux} with
+slack \(\xi\) now fixes a precision rate \(k\), a denominator allowance
+and a threshold for \(N\). Choose \(R\) large enough to make both
+discard rates at least \(kN\) in their respective units. With \(R\) now fixed,
+\(\log(2+BRN)/N\to0\), so the clearing exponent \(Bm=BRN\)
+meets the denominator allowance. No superlinear precision
+at fixed \(R\) is needed. We can take \(t=Rs\) and \(N=s|T|\)
+for an arbitrarily large integer \(s\).
+
+If the retained sum had price at most \(N(w_*-3\xi)\) at every
+nonexpanding ordinary image of the mesh, the boundary estimate
+would give rounded flux at most \(N(w_*-2\xi)\). The actual flux
+is at least \(N(w_*-\xi)\). Thus there is a successful test of
+the nonzero sum. Dilating by \(R\) gives a test of price at least
+\(m(w_*-\eta)\). The outer selector has at most
+\((t+1)^{3|T|}\) alternatives, one per vector of three counts at
+each centre. Its gathering cost on the dilated mesh is bounded by
+a fixed constant times \(R|T|\log(t+1)\). At fixed mesh and \(R\)
+this is at most \(\eta m\) for large \(s\).
+
+\paragraph{Pricing the same sum.}
+The signs, translations and checks are local matrices at the
+lattice sites. Regrouping by the three counts at each centre
+expresses the retained array as a sum of restrictions of products
+of local word sums. Expanding the matrix entries recovers exactly
+\(C_A(s,d,b')\) with the choices above. Coincident physical sites
+are allowed. Extend the successful test to the contraction sites
+by the price-preserving CAT(0) extension and finite Kirszbraun
+argument. Moving the boundary legs back costs at most \(\eta m\).
+On each centre the map \(x\mapsto\pi(o)+x\) preserves distances.
+
+For local fractions \(p=(p_Z,p_L,p_G)\), each word of the given
+counts has probability \(2^{-t\mathcal H(p_L,p_G)}\) under the
+independent distribution \(p\). Thus their selector needs at most
+\(t\mathcal H(p_L,p_G)<2t\) bits. Use one probe copy per letter
+and the other two to pay for the selector. For a selector of
+\(\lambda t\) bits, the bound per copy is
+\[
+ \lambda(H(J)+H(P))+(2-\lambda)H(P)\leq \lambda W(S)+2w(P)+2\eta.
+\] Add the letter bounds
+and average over centres. Concavity of entropy gives the following
+upper bound per slot, with \(p\) now the global fractions,
+\[
+ w_*-p_Z(w-\mathcal P(Z))+p_L K_L+p_G K_G
+     +W(S)\mathcal H(p_L,p_G)+4\eta .
+\]
+The global cutoffs hold by construction. The boundary sum
+proposition proves the claim.
+\end{proof}
+
+The Lean results are \texttt{Mesh.grid}, \texttt{Mesh.no\_grid}
+and \texttt{Mesh.congruence} in the \texttt{ATG} namespace.
+Gathering at a minimizing point bounds both excesses by
+\(\min_o\sum_i(\log q_i)\sum_{x\in P_i}\|x-o\|-w\).
+In particular each is bounded by the diameter times the logarithm
+of the number of entries. With \(\mathcal H\leq\log 3\) this gives
+the trace estimate. On powers, the logarithm of the format size
+and the target price scale linearly. Dividing by the exponent and
+letting both error fractions tend to zero yields the per-copy
+lower bound. Applying
+the ordinary sum bound to a subexponential number of restricted
+wire products costs \(o(n)\) and gives the same lower rate for
+the largest weighted length. These conclusions use the given flat.

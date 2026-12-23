@@ -1,0 +1,145 @@
+\section{A cut rank bound with two errors}
+\label{sec:rank}
+
+The crossing labels in the cut formula \eqref{eq:crossing} also
+determine the matrix rank. They
+index a family of square identity matrices in the flattening of
+the target. This gives a way to separate two kinds of error in
+a proposed realization. A small perturbation can remove only a
+limited number of independent directions. An error divisible by a
+large power of two may have full rank, but it constrains the possible
+values of a nonzero minor. We prove the estimate of
+\cite[Section~2]{atg} by applying both observations to one block.
+
+Fix a finite family of nonempty finite supports \(A_j\) in a set of
+sites, with integers \(d_j\geq1\). The shared label on \(A_j\)
+has \(d_j\) possible values. Its tensor has coefficient one when
+all occurrences of the label agree and zero otherwise. Let \(Y\)
+be the product of these tensors and fix a cut \(U\). In this section
+we use the same letter for a tensor and its flattening at the chosen
+cut. All matrix ranks are over \(\mathbb C\), all logarithms have
+base two, and \(\|M\|_F^2=\sum_{i,k}|M_{ik}|^2\).
+
+\begin{lemma}
+\label{lem:rank-blocks}
+Let \(J_*\) be the set of indices \(j\) for which \(A_j\) meets
+both \(U\) and its complement. Then
+\[
+ r=\operatorname{rank}Y=\prod_{j\in J_*}d_j .
+\]
+For each pair of internal assignments, one on each side, the matrix
+contains a block \(I_r\). These blocks have disjoint entries and
+cover the support of \(Y\).
+\end{lemma}
+\begin{proof}
+Order the coordinates on each side by label, recording all occurrences
+of internal labels first and all occurrences of crossing labels second.
+Thus a row gives a choice in \(\{1,\ldots,d_j\}\) for each
+\(x\in A_j\cap U\), separately for every \(j\). A column does the
+same for the other side. A disagreement between two occurrences of
+one label on the same side forces the entire row or column to vanish.
+
+Among the consistent coordinates a row is specified uniquely by a
+pair \((a,u)\) of internal and crossing assignments. Likewise a
+column is specified by \((b,v)\). Repeating each chosen value at
+all its occurrences embeds these pairs into the original index sets.
+The entry at their intersection is one precisely when \(u=v\).
+For fixed \(a,b\) this is an identity block. The blocks may share
+rows or columns but do not share entries. Each row of the full
+matrix is either zero or determined as a vector by \(u\), so its
+rank is at most the number of crossing assignments. Any one block
+gives the opposite inequality. There is one empty assignment when
+a family of labels is empty. In particular a trivial cut has rank one.
+\end{proof}
+
+\begin{theorem}
+\label{thm:two-error-rank}
+Suppose that in the full row and column coordinates
+\[
+ Y=Z+G+E,\qquad Z_{ik}\in2^{-b}\mathbb Z,\qquad
+ G_{ik}\in2^q\mathbb Z,\qquad
+ \|E\|_F\leq\epsilon\|Y\|_F ,
+\]
+where \(b,q\) are integers with \(b\geq0\), \(q\geq1\), and
+\(0\leq\epsilon<1\). Then
+\[
+ \operatorname{rank} Z\ \geq\
+ (1-\epsilon^2)r\,
+ \frac{q-\log\bigl(1+\epsilon/\sqrt{1-\epsilon^2}\bigr)}{q+b}.
+\]
+\end{theorem}
+\begin{proof}
+Let \(N\) be the number of blocks in Lemma~\ref{lem:rank-blocks}.
+Their support calculation gives \(\|Y\|_F^2=Nr\). Summing the
+squared Frobenius norms of the restrictions of \(E\) to the blocks
+counts each matrix entry at most once. The sum is at most
+\(\epsilon^2 Nr\), so one block has \(\|E_0\|_F^2\leq\epsilon^2r\).
+This estimate allows arbitrary errors outside the consistent
+coordinates as long as the full norm bound holds.
+
+On the selected block put \(B=Z_0+G_0=I_r-E_0\) and
+\(s=\operatorname{rank}B\). For an orthonormal basis \(u_l\)
+of the kernel of \(B\) we have \(E_0u_l=u_l\). Bessel's inequality
+applied to the conjugate of each row of \(E_0\), followed by
+summation over the rows, gives
+\[
+ r-s=\sum_l\|E_0u_l\|^2\leq\|E_0\|_F^2\leq\epsilon^2r .
+\]
+Thus \(s\geq(1-\epsilon^2)r>0\). Choose \(s\) independent rows
+of \(B\) and then \(s\) independent columns of this row restriction.
+The resulting square matrix \(M\) has nonzero determinant. Its
+row and column index sets need not agree.
+
+Write \(R=\operatorname{rank}Z\). If \(R>s\), the asserted bound
+follows since the fraction in the theorem is at most one. Assume
+\(R\leq s\). Expand \(\det M\) by multilinearity in the rows,
+taking each row from the restriction of either \(Z_0\) or \(G_0\).
+Every term using more than \(R\) rows from \(Z_0\) vanishes by
+linear dependence, since restriction cannot increase rank. From a
+term with \(j\leq R\) such rows one can extract the factor
+\[
+ (2^{-b})^j(2^q)^{s-j}
+   =2^{q(s-R)-bR}\,2^{(q+b)(R-j)} .
+\]
+The remaining determinant is integral and the last power of two
+is an integer. The sum is therefore a nonzero integer multiple of
+the first factor, even when its exponent is negative. Consequently
+\(\lvert\det M\rvert\geq2^{q(s-R)-bR}\).
+
+The restriction of \(I_r\) to the chosen rows and columns has at
+most one unit entry in each row. The triangle inequality gives
+\(\|M\|_F\leq\sqrt{s}+\epsilon\sqrt{r}\). The eigenvalues of
+\(MM^*\) are nonnegative, sum to \(\|M\|_F^2\), and have product
+\(\lvert\det M\rvert^2\). The arithmetic and geometric mean inequality
+now gives
+\[
+ |\det M|\leq\left(\frac{\|M\|_F}{\sqrt{s}}\right)^s
+ \leq\bigl(1+\epsilon\sqrt{r/s}\bigr)^s .
+\]
+Taking logarithms in the two determinant estimates yields
+\[
+ (q+b)R\ \geq\ s\bigl(q-\log(1+\epsilon\sqrt{r/s})\bigr).
+\]
+Since \(r/s\leq 1/(1-\epsilon^2)\), the parenthesis is at least
+the numerator in the theorem. When that numerator is positive
+we can also replace the outside factor \(s\) by
+\((1-\epsilon^2)r\). Otherwise \(R\geq0\) suffices.
+\end{proof}
+
+\begin{remark}
+For logarithmic estimates one may take the maximum of the displayed
+lower bound and one before taking logarithms. Indeed, if \(Z=0\),
+each unit entry of \(Y\) forces \(|E_{ik}|=|1-G_{ik}|\geq1\),
+since \(2^q\) is even. Summing over those entries contradicts
+\(\epsilon<1\). Thus even when the numerical bound is nonpositive
+the logarithm of the actual rank is defined.
+\end{remark}
+
+The proof of the bound in Lean is
+\texttt{ATG.MinorWidth.robust\_rank}. The argument for positive rank
+in the remark is given here separately. The formal matrix retains
+inconsistent rows and columns. Its coordinates group the occurrences by label as
+in the lemma. Relabelling these coordinates by site is a permutation
+of the two bases and preserves the cut estimate. The theorem uses
+the grouped complex matrices directly, independently of the rational
+tensor classes used for modular comparison.

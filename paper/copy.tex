@@ -1,0 +1,149 @@
+\subsection{Copying on consistent words}
+
+One part of the preparation has a direct integral implementation.
+Write \(A\) for the old readers, distinguish one of them, and let
+\(s=|A|-1\). Use \(n\) blocks with digits in
+\(\{0,\ldots,2^h-1\}\). Each reader has a local function of its
+old index giving a word. On the support of the ideal array all
+readings agree. They need not agree on any other basis entry.
+
+\begin{proposition}
+At a new site \(y\) one can append the common reading and return an
+independent diagonal on the old readers. On the full array the
+operation uses only zeros and copies of individual entries.
+For \(D=2^h\), it is a local restriction of the input times a
+single diagonal on \(A\cup\{y\}\) of size
+\[
+ L=\bigl(2n(2+4s)D^2+1\bigr)^2\bigl(4(s+1)D+1\bigr)^n.
+\]
+For every \(\eta>0\), when \(h\) and \(n\) are sufficiently large,
+\(\log L\leq(1+\eta)hn\).
+\end{proposition}
+
+\begin{proof}
+Let \(i\) be the reading at the distinguished site and \(u_j\)
+those of the other readers. Add registers \(a,v_j\) respectively
+and a candidate \(g\) at the new site. For each block impose
+\(g-i=\sum_j(v_j-a)\). Impose two further equalities, each summed
+over the \(n\) blocks,
+\[
+ \sum_b\left(g_b^2-i_b^2-
+     2\sum_j (u_{jb}v_{jb}-i_ba_b)\right)=0,\qquad
+ \sum_b\sum_j(v_{jb}^2-a_b^2)=0.
+\]
+On the ideal support the first quadratic expression becomes
+\(\sum_b(g_b-i_b)^2\). Hence \(g=i\). The linear equalities
+then turn the second expression into \(\sum_{jb}(v_{jb}-a_b)^2\).
+Every \(v_j\) equals \(a\), and \(a\) is free. Conversely those
+choices meet all the tests.
+
+Each constraint has the form \(t=\sum_p t_p=0\) with \(t_p\)
+local at site \(p\), even for incompatible readings. For
+\(-M\leq t\leq M\), interpolate
+\[
+   {\bf1}_{t=0}=\sum_{\nu=1}^{2M+1} c_\nu \nu^t
+       =\sum_{\nu=1}^{2M+1} c_\nu \prod_p\nu^{t_p}.
+\]
+Indeed the matrix for exponents \(0,\ldots,2M\) is Vandermonde.
+Shifting by \(M\) just rescales its columns. Take \(M=2(s+1)D\)
+for each linear test and \(M=n(2+4s)D^2\) for each quadratic
+test. Multiplying the expansions gives exactly \(L\) products of
+local functions. Place the scalar coefficient of each product at
+one site. The common diagonal coordinates choose the same product
+at every site. The resulting matrix selects the old word and tests
+the new registers. Each row is zero or has a single one, so neither
+the absolute error nor either grid deteriorates.
+
+For \(p=\lceil\log(5+8s)\rceil\), bounding \(n+1\leq 2^n\)
+gives \(\log L\leq(h+p+2)n+4h+2p\).
+First absorb \(p+2\) into \(\eta h/2\), then \(4h+2p\) into
+\(\eta hn/2\). This proves the asserted rate.
+\end{proof}
+
+The charge for the selector is \(W(A\cup\{y\})\log L\). The
+returned diagonal contributes \(W(A)hn\) in the ideal comparison.
+The difference is bounded by the width increment times \(hn\)
+plus \(\eta hnW(A\cup\{y\})\).
+
+\subsection{Assembling the boundary estimate}
+
+\begin{theorem}[Boundary flux, \cite{atg}, Section~7]
+\label{thm:flux}
+Assume a modular flat exists. Keep the terminal set and hyperplanes
+of Section~\ref{sec:flux} fixed. Allow the signs, legs, alphabets
+and incoming sets to vary with \(N\), with \(\sum_j r_j=O(N)\).
+Suppose the signed array on \(B\) has an approximation with
+uniform spectral bound \(M\geq0\) at every nonexpanding image of
+its placement. Assume either absolute entrywise error
+\(2^{-\omega(N)}\), or the divisible and small error condition of
+the high-precision bound with \(\log(2+h_N)=o(N)\).
+Then \(F_B\leq M+o(N)\), also along arbitrary subsequences.
+
+More precisely, fix \(C,\epsilon>0\) and an even base \(D\ge2\).
+For the fixed geometric data and coefficient field there are
+\(k,N_0\) and \(\eta>0\) such that for \(N\ge N_0\) and
+\(\sum_j r_j\le CN\) one has \(F_B\le M+\epsilon N\)
+under either of the following entrywise bounds. The absolute error
+is at most \(2^{-kN}\), or the error is \(G+L\), with
+\[
+ G\in D^{kN}\mathbb Z,\quad L\in D^{-h_N}\mathbb Z,\quad
+ |L|\le 2^{-kN},\qquad \log(2+h_N)\le\eta N.
+\]
+The constants precede the choices of legs, alphabets, support,
+incoming sets and signs.
+\end{theorem}
+
+\begin{proof}
+Fix the slack \(\epsilon\) and choose \(H\) as in the decoding
+argument. Take \(Z\) to include the doubled terminals, doubled
+remote poles, all midpoints \(Hv+x\) and all outer poles.
+This choice precedes \(N\). Group the legs by their terminal
+and their membership pattern across chambers. A group has a
+product alphabet. Reindexing preserves the sum of the bit counts,
+the incoming bijections, the flux, the uniform bound and both
+error conditions. The number of groups is bounded independently of
+\(N\), even if some of their component alphabets have size one.
+
+Pad each group by an injection into blocks of \(h\) bits. For the
+midpoint use the joint endpoint choice with probability one half
+at each of the two full preparations. By the preceding interpolation
+argument the price after subtracting the returned wires is at most
+\[
+          HW(P)a+M+\epsilon N/8.
+\]
+There are at most \(2^{AN}\) signed branches for a fixed \(A\).
+Each selected output coefficient on one branch is zero or one
+signed input coefficient. The absolute precision lost is thus at
+most \(AN\) bits. The divisibility and clearing lattices are unchanged.
+
+For each group, visit the requesting outer poles in a fixed order.
+Skip a request already satisfied at a reader. At each other step
+use the current readers and update their set. The returned word
+is independent of the old registers on the ideal support, so the
+next step can retain it as an extra label. The maps act on all
+entries of the approximation. No support property is required of
+the latter. At the end, the required masks are present and the
+original replicated words are additional registers for erasure.
+
+The number of visits is bounded by the number of groups times the
+number of poles. For copying we may choose a new block size and
+a minimum word length for the selector estimate. The padding loss
+per visit is then bounded independently of \(N\). The sum of the
+padded lengths is at most a fixed multiple of \(N\) plus a constant.
+All widths in the selector estimates are at most \(W(Z)\). Thus
+choosing the selector rate sufficiently small and then \(N\) large
+bounds the total excess by \(\epsilon N/8\). The leading increments
+telescope to \(Q_H\). The returned labels have \(O(N)\) bits and so
+do the registers to erase.
+
+All register lengths used by the decoder now have linear bounds
+with fixed constants. Take \(k\) larger than the decoding rate
+plus \(A\) and the other fixed linear losses. Choose \(\eta\)
+small enough for \(W(Z)\eta N\) to fit the remaining slack,
+then \(N_0\) large enough for the padding and selector estimates.
+This proves the finite assertion
+(\texttt{Copy.boundary\_uniform} in \texttt{ChargeLimit.lean}).
+In dimension zero the flux vanishes. The asymptotic assumptions
+eventually meet these fixed bounds for each \(\epsilon\), including
+along subsequences.
+\end{proof}

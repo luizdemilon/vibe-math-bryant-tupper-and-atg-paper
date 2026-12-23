@@ -1,0 +1,255 @@
+\section{Two clusters of copied outputs}
+\label{sec:two-clusters}
+In the circuit of \cite[\S17]{atg}, two kinds of labels play
+different roles. A copied output contributes a triangle to the
+comparison tensor. A coordinate used by the computation contributes
+the length of a route that can visit several reads. Their excesses
+over a single chord can be compared before taking any limits.
+
+Put \(O=(0,0)\), \(T=(1,0)\), \(P(x)=(x,\eta(1-x))\) and
+\(t=1/s\). Assume \(0<t\leq1/100\), \(\eta\geq0\),
+\(\eta^2N=t^{50}\), and \(N\geq1\). The two output lists lie in
+intervals of length \(t^3\) starting at \(a=1/3\) and \(b=2/3\).
+Their abscissas are ordered, with gaps at least \(t^9\) within
+each list and at both ends. Empty lists are allowed.
+Each output shares a label with both endpoints. There is one
+additional label shared by the endpoints alone. Write \(u,v\)
+for the output bit totals in the two lists and \(k\) for the
+cardinality of the additional label. Assume
+\[
+ N-t^{60}\leq\log k+u+v\leq N .
+\]
+
+\begin{lemma}\label{lem:copied-bound}
+Put \(d(x)=|OP(x)|+|P(x)T|\).
+The common price of this product of labels in any ordinary
+whole-plane system is at least
+\[
+ w_0=N-t^{60}+\tfrac12 u(d(a+t^3)-1)
+                +\tfrac12 v(d(b+t^3)-1).
+\]
+The width of the site set is at most \(3\).
+\end{lemma}
+\begin{proof}
+The endpoints are one unit apart. The diversity of a copied
+label's three sites is \((1+d(x))/2\) by the triangle formula.
+For \(x\leq y\leq1\), the triangle inequality from \(O\) to
+\(P(y)\) through \(P(x)\) gives \(d(y)\leq d(x)\), since
+\(P(y)\) lies on the segment from \(P(x)\) to \(T\). Sum over the
+output labels and apply the endpoint lower bound. An alphabet
+of size one contributes zero. All sites lie in the convex hull
+of \(O,P(0),T\). The width bound follows from monotonicity, hull
+invariance and \(\eta^2\leq1\).
+\end{proof}
+
+\subsection{A finite certificate with explicit digit bounds}
+Here the dimensions of the controllers \(C,D\), followers \(E,F\)
+and auxiliary register have binary logarithms denoted by
+\(n_C,n_D,n_E,n_F,n_U\), summing to \(N\). A read preserves the
+first four labels. In phase A it acts on the auxiliary register,
+preserves a slot \(k'\), and may use \(k'\) and the translated
+followers \(E+\mu(k',C)\), \(F+\nu(k',C,D)\). In B it may use
+\(C,E\) and mix slots. The translations are fixed throughout A.
+Each output tests the auxiliary register locally. Initial and
+final matrices see only their respective endpoint inputs.
+
+Use the split presentation of the registers. There is one scalar
+for each controller and one for each cyclic follower coordinate,
+\(m+2\) in total. Each has radix \(UHB\) with positive integer
+factors. The detour carries \(UH\) and the chord carries \(B\).
+With \(\beta\geq1\), choose a positive integer \(L\) such that
+\[
+\begin{aligned}
+ HB=1\quad&\text{or}\quad U\geq LHB,\quad H\geq L,\\
+ B&\leq UH\leq\beta^4 L^3 B,\\
+ 4(m+2)((s+1)^5+2)(s+1)^{3000}&\leq L,\\
+ (m+2)\log(\beta^4 L^3)/2&\leq\delta n_D/1000 .
+\end{aligned}
+\]
+In the first line both inequalities belong to the second alternative.
+The last two inequalities are shared by all the radices.
+
+\begin{proposition}\label{prop:finite-circuit}
+In this presentation suppose there are \(j\leq s^5\) reads,
+each with an additive correction of relative rank at most
+\(s^{-3000}\). Let all read, correction and endpoint operator
+norms be at most \(2^h\), \(h\geq0\). Assume
+\[
+\begin{gathered}
+ 1000t\leq\delta\leq 1/12,\qquad n_D\geq Nt,\qquad
+ n_U\leq Nt^2,\qquad 200\delta n_F\leq n_D,\\
+ u\geq n_E+n_F-\delta n_D/1000,\qquad
+ u+v\geq N-\delta n_D/1000 .
+\end{gathered}
+\]
+Let \(w\) be the whole-plane price of the comparison labels.
+The circuit's output array has a polynomial certificate of
+bound \(w-t^{52}\). Its degree is at
+most \(2j+2\), its parameter bound is \(2^h\), and the logarithm
+of its coefficient \(\ell^1\) budget is at most
+\[
+ (j+1)N+j\log(1+2^N).
+\]
+\end{proposition}
+\begin{proof}
+Place the read for \(x\) at \(x-t^{10}\) on the output line.
+Reset \(F\) at \(R=(b-\delta,\eta(b-\delta)/2)\), then reset \(E\)
+at \(P(b)\). Give each read or reset a vertical strip of horizontal
+width \(t^{11}\) centred at its abscissa. The gap inequalities
+put the strips in order between 0 and 1, with each output between
+its read strip and the next strip. The auxiliary register visits
+A, \(R\), B. The four detour registers visit the following sites.
+\[
+\begin{array}{c|cccc}
+ &C&D&E&F\\ \hline
+\text{visits in order} & R,\ \mathrm B & R &
+ \mathrm A,\ \mathrm B & \mathrm A,\ R
+\end{array}
+\]
+A cluster visit includes its start. The straight segments joining
+visits stay within \(|y|\leq\eta\).
+
+Use a separate indeterminate for each allowed entry of each
+read table, sharing it exactly when the access rule requires.
+Represent a correction of rank \(d\) by two rectangular factors
+of inner dimension \(d\). At the designated assignment a partial
+isometry and the remaining factor give the stated parameter
+bound. In the notation of \texttt{Layout.circuit}, let \(l,z\)
+be the endpoint matrices, \(R_i,K_i\) the read and its correction,
+and \(b_i(x,y_i)\) the zero-one output test. At the designated
+assignment the coefficient for word \(x\) is
+\[
+ \sum_{y_0,\ldots,y_j} z_{r(x),y_j}\,l_{y_0,\ell(x)}
+ \prod_{i=1}^j b_i(x,y_i)(R_i+K_i)_{y_i,y_{i-1}},
+\]
+where \(\ell(x),r(x)\) are the endpoint inputs.
+The resets act as identities in decoded coordinates.
+For arbitrary assignments the rank cap survives. Expanding
+over memory paths gives \(2^{(j+1)N}\) paths and at most
+\(1+2^N\) choices per matrix entry. Each contributes at most
+degree two per read and one at each endpoint.
+
+There are \(j+2\le(s+1)^5\) steps including resets.
+For either coordinate change let \(A\) be the intended step,
+\(K\) its correction, \(D\) the decoded routed step and \(\Pi\)
+the projection onto exceptional input columns. In decoded
+coordinates add \(K+(A-D)\Pi\), leaving
+\(D(1-\Pi)+A\Pi+K\). This costs at most
+\(\operatorname{rank}K+\operatorname{rank}\Pi\) in rank.
+Apply this first to the followers, then to the controllers,
+carrying forward the first correction. For \(r=s+1\), the digit
+bounds in \texttt{CircuitRouting.lean} (\texttt{first\_bad} and
+\texttt{second\_bad}) charge at most \(4(r^5+2)/L\) of the columns
+per scalar. There are \(m\) follower scalars and two controller
+scalars. The reserve on \(L\) thus bounds each exceptional
+fraction by \(r^{-3000}\). The final rank is at most
+\(2^N(s^{-3000}+2r^{-3000})\le2^Ns^{-2000}\).
+
+Put \(\tau=t^{11}\). On one strip let \(D_0\) be its allocated
+wire cost. The uncorrected routed step acts locally on the
+visiting registers, so its price is at most \(D_0\). Gather the
+correction at the two trisection points on the horizontal axis.
+Each endpoint moves at most \(\tau/3+2\eta^2/\tau\).
+The wire between them has length \(\tau/3\) and alphabet size
+bounded by the correction rank. Since \(N\eta^2=t^{50}\le\tau^2\)
+and \(D_0\ge N\tau\), its nonzero price including gathering is
+at most \(D_0-600\tau\log s\) (\texttt{rank\_gain}).
+A path along the two boundary segments and between them
+has length at most \(\tau+6\eta\le 2\tau\). Thus their joint
+width is at most \(2\tau\).
+The sum estimate \texttt{slab\_add} therefore adds at most
+\(4\tau/s^{300}=4t^{311}\) above \(D_0\), also for zero correction.
+
+At fixed follower parameter first let the controller parameter
+tend to zero, then let the follower parameter tend to zero.
+In each limit the routed step converges on the unexceptional
+columns and was corrected exactly on the others. Adjacent changes
+of basis cancel across the output tests. The uniform price bound
+passes to each limit by closure (\texttt{Decodes.low}).
+The disjoint strip widths sum to at most one, so the total
+excess is at most \(4t^{300}\le t^{100}\).
+
+For clarity, write \(D_*\) for the sum over registers of the
+route length times the register size in bits. Each detour size
+is at most half its label size plus \(\delta n_D/1000\).
+The estimates in \texttt{ATG.Detour.Bits} and the two payload inequalities give
+\[
+\begin{aligned}
+ D_* &\leq N+\eta^2(u/2+v/8+2n_U-\delta n_D/16),\\
+ w_0 &\geq N-t^{60}+\eta^2(u/2+v/8-5t^3N),\\
+ 2\eta^2 n_U+5\eta^2 t^3 N+t^{60}+t^{52}+t^{100}
+ &\leq \eta^2\delta n_D/16 .
+\end{aligned}
+\]
+These yield \(D_*+t^{100}\leq w_0-t^{52}\).
+Apply Lemma~\ref{lem:copied-bound} inside the test against each
+ordinary system. That system witnesses nonemptiness when taking
+the supremum. No assertion about existence of a modular plane
+enters this argument.
+\end{proof}
+
+With phase B alone and \(n_E=n_F=0\), take \(\kappa<1\),
+\(v\geq N-\kappa n_D\) and \(1000t\leq1-\kappa\).
+Use \(1-\kappa\) in the digit discrepancy bound. Omit the resets
+and send only the detouring controller \(C\) and the auxiliary
+register through B. The separate estimate
+\texttt{ATG.Detour.Bits.alone} gives the same saving.
+
+\clearpage
+\subsection{Returning to the original bases}
+\begin{corollary}\label{cor:circuit-growth}
+Let \(s=J^\epsilon\), \(\epsilon>0\), with the placements and
+endpoint sizes of this section. Take \(M\geq1\). Suppose
+\[
+ n_U\leq N/s^2,\quad n_D\geq N/s,\quad n_F\leq M n_D,
+ \qquad (1+m)\log J=o(n_D).
+\]
+Suppose the prime divisors of the controller cardinalities and
+follower orders, the number of steps and \(N\) are bounded by
+\(J^p\) for some fixed natural \(p\). Allow operator norms of the
+endpoints, reads and corrections up to \(2^{2^{J^p}}\) and keep
+the correction rank and output count bounds above. Set
+\(c=1/(200000M)\). If
+\[
+ u\geq n_E+n_F-cn_D,\qquad u+v\geq N-cn_D,
+\]
+then for sufficiently large \(J\) the circuit has a certificate
+of bound \(w-s^{-52}\). Its degree and logarithmic coefficient
+budget are at most \(J^{2p+3}\). The assignment has modulus at
+most \(2^{2^{J^p}}\). With only phase B and no followers the
+second payload inequality suffices for any fixed \(0<c<1\).
+\end{corollary}
+\begin{proof}
+Put \(\delta=1/(200M)\) in the two-phase case and use
+\(1-c\) as the discrepancy parameter in the one-phase case.
+With \(\beta=J^p\), choose \(L=J^q\) for a fixed integer \(q\)
+large enough for the reserve inequality. Such a choice exists
+since \(m=O(J^p)\) eventually, by the little-oh hypothesis.
+The discrepancy term is \(O((1+m)\log J)=o(n_D)\).
+
+For a register of cardinality \(d<\beta^2L^3\), take \(U=d\)
+and \(H=B=1\). Otherwise choose the least divisor \(U\) of \(d\)
+at least \(\sqrt{dL}\). Removing a prime factor bounds the overshoot
+by a factor \(\beta\). Writing \(d=UV\), we have
+\(LV\leq U\leq\beta^2LV\) and \(V\geq L\).
+Apply the same argument to select \(H\mid V\) between \(L\)
+and \(\beta L\). Set \(B=V/H\). Then
+\(B\leq UH\leq\beta^4L^3B\).
+
+Choose arbitrary bijections on controller sets and the canonical
+cyclic identifications on followers. The controller masks are
+pulled back along the bijections. A simultaneous permutation of
+the memory bases preserves the relative ranks and operator norms.
+The output projections still act on the auxiliary register, so the
+rectangular products give the original slices at every input. Apply
+Proposition~\ref{prop:finite-circuit} or its one-phase version.
+For \(j,N\leq J^p\), the bounds on degree and coefficient cost
+follow from \(\log(1+2^N)\leq1+N\), for \(J\geq2\).
+\end{proof}
+
+The Lean statements in \texttt{ATG.CircuitAsymptotic} quantify
+over natural \(J\), with a uniform polynomial envelope and sequences
+specifying \(m,n_D\). A subsequence can be filled out by \(m=0\),
+\(n_D=J^p\) elsewhere after taking \(p\geq1\). The eventual
+conclusion is uniform in the finite alphabets, the local tests and
+the changing read tables at each admissible \(J\).

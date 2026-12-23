@@ -1,0 +1,98 @@
+\section{Finite length error for scored exterior powers}
+\label{sec:sector}
+
+For this section only, use natural logarithms. A column supplied at
+a site now has a score as well as a position. Even one column of
+rank one can have any real score. We keep that term separate from
+the price, which is zero on a singleton. In this calculation the
+diversity enters through a different operation, the sum over ways
+of distributing a degree across two blocks of colors.
+
+Let \(v_1,\ldots,v_s\) span \(K^r\), where \(K\) is any field and
+\(s\geq1\). Repeated columns have distinct labels. Place input \(i\)
+at \(x_i\) on a whole Euclidean flat, and fix \(t_i\in\mathbb R\).
+Write \(\Delta=W(\{x_i:1\leq i\leq s\})\).
+For positive \(n\), choose a subset \(S_i\) of the \(n\) colors
+at input \(i\). Form the columns \(v_i\otimes e_j\) for
+\(j\in S_i\) in lexicographic order of \((i,j)\). The coefficient
+is their determinant, taken as zero unless the matrix is square.
+Order the rows by color and then by coordinate. Fixing
+\(|S_i|=d_i\) at every input gives the tensor \(T_n(d)\). Define
+\[
+ M_n=\max_{d:\,T_n(d)\ne0}
+ \left((\ln 2)H_x(T_n(d))+\sum_i t_i d_i\right).
+\]
+Here \(H\) is one ordinary spectral system in bits. Some choice of
+\(r\) labels is a basis. Selecting those same labels in each color
+gives a nonzero coefficient, including the empty determinant when
+\(r=0\).
+
+\begin{theorem}[Finite sector error, \cite{atg}, Appendix B]
+\label{thm:sector}
+For every such list and every choice of scores, the limit
+\(F=\lim_{n\to\infty}M_n/n\) exists, equals
+\(\sup_{n\geq 1}M_n/n\), and satisfies
+\[
+ 0\leq nF-M_n\leq s\Delta\ln(n+1) \qquad(n\geq1).
+\]
+\end{theorem}
+
+\begin{proof}
+First determine the sign of each entry. A nonzero term of the
+determinant matches every column to a row of its own color.
+Consequently each color must have exactly \(r\) columns.
+For such a selection, sorting by color while preserving the order
+of inputs within each color gives a block diagonal matrix. The
+block at \(j\) consists of the \(v_i\) with \(j\in S_i\), in their
+original order. Thus the coefficient is the product of the
+single-color minors times
+\[
+ (-1)^{\sum_{i>k}\#\{(a,b)\in S_i\times S_k:a<b\}}.
+\]
+This formula also gives zero on an unbalanced selection when
+a minor of the wrong size is defined to be zero.
+
+Split the colors after \(n\) of \(n+m\) colors. For degrees \(d\)
+on the first block and \(e\) on the second, the extra sign is
+\((-1)^{\sum_{i>k}d_i e_k}\). Every color in the first block
+precedes every color in the second, so no other data enter this
+exponent. At each input, project onto the prescribed two degrees
+and separate the two subsets. Put the constant sign on one input.
+This restricts \(T_{n+m}(d+e)\) to \(T_n(d)\otimes T_m(e)\).
+Taking maximizers proves
+\[
+ M_n+M_m\leq M_{n+m}.
+\]
+
+For the reverse estimate, fix a maximizing total degree \(k\).
+Index the summands by the first degree \(d\) alone. There are at
+most \((n+1)^s\) choices. A nonzero summand has \(d\leq k\)
+coordinatewise, and its second degree is forced to be \(k-d\).
+The local inclusions from the two sectors, followed by the same
+sign correction, give the summand. Each entry appears in exactly
+one summand. Extending coefficients by zero outside a prescribed
+degree makes these inclusions literal coordinate maps, and
+projection back recovers the original sectors. The sum can
+therefore be priced on the original placement. The score is
+constant across the sum. The ordinary sum estimate and the
+flat diagonal law give
+\[
+ M_{n+m}\leq M_n+M_m+s\Delta\ln(n+1).
+\]
+The loss depends only on the first block. Repeating this estimate
+shows that \(M_{jn}\leq jM_n+js\Delta\ln(n+1)\).
+With \(n=1\) this gives linear growth. Superadditivity now gives
+the limit and supremum by Fekete's lemma. Keeping \(n\) fixed,
+dividing the last bound by \(j\) and taking \(j\to\infty\)
+gives the asserted error.
+\end{proof}
+
+The error can be positive. Supply the same nonzero rank-one column
+twice at unit distance with both scores zero. For one color every
+nonzero sector is simple, so \(M_1=0\). For \(n\) colors the two
+subsets must be complementary. At degrees \(a,n-a\) the matrix
+is a signed permutation of size \(\binom na\). Hence
+\(M_n=\ln\max_a\binom na\). Since the maximum is between
+\(2^n/(n+1)\) and \(2^n\), the limit is \(\ln 2\).
+Theorem~\ref{thm:exterior-law} below identifies \(F\) for all
+lists with an expected maximum over bases.

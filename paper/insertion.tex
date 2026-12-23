@@ -1,0 +1,263 @@
+\section{Modular insertion and geodesic extension}
+\label{sec:insertion}
+
+The hull lemma in Section~\ref{sec:hull} assumes the segment
+is already present. We now ask whether a new point can be inserted
+between two sites while preserving every old evaluation. The
+difficulty is to choose one extension that works for all tensors
+and still satisfies the arithmetic order.
+
+Call an enriched rational system \emph{modular} if its prices are
+monotone for \(\preceq_{\mathrm M}\) at every placement. Equivalently, the
+normalizing point at each positive scale belongs to \(S_{\mathrm M}\).
+Indeed, at such a scale the prices determine the point on all nonzero
+tensors. At scale zero all nonzero tensors have price zero, and a
+zero supply forces a zero target. We prove the
+extension and exclusion results of \cite{atg} by combining a finite
+comparison argument from \cite{lean} with an elimination of one site
+that controls both arithmetic errors.
+
+\subsection{Two bundles at a new site}
+
+Fix \(|I|\geq 2\), \(a,b\in I\), and a new site \(z\). Write
+\(I^+=I\cup\{z\}\) and let \(\widehat X\) adjoin a trivial leg at
+\(z\) to an old tensor \(X\). For \(x=(X,u,v,k)\), with \(X\ne0\) and
+\(u,v,k\in\mathbb N\), put
+\[
+ E(x)=\widehat X W_{az}^{u}W_{bz}^{v}D_{I^+}(2)^k,
+ \qquad
+ R(x,w)=X W_{ab}^{w}D_I(2)^k.
+\]
+Here \(W\) denotes the binary wire of Section~\ref{sec:modular}.
+The trivial leg is adjoined before any direct sum on the enlarged
+set of sites. A direct sum gives distinct labels even at \(z\).
+Formal products multiply the old tensors and add the three counts.
+Call \(x\) balanced if \(u=v\). Fix \(0\leq\rho\leq1\) and write
+\(r(x)=\lceil\rho u+(1-\rho)v\rceil\).
+
+\begin{lemma}
+\label{lem:eliminate-site}
+For a balanced target \(x\) and a finite family \((y_j)_{j\in J}\),
+\[
+ E(x)\preceq_{\mathrm M}\bigoplus_{j\in J}E(y_j)
+ \quad\Longrightarrow\quad
+ R(x,u)\preceq_{\mathrm M}\bigoplus_{j\in J}R(y_j,r(y_j)).
+\]
+\end{lemma}
+
+\begin{proof}
+Choose dyadic representatives of the old tensors. Denote the enlarged
+target and supply by \(T,U\) and their proposed replacements by \(S,V\).
+A full diagonal of size \(2^k\) makes \(2^k\) copies with disjoint local
+bases. Accordingly, for \(y_j=(Y_j,u_j,v_j,k_j)\) the supply has tags
+\((j,q)\) with \(1\le q\le 2^{k_j}\). A coefficient vanishes unless
+all sites have the same tag. At that tag the new leg carries a pair
+\((\alpha,\beta)\) of bit strings of lengths \(u_j,v_j\). The coefficient
+equals the old coefficient multiplied by the two indicators that the
+strings agree with their copies at \(a,b\). The target has the analogous
+description with equal string lengths. At \(z\) apply the covector
+\(\xi\) which tests \(\alpha=\beta\) in each target block. The tags on
+the old legs survive. Summing over the new leg gives exactly \(S\),
+and applying \(\xi^{\otimes n}\) to \(T^n\) gives \(S^n\).
+
+Fix a copy exponent \(\epsilon>0\) and desired rate \(c\). Choose
+integers \(D,L\geq0\) bounding the target dimension at \(z\) by
+\(2^D\) and each old local dimension of \(U\) by \(2^L\).
+Apply the assumed comparison at rate \(c+D\), obtaining local maps
+of height at most \(Hn\) on \(m\leq 2^{\epsilon n}\) copies of \(U^n\)
+for every sufficiently large \(n\).
+Contract its output by \(\xi^{\otimes n}\). The integral multiples
+remain divisible by \(2^{cn}\), and at most \(2^{Dn}\) absolute
+remainders of size \(2^{-(c+D)n}\) occur in each entry. Thus the
+result approximates \(S^n\) at precision \(cn\).
+
+For copy \(l\), transpose the local map at \(z\) against the covector.
+The resulting covector on the supply leg has entries
+\[
+ f_l(y)=\sum_x \xi^{\otimes n}(x)M_{l,z}(x,y).
+\]
+In \eqref{eq:modular-map} the sum over the new supply index now
+contracts \(U^n\) against \(f_l\), leaving the other local maps
+unchanged. Each entry of \(f_l\) sums at most \(2^{Dn}\) entries of
+height \(Hn\), so has height at most \(h=(H+D)n\).
+We now realize the contraction of \(U^n\) against \emph{any} such
+covector by exact maps on \(V^n\).
+
+Fix a word of tags \((j_t,q_t)_{t=1}^n\). Collect the first strings
+into one alphabet \(A\), the second into \(B\), and the replacement
+strings into \(C\). Their logarithmic cardinalities are
+\[
+ U_0=\sum_t u_{j_t},\qquad V_0=\sum_t v_{j_t},\qquad
+ R_0=\sum_t r(y_{j_t}).
+\]
+The inequality
+\(\min(U_0,V_0)\leq\rho U_0+(1-\rho)V_0\leq R_0\)
+holds even when the smaller bundle changes from letter to letter.
+The covector on this word is a matrix \(F\) on \(A\times B\).
+If \(|A|\leq|B|\), choose an injection \(s\) of \(A\) into \(C\).
+The identity
+\[
+ F(\alpha,\beta)=\sum_{\gamma\in C}
+ [\gamma=s(\alpha)]\,N(\beta,\gamma),\qquad
+ N(\beta,s(\alpha))=F(\alpha,\beta)
+\]
+uses zero entries outside the image. Interchange the two ends in the
+opposite case. This factors the matrix through the replacement wire.
+Keep identities on the old tensor factors. The two local factors have
+height at most \(h\) each, hence the bound \(2h\) also covers coincident
+endpoints where both act at one site.
+
+Use these maps on matching word blocks and zero elsewhere.
+A nonzero input requires a common word, and all output tags must
+match it. Thus the block maps realize the entire contracted supply
+without increasing the copy count. Composing with the original maps
+at the old sites sums at most \(2^{Ln}\) products per local entry.
+The resulting height is bounded by
+\(Hn+2(H+D)n+Ln\). This is linear for the prescribed rates, and
+all operations after contraction were exact.
+\end{proof}
+
+\subsection{Selecting one extension}
+
+\begin{theorem}
+\label{thm:insert-site}
+Fix \(a,b\in I\), \(z\notin I\), \(I^+=I\cup\{z\}\) and
+\(0\leq\rho\leq1\). Let \(\varphi\in S_{\mathrm M}(I)\) and \(d=\log\varphi(W_{ab})\).
+There exists \(\psi\in S_{\mathrm M}(I^+)\) such that
+\[
+ \psi(\widehat X)=\varphi(X)\quad\text{for every }X,\qquad
+ \log\psi(W_{az})=\rho d,\qquad \log\psi(W_{bz})=(1-\rho)d .
+\]
+\end{theorem}
+
+\begin{proof}
+An old tensor has no wires to the new site, so it is balanced.
+The product of one wire from each endpoint is balanced as well.
+It therefore suffices to prescribe prices exactly on balanced
+products and to bound the two individual wire prices from above.
+The difficulty is to satisfy all these conditions with the same
+spectral point.
+
+For formal products define the additive functions
+\[
+ t(x)=\log\varphi(X)+\bigl(\rho u+(1-\rho)v\bigr)d+k,
+ \qquad F_\psi(x)=\log\psi(E(x)).
+\]
+All logarithms have base two. Both functions take value one on
+\(e=(1,0,0,1)\). Suppose \(x\) is balanced and finitely many
+\(y_j\) satisfy
+\(F_\psi(x)<\max_j F_\psi(y_j)\) at every modular point.
+For each positive \(n\), Theorem~\ref{thm:modular-spectrum} gives
+\[
+ E(x^n)\preceq_{\mathrm M}\bigoplus_j E(y_j^n).
+\]
+Apply Lemma~\ref{lem:eliminate-site} and evaluate at \(\varphi\).
+The target has exact price \(nt(x)\). Each supply term is rounded
+once, after taking its power, so the price increase is at most \(d\).
+Consequently
+\[
+ 2^{nt(x)}\leq\sum_j 2^{nt(y_j)+d},
+ \qquad t(x)\leq\max_j t(y_j)
+\]
+where the second inequality follows by taking logarithms, dividing
+by \(n\) and passing to the limit.
+
+We give the compact selection argument explicitly. Seek a point
+with \(F_\psi\leq t\) everywhere and equality on balanced products.
+If a point fails the upper bound at \(y\), choose \(m/n\) strictly
+between \(t(y)\) and \(F_\psi(y)\). The balanced product \(e^m\)
+then costs more than \(y^n\) under \(t\) and less under \(F_\psi\).
+If equality fails downwards at a balanced product, interchange the
+roles of its power and the diagonal power using the same rational
+separation. Each failure therefore gives a balanced \(x_i\) and a
+product \(y_i\) with \(t(x_i)>t(y_i)\) and
+\(F_\psi(x_i)<F_\psi(y_i)\). The latter inequality persists on an
+open neighbourhood. If every point failed, compactness would give
+a finite cover by these neighbourhoods. Take \(x=\prod_i x_i\)
+and replace one factor \(x_i\) by \(y_i\) in each variant.
+At each point some replacement strictly increases the actual price
+by \(F_\psi(y_i)-F_\psi(x_i)\), whereas every replacement decreases
+the prescribed price. This contradicts the finite comparison just proved.
+
+The selected point agrees on all nonzero old tensors by balance,
+and on zero automatically. The two wire prices obey their respective
+upper bounds and attain the sum of those bounds by balance. Both
+are therefore exact, including when \(d=0\).
+\end{proof}
+
+\input{cube}
+
+\subsection{Complete extensions and the uniform corner gap}
+
+\begin{theorem}
+\label{thm:modular-extension}
+Every modular system embeds isometrically in a complete geodesic
+\(\mathrm{CAT}(0)\) modular system preserving all tensor prices and the
+semidiversity of every finite subset. There exists a modular system on the
+real line. If \(\mathbb R^m\) admits no modular system, there is
+\(\eta>0\) such that every placement \(p\) of the vertices \(Q\) of
+the Euclidean unit cube in \(\mathbb R^m\) into any modular system satisfies
+\[
+ \max_{i,j\in Q}\bigl|d(p(i),p(j))-\|i-j\|_2\bigr|\geq\eta .
+\]
+\end{theorem}
+
+\begin{proof}
+For two distinct marks in a finite system, normalize on the full
+list at its positive semidiversity scale. Apply
+Theorem~\ref{thm:insert-site} with \(\rho=1/2\), restore the scale
+and take the metric quotient. Every old placement groups into that
+list, so its price survives. In particular the old marks embed
+isometrically. Identical marks already have a midpoint. Insert
+midpoints successively for all pairs present at the start of a
+finite round and iterate. Every finite list in the increasing union
+lies in a common stage. It inherits coherent modular prices, and
+every pair has a midpoint in the next stage.
+
+We recall why passage to limits preserves this information.
+In a pointed metric ultralimit, take price limits on bounded
+representative lists for each fixed nonzero tensor. The transport estimate of
+Section~\ref{sec:ordinary} gives boundedness by comparison with the
+constant base placement and independence of representatives.
+Binary diagonals give the limiting scales. At positive limiting
+scale, compactness of the modular spectrum gives a limiting point
+simultaneously for every tensor on the list. At zero scale all
+pair distances vanish, and transport gives collapse. Grouping and
+all modular inequalities pass to the limit. The same reasoning
+extends prices to the completion by approximating lists. The ordinary
+wire convexity estimate of \cite{lean} bounds the distance between
+midpoints by half the sum of the endpoint distances, so midpoints
+extend to the completion as well.
+
+For an arbitrary nonempty system fix a base point. Use the finite
+construction on each finite subset enlarged by that point. Send
+omitted marks to the base point and take a pointed ultralimit along
+an ultrafilter containing every tail under inclusion. Each fixed
+placement eventually has its original prices and distances.
+Coordinatewise midpoints give bounded midpoint representatives.
+Complete the resulting space. The empty system needs no enlargement.
+Dyadic subdivision in a complete midpoint space produces geodesics,
+and the ordinary curvature theorem for geodesic spectral spaces
+\cite{lean} gives \(\mathrm{CAT}(0)\). Binary diagonals recover the
+asserted preservation of semidiversities.
+
+Realize a two-site cut point at scale one. Its binary wire has rank
+two, so the images have distance one. Join them in the extension
+and restrict to this segment. Multiplying distances, semidiversities
+and prices by a positive integer \(n\) keeps the same normalizing
+points. The rescaled segments identify with \([-n/2,n/2]\). For
+sequence limits use a free ultrafilter on the positive integers. In
+the pointed ultralimit based at zero represent each real number by its
+constant value once the interval contains it and by zero beforehand.
+These representatives embed the line isometrically, so restriction
+gives the required system.
+
+Finally, failure of the gap gives placements with maximum error
+tending to zero. Extend each ambient system as above and take a
+pointed ultralimit based at a fixed vertex. All vertex sequences are
+bounded relative to this base, and their limiting distances are exact.
+Complete the limit and apply Theorem~\ref{thm:cube} to fill the
+solid cube inside the modular space. Dilating about its centre and
+taking a second pointed ultralimit as for the line gives a modular
+system on all of \(\mathbb R^m\), a contradiction.
+\end{proof}

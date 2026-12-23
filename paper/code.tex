@@ -1,0 +1,156 @@
+\section{A class where cuts recover the whole price}\label{sec:code}
+
+The failure of a cut integral for direct sums leaves a natural
+question. When can one compute a tensor price from the ranks of all
+its cuts? The code arrays in Appendix A of \cite{atg} give a positive
+answer over every coefficient field.
+
+Let \(J\ne\varnothing\) be finite, \(A_j\) finite abelian groups
+and \(C\leq\prod_j A_j\). For \(z\in\prod_j A_j\), take the array
+\(T(a)=\mathbf1_{\{a-z\in C\}}\) with leg \(j\) placed at \(x_j\)
+in a whole finite-dimensional real Euclidean space. Write
+\(F(S)=\log|\pi_S C|\). Translation of an alphabet permutes the
+basis on that leg, so it preserves both the price and every cut rank.
+
+\begin{theorem}[Code formula, ATG A.1]\label{thm:code-integral}
+Every compatible ordinary price satisfies
+\[
+ H(T;x)=\frac{\sqrt{2\pi}}{2}\,
+  \mathbb E_g\int_{\mathbb R}\log r_T(S_t)\,dt,\qquad
+ S_t=\{j:\langle g,x_j\rangle>t\},\quad g\sim N(0,I),
+\]
+where \(r_T(S)\) is the rank of the actual flattening. In particular,
+\(\log r_T(S)=F(S)+F(J\setminus S)-F(J)\).
+\end{theorem}
+
+\begin{proof}
+Group the two sides of a cut as two alphabets. In the subgroup
+array, two nonempty rows meeting in a column coincide, by subtraction
+in the subgroup. Thus distinct nonempty row patterns have disjoint
+supports and form an independent family over every field. Each
+pattern occurs in exactly \(|\ker(\pi_{J\setminus S}|_C)|\) rows.
+Dividing \(|\pi_S C|\) by this number gives the rank formula. We
+prove that the same projections determine the price.
+
+\smallskip
+\noindent\textit{Extra copies on a segment.}
+Write \(h=H(T;x)\), \(b=\log|C|\), and let \(E(v)\) be the price
+when each symbol is read both at \(x_j\) and at \(x_j+v\).
+Then
+\[
+ E(v)=h+\|v\|b .
+\]
+For the upper bound use convexity of the doubled placement. With
+weight \(1-1/q\) put both copies at \(qx_j/(q-1)\), and with
+weight \(1/q\) put them at \(0,qv\). In the first placement a
+duplicate can be erased or locally copied. The second placement
+shares the entire word between two sites. Transport and \(q\to\infty\)
+give the claim in this direction.
+
+For the converse place \(m+1\) independent copies consecutively
+along \(v\). At interior positions replace the pair of matching
+symbols by their difference, summing over the old value. Gather
+the two outside words at \(0,(m+1)v\). The transport charge at
+the ends is bounded independently of \(m\). The surviving variables
+are the first word and \(m\) freely chosen code differences. For
+fixed differences \(d_1,\ldots,d_m\) the matrix between the ends is
+translation by \(\sum_i d_i\).
+
+Fix the spectral point for the chosen price on the finite union
+of sites used at this stage. ATG Proposition~3.1
+\cite[lines 619--635]{atg}, citing \cite[Lemmas~2.2--2.3]{etg},
+preserves \emph{joint} evaluations under scalar extension. Thus
+there is a spectral point over the algebraic closure agreeing on
+every ground-field tensor here, including the diagonals fixing
+the scale. At scale zero the bounds are trivial. We need no
+compatible choice of extensions for different \(m\). The translation matrices
+commute and admit a common upper triangular form. To keep just the
+diagonal, order its indices by \(0,\ldots,|C|-1\). In a tensor
+power of order \(q\), equal sums of row and column indices force
+equality in every factor, by triangularity. For each sum, projection
+at the two ends is a restriction. The sum rule costs at most the
+fixed support width times \(\log(1+q(|C|-1))\), which disappears
+upon division by \(q\). This argument works also when the
+characteristic divides \(|C|\).
+
+Each diagonal entry is a character of the additive group of the
+code. It extends to the ambient finite product by successively
+adjoining a generator and taking a root of its prescribed power.
+Its restriction to the product splits into coordinate characters.
+A \(q\)-valued label readable at every point of \(P\ne\varnothing\)
+can be copied to \(V\) at cost at most
+\((W(P\cup V)-W(P))\log q\)
+by \cite[Proposition~5.2]{etg}, also \cite[lines 7077--7085]{atg}.
+Here \(P\) consists of the two endpoints and \(q=|C|\).
+The hull including the interior readers lies in the sum of the
+long segment and the fixed hull of \(0\) and the \(x_j\).
+Minkowski additivity bounds the increase independently of \(m\).
+Cancel the character factors locally and erase the temporary
+copies. The remaining endpoint wire and \(m\) independent code
+arrays are defined over the original field. Hence
+\[
+ (m+1)\|v\|b+mh\leq (m+1)E(v)+O(1).
+\]
+This proves the reverse bound. Iteration gives an increment
+\(bW(Z)\) for simultaneous copies at the vertices of a zonotope
+\(Z\), with \(W\) the normalized mean width. Endpoint sums inside
+the hull can be removed by the readable-label bound.
+
+\smallskip
+\noindent\textit{Two directions of copying.}
+For an order of the coordinates, let \(P_j\) be the predecessors
+of \(j\) and set \(a_j=F(P_j\cup\{j\})-F(P_j)\).
+At a feasible prefix the next symbols form one coset of the
+projection of the prefix kernel. Number each such coset bijectively
+by a common alphabet. The number is determined by the symbol
+alone. The prefix and number together recover the symbol.
+The resulting digits vary independently, with \(\sum_j a_j=b\).
+
+Choose a large symmetric zonotope with normal chambers refining the
+orders of \(u_j=\langle g,x_j\rangle\). Segments parallel to the
+nonzero pair differences separate the orders, and auxiliary axes
+ensure that \(h_Z(g)=\max_{v\in Z}\langle g,v\rangle\) dominates
+every \(|u_j|\). In the chamber of vertex \(v\), take decreasing
+order of \(u_j\), resolving permanent ties arbitrarily. For copies
+from \(p+tZ\) to \((t+1)v+Q\), the additional width is
+\(\sqrt{2\pi}\) times the expectation of
+\[
+ [\,t(\langle g,v\rangle-h_Z(g))+\langle g,v-p\rangle+h_Q(g)\,]_+ .
+\]
+It tends to zero off the chamber and is dominated by a constant
+times \(\|g\|\). Gather the digits to decode a common word at
+each remote vertex. On the active chamber this costs
+\(\sum_j a_j(h_Z-u_j)\) in the integrand. In the other direction
+distribute each digit from the remote words to all sites in its
+suffix. The maximum projection on that suffix equals \(u_j\),
+so the cost is \(\sum_j a_j(h_Z+u_j)\).
+Put \(U=\sqrt{2\pi}\,\mathbb E_g\sum_j a_j(g)u_j\).
+The gathering and distribution bounds, respectively, are
+\[
+\begin{aligned}
+ (t+1)bW(Z)&\le h+tbW(Z)+bW(Z)-U+o(1),\\
+ h+(t+1)bW(Z)&\le tbW(Z)+bW(Z)+U+o(1).
+\end{aligned}
+\]
+Cancel the common widths and let \(t\to\infty\). Thus
+\[
+ h=\sqrt{2\pi}\,\mathbb E_g\sum_j a_j(g)u_j .
+\]
+For a zero-dimensional space both prices vanish directly.
+
+For fixed \(g\), write \(a'_j\) for the digits in reverse order.
+On taking a threshold, an entire tied block enters or leaves
+together. Integrating \(F(S_t)+F(J\setminus S_t)-b\) now gives
+\(\sum_j(a_j-a'_j)u_j\). The subtracted constant cancels
+because both sets of increments sum to \(b\). The integrand is
+nonnegative, measurable and supported between the extreme
+projections, where it is at most \(b\). Finally \(g\) and \(-g\)
+have the same law. Averaging the two orientations gives the factor
+\(1/2\).
+\end{proof}
+
+The three main steps correspond to \texttt{ATG.Extrude.segment},
+\texttt{projection\_order} and \texttt{gaussian\_cut}.
+The last statement uses the rank of the translated coefficient
+array itself. The special code structure enters in the invertible
+translation matrices and in the independent digit parametrization.

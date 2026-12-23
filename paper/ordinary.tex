@@ -1,0 +1,280 @@
+\section{Spectral evaluations and the mean width formula}
+\label{sec:ordinary}
+
+A shared binary label measures the cost of occupying a finite set of
+sites. An arbitrary tensor also records which combinations of local
+indices can occur and with what coefficients. We retain this information
+by attaching evaluations to placements of the legs. The compatibility
+condition concerns a whole family of evaluations at once. It will allow
+us to compare two placements using a spectral point on their union.
+
+\subsection{Grouping and normalization}
+
+Fix a field \(K\) and a metric space \((X,d)\). For a finite nonempty
+set \(I\) of legs, write \(\mathcal T_I(K)\) for tensors in finite-dimensional
+local spaces over \(K\), modulo mutual restriction. We write
+\(T\le U\) when a product of local linear maps sends \(U\) to \(T\).
+Products pair the factors at each leg. In a direct sum the two local
+spaces occupy separate blocks at every leg. These operations give the
+ordered commutative semiring used in \cite{etg,atg}. A spectral point
+\(\varphi\) is an order-preserving homomorphism from this semiring to
+\(\mathbb R_{\geq 0}\) preserving zero and one. Selecting a nonzero
+coordinate and rescaling at one leg gives \(1\leq\varphi(T)\) for
+\(T\ne 0\).
+
+A placement \(x\in X^I\) occupies \(S=x(I)\). Write \(V_i\) for
+the local space of \(T\) at leg \(i\). Given a map
+\(\sigma\in J^I\), let \(\sigma_*T\) have local space
+\(\bigotimes_{i\in\sigma^{-1}(j)} V_i\) at \(j\), with \(K\) at an
+empty fibre. This permutation and regrouping of coefficients preserves
+zero in both directions. In particular, an unoccupied site carries the
+unit vector in a one-dimensional space. For \(\varnothing\ne A\subseteq I\)
+let \(D_A(q)\) be the common label
+\(\sum_{j=1}^q\bigotimes_{i\in A}e_j\), with unit factors elsewhere.
+We take \(q\geq 1\) unless explicitly considering the zero tensor.
+The full diagonal of size zero is the zero tensor. All logarithms in
+this section have base two.
+
+\begin{definition}
+An enriched system on \(X\) consists of a semidiversity \(\delta\)
+with \(\delta(\{a,b\})=d(a,b)\), together with prices \(H(T,x)\)
+for every tensor and placement. A zero tensor has price \(-\infty\),
+and every nonzero tensor has finite price.
+The prices obey
+\[
+ H(T,y\circ\sigma)=H(\sigma_*T,y)
+ \qquad (y\in X^J).
+\]
+For nonempty \(I\), put \(a=\delta(x(I))\). If \(a=0\), every nonzero
+tensor has price zero. If \(a>0\), there is a spectral point
+\(\varphi_x\) on \(\mathcal T_I(K)\) such that
+\[
+ H(T,x)=a\log\varphi_x(T)\qquad(T\ne 0).
+\]
+\end{definition}
+
+In the real-valued implementation the zero array is assigned an
+auxiliary value zero. A separate tag recovers the convention above.
+Thus a test for the zero array cannot be replaced by a test for price
+zero. Grouping also makes sense for an empty list of legs. In an
+inhabited space, grouping its scalar into one site gives price zero
+for any nonzero scalar. All uses of the tensor semiring below have at
+least one leg.
+
+For comparison, the ordinary data in
+\texttt{SpectralSpace.lean}~\cite{lean} are the real-valued prices
+alone. They vanish on zero tensors and collapsed placements,
+respect grouping, give the metric on a binary wire and dominate
+each pair distance on the full binary diagonal. Moving leg \(i\)
+by distance \(r_i\) costs at most \(r_i\log\dim V_i\), summed
+over the legs of a nonzero tensor. Only injective placements of
+at least two legs require spectral normalization, at the scale
+given by the full binary diagonal.
+
+\begin{proposition}[Ordinary price comparison]\label{prop:ordinary-comparison}
+On a fixed metric space the enriched systems and the ordinary spectral
+placement prices of \cite{lean} determine one another, preserving every
+placed tensor evaluation. The recovered semidiversity satisfies
+intersecting submodularity.
+\end{proposition}
+
+\begin{proof}
+Start with ordinary prices. Set \(\delta(\varnothing)=0\) and evaluate
+a binary diagonal on an enumeration of each nonempty finite set.
+Grouping makes the enumeration immaterial. At a repeated site the
+diagonal basis vector \(e_j\) becomes a tensor power of \(e_j\).
+Those vectors are distinct basis vectors, so inclusion and coordinate
+projection identify the resulting tensor with one common label on the
+occupied sites. Singletons cost zero and the wire law gives the
+prescribed pairs. The ordinary diameter axiom bounds
+the full diagonal price from below by the distance of every pair
+on the list. Thus the normalizing scale is nonnegative, and
+\(\varphi(T)\geq1\) makes each nonzero tensor price nonnegative.
+Deleting legs by the all-ones covector now proves monotonicity
+on nonempty sets.
+
+The finite common-label estimate appears in
+\texttt{IntersectingSubmodularity.lean}, lines 30--78 of~\cite{lean}. For \(\varnothing\ne B\subseteq A\) and \(z\notin A\), it reads
+\[
+ \bigl(\delta(A\cup\{z\})+\delta(B)\bigr)\log q
+ \leq \delta(A)\log q+
+ \delta(B\cup\{z\})\log\bigl(2|B|(q-1)+1\bigr).
+\]
+The four labels are evaluated at one spectral point on the enlarged
+placement. Dividing by \(\log q\) and letting \(q\) grow gives
+diminishing increments. Telescoping from a nonempty intersection
+gives intersecting submodularity. For a nonempty joining set \(B\),
+apply this inequality to \(A\cup B\) and \(B\cup C\), discard their
+nonnegative intersection cost and use monotonicity on \(A\cup C\).
+This proves the diversity triangle axiom.
+
+To obtain simultaneous normalization, put \(S=x(I)\) and factor
+\(x\) through the surjection from \(I\) onto \(S\). If \(S\) is a singleton, collapse
+gives the assertion. Otherwise compose the ordinary spectral point on
+\(S\) with grouping along this surjection. Grouping preserves restrictions
+and products. It preserves direct sums up to mutual restriction because
+every fibre is occupied. The mixed summand tags inside a fibre have zero
+coefficients and may be projected away. This argument explains the use
+of a surjection. Inserting a trivial site into a direct sum would give
+one dimension there, while taking the direct sum after insertion gives
+two.
+
+Conversely, \(D_I(q)\) represents the sum of \(q\) units. Normalization
+and grouping, first on \(A\) and then along its inclusion into \(I\),
+give
+\[
+ H(D_A(q),x)=\delta(x(A))\log q .
+\]
+This recovers the wire law and the entire semidiversity, including the
+prescribed empty value. Monotonicity bounds every pair distance by the
+full scale. A placement at a single site has scale zero, which gives
+collapse. An injective placement with at least two legs has
+positive scale, as required for ordinary normalization.
+
+For transport, place the old and new legs on the disjoint union of
+two copies of \(I\), at \(x\) and \(y\) respectively. For a nonzero
+tensor let \(q_i=\dim V_i\). Supply a \(q_i\)-dimensional wire from
+each old leg to its new position. Contracting at the old end with the
+coordinate pairing leaves the original coefficient at the new end.
+Restriction monotonicity and product additivity on the combined
+placement give one direction of
+\[
+ |H(T,x)-H(T,y)|\leq\sum_{i\in I}d(x_i,y_i)\log q_i .
+\]
+Reversing the transfer proves the other direction. At zero combined
+scale both prices vanish. This supplies the ordinary transport law.
+Both constructions keep the original prices, and normalization only
+asks for existence of a witness. The two composites therefore recover
+the data.
+\end{proof}
+
+At positive scale \(a\) the additive quantity for direct
+sums is \(2^{H/a}\), with \(2^{-\infty}=0\). For ordinary sums of
+\(\ell\geq 1\) arrays in the same output spaces the local maps adding
+the blocks give a restriction. Consequently
+\[
+ H\Bigl(\sum_{j=1}^{\ell}T_j,x\Bigr)
+ \leq \max_j H(T_j,x)+\delta(S)\log\ell .
+\]
+This remains true at zero scale by considering whether the sum
+vanishes. No division by that scale is involved. Tensor products add
+prices with \(-\infty\) absorbing.
+
+\subsection{The hull argument inside the flat diagonal law}
+
+\begin{proposition}[Flat diagonal law]\label{prop:flat-law}
+Let a convex region of a finite-dimensional Euclidean space embed
+isometrically in \(X\) with its enriched system. Identify the region
+with its image. For every nonempty finite configuration \(S\) in it,
+\[
+ \delta(S)= W(S)=\sqrt{2\pi}\,\mathbb E\max_{v\in S}\langle G,v\rangle ,
+\]
+where \(G\) is standard Gaussian. This is the normalized mean width
+diversity of Bryant and Tupper \cite{bt,atg}.
+\end{proposition}
+
+\begin{proof}
+The proof has two stages. First we identify the infinitesimal price
+at each interior point. Adding a triangle to its reflection reduces
+the calculation to segments, and a density argument then handles
+arbitrary polytopes. Second we expand the configuration from an
+interior point and bound the cost of moving its vertices one at a time.
+
+We use two tensor estimates from \cite{etg,atg,lean}. The coupled
+relocation estimate, applied to the coupling moving all legs together,
+gives convexity under synchronized linear interpolation
+(\texttt{JointConvexity.lean}, \texttt{joint\_convexity}). The required
+fractional distances follow from the isometric chart. The three-wire
+estimate gives
+\(2\delta(\{a,b,c\})\leq d(a,b)+d(b,c)+d(c,a)\).
+Indeed the geometric diagonal extraction in \cite{lean} compares
+one common label of size \(r^2\) with three wires of size \(2r\). Taking logarithms
+and dividing by \(\log r\) gives the bound in the limit.
+
+Write \(h_A(u)=\max_{a\in A}\langle u,a\rangle\). The identity
+\(h_{A+B}=h_A+h_B\) gives Minkowski additivity of \(W\). For three
+projected points the sum of the three absolute differences is twice
+their range. Gaussian symmetry and
+\(\mathbb E|\langle G,u\rangle|=\sqrt{2/\pi}\,\lVert u\rVert\)
+therefore give the half perimeter formula for \(W\), including
+repeated vertices.
+
+At an interior point \(y\) the slopes \(\delta(y+hA)/h\) for nonempty
+finite \(A\) have a finite limit as \(h\downarrow0\), by convexity and
+nonnegativity. Write \(P(A)\) for the limit and set \(P(\varnothing)=0\).
+Positive homogeneity follows by substitution. All the preceding finite
+inequalities and pair distances pass to the limit. Midpoint convexity
+on the list \(A\times B\), with endpoints \(2a\) and \(2b\),
+gives
+\[
+ P(A+B)\leq \tfrac12 P(2A)+\tfrac12 P(2B)=P(A)+P(B).
+\]
+The repeated entries at either endpoint disappear when we take the
+set of sites. Since \(P(\{u\})=0\), applying this inequality to
+translation by \(u\) and then by \(-u\) gives translation invariance.
+
+We first use Theorem~\ref{thm:hull} to control dependence on the support
+function. Choose a finite \(Q\) whose hull contains the unit ball. If the support functions
+\(h_A,h_B\) differ by at most \(\epsilon\) on the unit sphere,
+separation places \(A\) in the hull of \(B+\epsilon Q\). Hull
+monotonicity and subadditivity then give
+\(\lvert P(A)-P(B)\rvert\leq\epsilon P(Q)\).
+The hypotheses of \texttt{price\_add\_segment} in
+\texttt{SegmentAdditivity.lean}~\cite{lean} now hold for \(P\).
+The limit preserved monotonicity, intersecting submodularity
+and the pair law. We just proved translation invariance and
+Minkowski subadditivity. Thus \(P(A+\{0,v\})=P(A)+\|v\|\)
+for nonempty \(A\). By hull invariance we may identify
+polytopes with their finite generating sets. A triangle \(T\) plus
+its negative is the sum of its three oriented edge segments based at
+zero. Thus \(P(T+(-T))\) is its perimeter. The triangle bound forces
+\(P(T)=P(-T)=W(T)\). Now
+\[
+ P(A)+2W(T)=P(A+T+(-T))\leq P(A+T)+P(-T)\leq P(A)+2W(T).
+\]
+Hence \(P-W\) is invariant under addition of triangles. By the triangle
+support density theorem (\texttt{dense\_span\_triangleSupports} in \texttt{TriangleSpan.lean}~\cite{lean}), approximate \(h_A\) uniformly
+on the sphere by \(h_B-h_C\)
+for sums of triangles \(B,C\). Comparing \(A+C\) with \(B\) and using
+support continuity of both prices proves \(P(A)=W(A)\).
+
+Work now in the affine span of \(S\). Choose the origin in the relative
+interior of its hull and insert it by Theorem~\ref{thm:hull}. Width is
+unchanged by this insertion and by passage to the span, since orthogonal
+projection preserves the standard Gaussian law on that span and
+translation adds a centered linear functional. Continue to denote the
+augmented configuration by \(S\). For \(0<t<1\), the sites of \(tS\)
+lie in the relative interior, so the tangent calculation applies there.
+The function
+\(t\mapsto\delta(tS)\) has initial right slope \(W(S)\). For
+\(0<t<1\), put \(y=tv\) and \(A=tS-y\) for \(v\in S\).
+For fixed \(M>0\) and \(0<hM\leq1\), Theorem~\ref{thm:hull} permits
+adjoining \(y+hMA\) at zero cost. Diminishing increments bound the
+cost of adjoining \(y+hv\) by its increment over this auxiliary set.
+Dividing by \(h\) and taking the tangent limit gives the upper bound
+\[
+ \sqrt{2\pi}\,\mathbb E\bigl(\langle G,v\rangle-Mh_A(G)\bigr)_+ .
+\]
+Indeed, the two tangent sets are \(MA\cup\{v\}\) and \(MA\).
+Their support functions differ by the positive part above. Now
+\[
+ h_A(G)=t\bigl(h_S(G)-\langle G,v\rangle\bigr)\geq0 .
+\]
+Thus as \(M\to\infty\) the integrand tends to zero unless \(v\)
+maximizes the projection. It is dominated by
+\(\langle G,v\rangle_+\). Almost surely the maximizer is unique,
+and its projection is nonnegative because \(0\in S\). Summing
+the limits over \(v\) therefore gives \(W(S)\) after normalization.
+Adjoining all the moved sites costs at most the sum of their
+individual increments by \eqref{eq:intersect}. Deleting the old
+sites can only lower the price. This bounds the right slope at
+every \(0<t<1\) by its initial value \(W(S)\).
+Transport gives
+continuity at the endpoints. Convexity now yields the claimed equality.
+\end{proof}
+
+The three hull steps use the pair law and intersecting submodularity.
+Synchronized convexity still supplies the slope and Minkowski arguments.
+In particular the tangent limit above concerns only diagonal prices,
+so it needs no compactness theorem for simultaneous evaluations.
+The proof requires no choice of geodesics outside the given region.

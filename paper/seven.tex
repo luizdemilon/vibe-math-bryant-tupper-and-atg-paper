@@ -1,0 +1,128 @@
+\section{Seven unresolved comparisons with ATG}\label{sec:seven}
+
+These numbers refer to the December 11 edition of ATG~\cite{atg}.
+The line numbers locate the statements in that edition's TeX source.
+The seven gaps were recorded at revision \texttt{6bd127ec}
+before the first recorded encounter with Bryant and Tupper's
+preprint~\cite{euclidean-diversity}. The project already drew on
+Tupper's suggestion~\cite{discussion} and the earlier papers.
+No result from that preprint was used to close any of them.
+
+By the time de Milon paused the formalization, Codex had read
+\S7 of the preprint and suggested an approach to a different question,
+a direct proof of intersecting submodularity. The suggestion remained
+unverified. Section~\ref{sec:systems} gives the assistants' subsequent
+comparison with the preprint.
+
+In the original argument the
+five constructions below assume a modular \(k\)-flat and exclude a
+modular \((k+1)\)-flat. The induction aims to contradict those joint
+hypotheses. Its open dependencies, suppressing the established inputs,
+are
+\[
+ 10.1\to 11.1,\qquad
+ (11.1,13.1)\to14.1,\qquad
+ (11.1,14.1)\to9.1,\qquad
+ (9.1,10.1)\to5.8\to5.9.
+\]
+An arrow records use in the source argument. Other proofs could
+bypass a construction without reconstructing it.
+
+\subsection{Two conditional conclusions}
+
+\phantomsection\label{gap:5.8}
+\paragraph{ATG 5.8. Modular flats in every positive dimension (line 1279).}
+For every integer \(d\ge1\) one needs a modular spectral \(d\)-flat
+for rational tensors. The line and plane are available. Dimension
+three is the first missing case. The checked reduction
+\texttt{ATG.Modular.dimensions\_of\_reads} would suffice with the
+following inputs at any largest realized dimension \(k\ge2\), given
+its flat, nonexistence in all higher dimensions and the scaled
+corner gap at \(k+1\).
+\begin{enumerate}
+\item Supply \texttt{MachinesOn (common k)}. Choose the worker on
+the original factors before seeing the shortened program. For
+every admissible later program give an execution plan, signed
+multiplicities, local settings and a decoder within the budgets.
+\item Choose \(0<\alpha\le10\). For every \(0<\kappa<\alpha/10\),
+integer \(A\ge1\) and depth \(j\), supply \texttt{Entrances}.
+This requires packed initial circuits at arbitrarily large
+address budgets, preserving subpower descriptor growth.
+\item For that same \(\alpha\), every such \(\kappa,A\) must admit
+\texttt{LocalReads}. For arbitrarily large widths choose a threshold.
+Every later sorted catalogue of that width must admit the local
+circuits. The constants \(V,d\) in the gate allowance
+\(V(\ell+1)^d2^g w(g)\) may depend on the catalogue.
+The available decision diagram has a bound exponential in its
+control bits. That bound does not certify the allowance.
+\end{enumerate}
+Alternatively, the comparison in Proposition~\ref{prop:single-edge}
+would suffice in unboundedly many dimensions. The finite lower bound
+on the number of terms in Appendix~\ref{app:axes} leaves the allowed
+growing lists untreated.
+
+\phantomsection\label{gap:5.9}
+\paragraph{ATG 5.9. Invariant Hilbert-space prices (line 1297).}
+The target is a compatible invariant homogeneous family on real
+Hilbert spaces. The two implications in \texttt{invariant\_iff\_finite}
+are checked. The remaining input is exactly the existence in 5.8.
+
+\clearpage
+\subsection{Five partial constructions}
+
+The notation follows the source and Appendix~\ref{app:controller}.
+Below, precision \(p\) means an entrywise error in
+\(2^p\mathbb Z+[-2^{-p},2^{-p}]\). The bounds in a given claim
+must hold with one choice of parameters.
+
+\phantomsection\label{gap:9.1}
+\paragraph{ATG 9.1. Acceleration under cube exclusion (line 2675).}
+For each \(\epsilon>0\), sufficiently large fixed \(K\), each fixed
+integer \(A\ge1\) and all large \(h\), obtain a program of size at
+most \(eh^\epsilon\) on the prescribed pins. The iteration and
+cheap replacements are checked. Expensive blocks with many wires
+still require uniform descriptors, a strictly positive price gap,
+denominators bounded by \(2^{eh^{O(1)}}\) and precision \(1000E\)
+for every permitted rail placement and fixing of nonrail pins.
+The common layout sufficient for the reduction on the preceding
+page covers a narrower class.
+
+\phantomsection\label{gap:10.1}
+\paragraph{ATG 10.1. Prescribed precision (line 2935).}
+For \(X_0=C_SS\), \(X_*=2^{-N}X_0\), \(1\le N\le a\log h\)
+and \(h\le z\le c_zX_*\), implement the compression for the full
+graph families, exterior settings and allowed signed linear maps.
+Repeated trivalent stages and grouping private histories by public
+exponent are treated. Both errors, the \(2^{X_*+o(X_*)}\) signed
+path bound, block and total message lengths, work, public advice
+and decoding must still be achieved together.
+
+\phantomsection\label{gap:11.1}
+\paragraph{ATG 11.1. One compression step (line 3910).}
+For \(e\le Y\le V^{1.1}\) the tag stage must have size
+\((Yh^{-a}+e)h^\kappa(\log h)^{O(1)}\), polynomial growth in the
+number of factors per block and precision \(2048E\).
+Selection works given suitable addresses and masks. Constructing
+them, loading and permuting the data, encoding the descriptors and
+realizing every open interval within the work bounds remain open.
+
+\phantomsection\label{gap:13.1}
+\paragraph{ATG 13.1. One tagged routing layer (line 4390).}
+One needs uniform local readings in the prescribed orders,
+shorter calls at both allowed heights and delayed transport within
+the private and time allowances. The catalyst reserve must be
+chosen before the precision parameter. A fixed history is checked.
+The exhaustive circuit for \(u\) parents proposes at least
+\(((2^g)^{2^g})^u\) histories per sequenced row. Its separate charge
+per proposal fails to give the required bound.
+
+\phantomsection\label{gap:14.1}
+\paragraph{ATG 14.1. Strict descent (line 4794).}
+For \(0<\kappa<a/10\) and \(e\le Y\le TV\), the next stage must cost
+at most \((Yh^{-a}+e)h^{4\kappa}\). Constant folding and retention
+suffice in the reduced small case
+\(Y\le eh^{4\kappa}/(1-h^{4\kappa-a})\) for \(h>1\).
+Above this threshold, construct the tagged hardware, partition
+incidences and implement the private evaluator. The layout,
+replication, capacity, uniform price gap, denominator bound and
+precision \(1800E\) must survive the same construction.\label{end:seven}

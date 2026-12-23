@@ -1,0 +1,134 @@
+\section{Sparse routing, sorting and coefficient recovery}\label{app:tools}
+
+The next two results control rearrangements of indices. The third
+controls coefficients after specialization. Each has hypotheses
+outside the language of diversities. We describe them separately
+because a complexity or coefficient bound cannot be inferred from
+the induced pseudometric.
+
+\subsection{Routing a sparse set of active inputs}
+For positive integers \(m,n\) with \(n\leq Cm\), \(C\geq1\), one can fix a graph from \(n\)
+inputs to \(m\) outputs of bounded degree on both sides, then
+match any at most \(\lfloor m/2\rfloor\) active inputs in
+\(O_C(m)\) indexed word operations \cite[Lemma 10.2]{atg}.
+Here the graph is advice. The linear bound includes reading the
+lists used by the algorithm.
+
+We describe the two expansion properties behind the formal
+construction. Round \(C\) up to an integer. For \(m\geq100\) take
+\(r=\lfloor m/10\rfloor\), so \(n\leq11Cr\). Use disjoint main and reserve arrays with
+\(7r\) and \(r\) virtual outputs. Choose a small constant
+\(\alpha>0\) depending only on \(C\) and put \(q=\lfloor\alpha r\rfloor\).
+The main array sends every set of more than \(q\) inputs to more
+than \(m/2\) outputs. The reserve array sends every nonempty set
+of size \(s\leq q\) to more than \(4s\) outputs, using eight
+choices per input.
+
+For existence, count tables of independent choices with replacement.
+For a fixed input set of size \(s\) and a fixed output set of size
+\(v\), the fraction confined to that set is
+\((v/y)^{ds}\) with \(d\) choices in \(y\) outputs. In the main
+array it suffices to test \(s=q+1\), \(v=6r\). The total fraction
+of bad tables is at most \(2^{n+7r}(6/7)^{d(q+1)}\), less than
+one for sufficiently large constant \(d\). In the reserve use
+\(v=4s\). The union bound at size \(s\) is at most
+\[
+ \binom ns\binom r{4s}(4s/r)^{8s}
+ \leq \left(3^5\,4^4\,11C(s/r)^3\right)^s.
+\]
+Taking \(\alpha\) sufficiently small makes the sum less than one.
+Split long incoming lists into pieces of a sufficiently large
+constant length. This needs at most \(r\) extra outputs per array
+and cannot decrease a neighborhood. For \(m<100\) a complete
+main graph suffices.
+
+Greedily use the first free main neighbor in a fixed scan order.
+All neighbors of the remaining inputs have been taken. There are
+therefore at most \(q\) remaining inputs. In their reserve graph
+some output is adjacent to just one remaining input, since otherwise
+the edge count would exceed \(8s\). Match that input and repeat.
+A queue initialized with all outputs and refreshed at the neighbors
+of each removed input contains a candidate whenever any input
+remains. Every pop, even a stale one, scans only a bounded reverse
+list. Each input creates at most eight new entries. This accounts
+for linear work including initialization, with logarithmic address
+width. The Lean cost model counts array and incidence operations.
+Converting that algorithm into a tensor network with bounded
+selector cost is a separate problem.
+
+\subsection{Reusing a short sorter}
+Suppose \(N=2^a\geq16\) and a device sorts \(N\) records with
+arbitrary ordered keys, returning their permutation.
+Use original indices as the secondary key and pad to a power
+of two \(n\) with \(L\leq n<2L\) using a top element.
+For \(L\geq N\), the construction of \cite[Lemma 10.3]{atg}
+has a fixed schedule. With \(t=1+\ln L/\ln N\) our bounds are
+\(16t^{16}\) for depth and \(32Lt^{16}\) for the total input
+positions in calls and fixed permutations.
+
+At length \(2^p>N\) put
+\(q=\max(a,\lceil(2p+1)/3\rceil)\), \(b=2^q\),
+\(k=2^{p-q}\). Then \(k\mid b\) and \(2k^2\leq b\).
+Sort consecutive blocks of length \(b\), then the residue classes
+modulo \(k\) in their natural order. For any cut of the ordered
+keys, each original sorted block contributes counts below the cut
+that differ by at most one across residues. Consequently the new
+column counts differ by at most \(k\). All uncertainty is confined
+to one interval of at most \(k^2\) positions. Sort consecutive
+blocks again and finally blocks shifted by \(b/2\), padding the
+ends. Both passes preserve the pure prefix and suffix, so
+neither enlarges the uncertain interval. One of the last two
+partitions contains the uncertain
+interval in one block. A sorted cut survives the remaining pass.
+This works for every cut, giving a stable sort after the index
+tags are removed.
+
+If the smaller schedule has depth \(d\) and volume \(w\geq b\),
+the next depth is \(4d\) and the volume is bounded by
+\((4k+1)(w+2b)\leq 8k(w+b)\). Thus depth and volume per position
+increase by at most a factor of sixteen. When \(q>a\) we have
+\(q\leq5p/6\) and \((6/5)^{16}>16\). The final step \(q=a\)
+costs one additional factor of sixteen. Induction gives the stated
+bounds. For \(L\leq N^c\) with positive integer \(c\), the padded
+exponent satisfies \(p=\lceil\log L\rceil\leq ac\), so the number
+of calls is at most \(32c^{16}L/N\).
+
+\subsection{Sampling one set for every coefficient}
+\begin{lemma}[{\cite[Lemma 16.6]{atg}}]
+In a fixed closed complex polydisc of positive radii let a
+measurable subset \(A\) have relative volume at least
+\(0<\lambda\leq1\). For every integer \(D\geq0\) there is one list
+of \((D+1)^n\) points of \(A\) from which every coefficient of every
+polynomial of total degree at most \(D\) is recovered by a
+linear combination of evaluations. The positive parts of the logarithms
+of the moduli of the multipliers, with \(\log^+0=0\), are \(O((D+1)\log((D+2)/\lambda))\).
+\end{lemma}
+\begin{proof}
+Write \(z_i,r_i\) for centers and radii. Choose \(K\geq1\) with
+\(1+|z_i|+r_i\leq Kr_i\) for all \(i\). Put \(q=\lambda/2^n\).
+At each induction step, if the relative volume is at least \(u\),
+the set of base points whose last-coordinate fiber has relative
+area at least \(u/2\) has relative volume at least \(u/2\).
+This follows by integrating the fiber areas. Apply induction on the
+base and then sample separately above each selected point.
+
+In a fiber of relative area at least \(q\) choose \(D+1\) points
+separated by \(qr_i/(2(D+1))\). At each step the union of at most
+\(D\) excluded discs has relative area at most
+\(Dq^2/(4(D+1)^2)<q\). The sum of absolute coefficients of the
+numerator of a Lagrange basis polynomial is at most \((Kr_i)^D\).
+Its denominator has modulus at least
+\((qr_i/(2(D+1)))^D\). Multiplying through the fiber construction
+bounds every multiplier by
+\[
+                 (2K(D+1)/q)^{nD}.
+\]
+The identities hold first for all monomials in the degree box and
+then by linearity. In dimension zero the unique point has weight
+one. The logarithmic estimate follows with a constant depending
+only on the polydisc.
+\end{proof}
+
+This proves the coefficient estimate used in finite-place transfer.
+The multiplier in a number field satisfying all the simultaneous
+local bounds is an additional input.

@@ -1,0 +1,99 @@
+\subsection{Interpolation with signed branches}
+
+The two endpoint preparations have different sources.
+One starts with the boundary approximation at the doubled terminals,
+duplicates each leg locally and has bound \(2M\). The other starts
+with a single shared symbol naming a support point at all doubled
+poles. Each pole produces its own copy of the complete tuple, and
+one pole supplies the sign. The price is \(2HW(P)a\).
+The ideal entries of the two replicated arrays agree. An
+arithmetic interpolation must accommodate errors that may differ
+between these two constructions.
+
+Here is the finite calculation for one marked block. Let \(q=2^h\),
+let \(d\) denote the reference length of its move, and fix the
+desired segment parameter \(t\). Write \(R_j=\binom qj\). With
+exterior multiplication \(L_i\) and contraction \(D_j\) in the
+subset basis, the identity
+\[
+ D_jL_i+L_iD_j={\bf1}_{i=j}\,\mathrm{id}
+\]
+splits the transfer into two signed integer maps. Summing restores
+the old symbol and an independent common word of size \(R_k\)
+at degree \(k\). For each of \(D_jL_i\) and \(L_iD_j\) separately, at a fixed
+output basis entry the
+subset conditions determine the possible source or give zero.
+This property persists under composition and tensor products.
+Consequently a sum over \(m\) branches has error at most \(m\)
+times the worst branch input error and preserves divisibility.
+The wire bases for unused choices are also reserved, so the outputs
+of different branches have the same format.
+
+At a cut \(c\in[-h,h]\), take \(k\) between \(1\) and \(q-1\)
+with \((q+1)/(1+2^c)-1\leq k\leq(q+1)/(1+2^c)\).
+Such a choice follows by rounding and clamping to this interval
+of degrees. The neighboring dimension ratios satisfy
+\[
+ \frac{R_{k+1}}{R_k}=\frac{q-k}{k+1}\leq 2^c,\qquad
+ \frac{R_{k-1}}{R_k}=\frac{k}{q-k+1}\leq 2^{-c}.
+\]
+For the first branch this bounds a move in one direction, and
+the second gives the reverse move. The adjusted charges subtract
+the log dimension of the reserved wire. The inequalities on
+actual wire lengths must be used on the full nonnegative costs
+before this subtraction, since a spectral test may contract
+the three lengths by different factors.
+
+Here is the bisection step. For \(d>0\) measure charges in units
+of \(d\). Write \(a,b\) for the best charges so far for leaving
+the mark at the two ends. The starting pairs for \(e=0,1\) are
+\((0,h),(h,0)\), respectively. On a current interval \([l,r]\),
+initially \([-h,h]\), maintain
+\[
+ e=0:\ a\le0,\ b\le-l,\qquad e=1:\ a\le r,\ b\le0 .
+\]
+Split at \(c=(l+r)/2\). On the lower half one may leave the mark
+in place or move it from the second end to the first. The new
+first charge is at most \(\min(a,b+c)\) by the first ratio above,
+and \(b\) is unchanged. This gives \(a\le c\) for the second
+start and preserves the first pair of bounds. On the upper half
+the reverse move replaces \(b\) by a charge at most
+\(\min(b,a-c)\), giving \(b\le-c\) for the first start and
+preserving the second pair. Thus both bounds follow the same path.
+
+After \(s\) splits, use the right endpoint \(r\) for the final
+split. Its two possible charges are bounded by \(a-tr\) and
+\(b+(1-t)r\), using the two subsegment lengths. Substitution gives
+at most \(-tr+(r-l)\) from the first start and \((1-t)r\)
+from the second. Thus \(z_p=r\) depends only on the path \(p\),
+and the charge is at most \((e-t)z_p+2h/2^s\).
+For \(d=0\) the distance charge vanishes before division.
+This is \texttt{bisect\_fee} in \texttt{InterpolationCosts.lean}.
+The term linear in \(z_p\)
+vanishes in expectation under any joint endpoint law with the
+prescribed marginal. For each product branch, choose a joint
+endpoint in the support with total cost at most its expectation.
+With \(O(N/h+1)\) blocks the selector and interval losses together
+are \(O((N/h+1)(s+1+2h/2^s))\). Choose \(s\), then \(h\), then
+\(N\). The constants in the resulting linear precision and wire
+budgets may depend on the requested accuracy.
+
+For clarity, consider the order of the tensor operations.
+For a fixed product branch, induct on the set of markers already
+processed. In the induction step, make all other marker words and
+all previously returned wire words spectator indices. Group them by
+the actual terminal map. Splitting the current marker gives the next
+tensor after reindexing the spectator indices. This works when some of
+the spectators are at either endpoint. Only the new wire cost is added
+at this step. The final wire alphabets are common to the branches, so
+the ordinary sum bound applies to their coefficient sum.
+
+For a normalized terminal test divide its scale by the largest ratio
+of its diversity to the reference diversity on nonsingletons.
+The ratio is positive because the full terminal set has test value
+one. Now every test distance is bounded by the corresponding
+reference distance, and the new scale is bounded by the reference
+width of the terminal set. The preceding argument applies to that
+test with the already chosen branches. Multiplying back gives the
+terminal bound. In particular the selector for the coefficient sum
+is covered even when some pair distances vanish in the test.

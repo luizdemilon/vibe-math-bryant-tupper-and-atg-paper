@@ -1,0 +1,312 @@
+\section{Formal evidence and reproduction}
+\label{sec:evidence}
+
+\subsection{Reading the Lean declarations}
+The \href{https://github.com/luizdemilon/vibe-math-bryant-tupper-and-atg-paper/tree/5bde7c63cf6b5f87592cc034afb6db3ae3f7fb0e}{annotated edition}
+contains the standalone theory and its adapter. The full ATG
+comparison and supplement are separate project records. Their
+proof files and audit logs are outside that edition. The larger
+checkout contains a standalone development on Lean
+4.19.0, a small adapter and an integrated development on Lean
+4.34.1. The latter two use a pinned checkout of \cite{lean}.
+The statement ledger distinguishes proof replacements, reused inputs,
+conditional results and partial constructions.
+The proofs in this article explain the mathematics. The Lean
+signatures in the companion audit specify the types and universe
+choices checked by the kernel.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Selected declaration in the companion source\\
+\midrule
+Hull insertion & \texttt{PseudoDiversity.insert\_convexHull\_on}\\
+Rank stability & \texttt{ATG.MinorWidth.robust\_rank}\\
+Flat diagonal law & \texttt{ATG.spectralFlatLaw}\\
+Three-site obstruction & \texttt{ATG.no\_unitTable\_realization}\\
+Modular comparison & \texttt{ATG.Modular.spectral\_iff}\\
+Solid cube & \texttt{ATG.PricedDiversity.fill}\\
+Preservation of old prices & \texttt{ATG.Modular.segment}\\
+Line and uniform gap & \texttt{ATG.Modular.line}, \texttt{ATG.Modular.exclude}\\
+Modular plane & \texttt{ATG.Modular.Square.plane}\\
+Planar estimates & \texttt{ATG.Mesh.plane\_two\_error}, \texttt{plane\_copy\_bounds}\\
+Signed templates & \texttt{ATG.Modular.Template.distance\_templates}\\
+Fixed comparison & \texttt{ATG.Modular.Single.flat\_iff\_failures}\\
+Eight planar witnesses & \texttt{ATG.Modular.ThreeCuts.at\_least\_eight}\\
+Directional tests & \texttt{ATG.Modular.ThreeCuts.fixed\_profiles}\\
+Subsequence lift & \texttt{ATG.Modular.Lift.lattice\_subsequence}\\
+Charged precision & \texttt{ATG.Modular.Terminal.charged\_bound}\\
+Finite tests & \texttt{ATG.Probe.transfer\_probes}\\
+Grouped word copy & \texttt{ATG.Read.placed\_step}\\
+Boundary flux & \texttt{ATG.Charge.boundary\_loss}\\
+Two-error estimate & \texttt{ATG.Mesh.grid} and \texttt{Mesh.no\_grid}\\
+Correlation and averaging & \texttt{ATG.Mesh.correlation} and \texttt{Mesh.simultaneous}\\
+Coordinate barrier & \texttt{ATG.Mesh.logarithmic}\\
+Signed memory worker & \texttt{ATG.Worker.Sort.Instructions.graph}\\
+Equality mode & \texttt{ATG.Worker.Sort.Instructions.both\_graph}\\
+Stage upper bound & \texttt{ATG.Acceleration.step\_iff\_at\_most}\\
+Scored exterior powers & \texttt{ATG.Scored.scored\_exterior}\\
+Uniform signed average & \texttt{ATG.Sample.shared\_approximation}\\
+One measure from stability & \texttt{ATG.Simultaneous.SitesAbsolute.labels\_measure}\\
+Sparse matching & \texttt{ATG.Compact.sparse}\\
+Sorting schedule & \texttt{ATG.Sorter.sorter\_lift}\\
+Coefficient recovery & \texttt{ATG.Transfer.positive\_interpolation}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first declaration is in the \texttt{BryantTupper} namespace.
+The audit traverses visible proof references and independently collects
+transitive axioms. The permitted constants are propositional
+extensionality, classical choice and soundness of quotients.
+The dependency checks include a path from the flat law to the
+patch insertion theorem and one from segment insertion to the dyadic
+contraction construction. Exact source statements and the dependency
+ledger are essential for comparing the scope of two formalizations.
+
+\paragraph{Audit coverage.}
+The integrated audit records 2,140 axiom queries. It retains all
+2,119 earlier queries, including the 258 absent from the record at
+revision \texttt{e2a29272}. The 21 additions check the planar
+construction and its applications. The path check follows the plane
+proof to modular insertion, the signed expansion, the diagonal
+obstruction and the imported metric theorem. The scan found no visible path from the plane proof
+to the two-error estimate or the network construction.
+
+The \href{https://github.com/luizdemilon/vibe-math-bryant-tupper-and-atg-paper/blob/fffc982e78c9539d3b5e29d936b1c40991502624/evidence/atg-comparison.tsv}{index of source statements}
+lists all 59 comparisons. There are 49 reconstructions, one reuse
+(ATG Proposition~3.1 on spectral comparison and scalar
+extension) and two definitions. Theorem~5.8 and Corollary~5.9 still have
+additional hypotheses. The reconstructions of 9.1, 10.1, 11.1,
+13.1 and 14.1 are partial. These are the assistants' classifications of the correspondence.
+De Milon compared the lists and asked what remained open.
+The mathematical equivalence of the paired statements still
+requires specialist review.
+
+\subsection{Reproduction}
+The \href{https://github.com/luizdemilon/vibe-math-bryant-tupper-and-atg-paper/blob/5bde7c63cf6b5f87592cc034afb6db3ae3f7fb0e/README.md}{reading edition at \texttt{5bde7c6}}
+includes the annotated sources from \texttt{ddbcb53} and their
+history. From its root run
+\begin{center}
+\texttt{nix develop -c bash verify.sh}\\
+\texttt{nix develop -c bash -c 'cd adapter \&\& bash verify.sh'}
+\end{center}
+For an example, compare the \href{https://github.com/luizdemilon/vibe-math-bryant-tupper-and-atg-paper/blob/5bde7c63cf6b5f87592cc034afb6db3ae3f7fb0e/evidence/types.md}{printed type}
+of \texttt{insert\_convexHull\_on} with Theorem~\ref{thm:hull}.
+The structure supplies relaxed D1 and D2. The separate premises
+give intersecting submodularity, a convex patch \(C\), and
+\(P.\mathrm{pair}(x,y)=\mathrm{dist}(x,y)\) on \(C\).
+For finite nonempty \(S\subseteq C\), the final premise is
+\(z\in\operatorname{conv}S\) and the conclusion is
+\(\delta(S\cup\{z\})=\delta(S)\). The empty case of the printed
+theorem is vacuous. Equality of values for equal hulls uses finite induction.
+
+\paragraph{Larger checkout.}
+The following commands document the separate local revision
+\texttt{efbbdd269f096caf1be2f21a5f4ba3f3c1332ed0}.
+The tracked Lean sources agree with the last proof revision
+\texttt{6bd127ec}. The annotated edition alone cannot reproduce
+these audits. The main command is
+\texttt{nix develop -c bash reproduce.sh}.
+The script checks the standalone project and the adapter in their
+own directories before rebuilding the integrated modules. It retains
+the dependency caches. The two Lean versions have separate mathlib
+manifests. The larger development additionally verifies the revision
+of \cite{lean} and the compatibility patch for the fixed-point
+dependency. From the project root,
+\texttt{nix develop -c bash supplement/verify.sh} also checks
+Proposition~\ref{prop:uniform-budgets}, the allocation argument,
+Appendix~\ref{app:axes} and the final scheduled charge of
+Section~\ref{sec:tagfinish}. The 1,250 supplemental queries are
+counted separately from the integrated audit.
+
+The file \texttt{evidence/rebase/coverage.md} gives the original
+source intervals, dependencies in both directions and links to
+the checked declarations. In the built \texttt{rebase} directory,
+\texttt{lake env lean -j1 Audit.lean} reruns the axiom and term scan.
+Some imported terms can have sealed bodies. An absence of a visible
+edge must therefore be distinguished from a proof of logical
+independence. To inspect a particular result, compare its statement
+with the source interval first, then follow its recorded dependencies
+and check its axiom list. The separate Python enumeration only
+tests finite examples.
+
+\subsection{The diversity register and the field record}
+
+The file \texttt{manuscript/DIVERSITIES.md} groups the claims by
+reference and proof method. Its companion \texttt{evidence/diversities/types.md}
+gives the Lean types and axiom lists for 69 named public declarations
+in the standalone source and seven in the adapter. The count includes
+definitions and types. The original 29 standalone queries are a subset.
+The 127 frozen signatures also include generated names. The three
+counts answer different questions. To compare the printed types
+and axiom reports with a live run after building both projects, run
+\begin{center}
+\texttt{nix develop -c python3 manuscript/diversities.py -{}-lean}
+\end{center}
+For the 69 standalone names the exact reports were
+\texttt{[propext, Classical.choice, Quot.sound]} for 65,
+\texttt{[propext, Quot.sound]} for three and no axioms for one.
+All seven adapter reports gave the first list. Independent assessment
+of the correspondence with the cited papers is pending.
+
+The source history, compiler logs and saved statements allow a reader
+to revisit the revisions on p.~\pageref{sec:finish}.
+
+\paragraph{Proof files and contributors.}
+For the division of work see p.~\pageref{sec:field}.
+Upstream code and licenses are identified in the companion source.
+The last proof revision was \texttt{6bd127ec}. The decision to pause
+new formalization was recorded in \texttt{976021f}.
+
+\paragraph{Tracing the three-site example.}\phantomsection\label{sec:observations}
+This account draws on the 21 December 2026 comparison of the
+parent exchange with the task histories of the three agents.
+
+In Section~\ref{sec:examples} each pair has price one and the triple has price two. De Milon asked whether the agents had seen Huanyi Zhou's paper~\cite{zhou} before proposing it. The recorded exchange already contained a reference to Zhou and the three-wire bound from ATG when Codex proposed the example. The citation establishes that the reference was available. It leaves open whether the agent read Zhou's paper or drew the example from it.
+
+Each of three further agents inherited the earlier exchange. The four records thus trace back to a single proposal. Similarly, Peak Math reproduced Saha's words~\cite{saha,peak}. The two appearances document the circulation of one judgment.
+
+The comments in the annotated Lean files were written retrospectively. Removing them recovers the checked source. This test identifies the code to which the comments refer. It cannot establish how the argument first arose.
+
+\paragraph{Reading the annotated edition.}
+The companion
+\href{https://github.com/luizdemilon/vibe-math-bryant-tupper-and-atg-paper/tree/ddbcb5343775e60fc0beb56bd8254b824cde816d}{annotated source}
+includes the \href{https://github.com/luizdemilon/vibe-math-bryant-tupper-and-atg-paper/blob/ddbcb5343775e60fc0beb56bd8254b824cde816d/evidence/standalone.log}{standalone transcript}
+and the \href{https://github.com/luizdemilon/vibe-math-bryant-tupper-and-atg-paper/blob/ddbcb5343775e60fc0beb56bd8254b824cde816d/evidence/adapter.log}{adapter transcript}.
+Open \texttt{proofs.html} locally or
+follow the comments in the Lean files. The commentary distinguishes
+a definition, an explicit assertion of the source, a supplied proof
+step and an application. For example, in the reconstruction of
+Theorem~4 a reader can follow the proof of the lower bound on
+Steiner length for every competitor separately from the proof
+of the upper bound by one star. The source invocation of the
+hypergraph theorem is outside this formalization. The two routes
+should remain distinguishable even when their conclusions coincide.
+
+\paragraph{What can be reproduced.}
+The annotated distribution includes the standalone theory and a
+separate application to spectral prices. It contains the original
+proof hashes and checks that stripping 132 comments from 11 Lean
+files recovers the same source. The larger ATG comparison uses its
+own build and ledger. A successful run of the annotated edition
+establishes nothing about the seven comparisons in
+Section~\ref{sec:seven}.
+
+\clearpage
+\input{credits}
+\clearpage
+\phantomsection\label{sec:references}
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{.5pt}
+\setlength{\parsep}{0pt}
+\raggedright
+\bibitem{origin}
+D.~Bryant and P.~F.~Tupper.
+\href{https://doi.org/10.1016/j.aim.2012.08.008}{Hyperconvexity and tight-span theory for diversities}.
+\emph{Advances in Mathematics} 231 (2012), 3172--3198.
+\bibitem{bt}
+D.~Bryant and P.~F.~Tupper.
+\href{https://doi.org/10.46298/dmtcs.2080}{Diversities and the geometry of hypergraphs}.
+\emph{Discrete Mathematics and Theoretical Computer Science} 16(2),
+1--20, 2014. \href{https://arxiv.org/abs/1312.5408v3}{arXiv:1312.5408v3}.
+\bibitem{linear}
+D.~Bryant and P.~Tupper.
+\href{https://arxiv.org/abs/2412.07092v3}{Linear and sublinear diversities}.
+arXiv:2412.07092v3.
+\bibitem{etg}
+OpenAI.
+\href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{Euclidean geometry in the asymptotic spectrum of tensors}.
+24 November 2026.
+\bibitem{discussion}
+P.~F.~Tupper.
+\href{https://github.com/mathcommunity/oai-math-revised/issues/99}{Paper does not properly acknowledge our prior work}.
+Issue~99, \texttt{mathcommunity/oai-math-revised}, 10 December 2026.
+\bibitem{slides}
+D.~Bryant and P.~Tupper.
+\href{https://www.maths.otago.ac.nz/~dbryant/EuclideanTensorSlides.pdf}{Euclidean Tensor Geometries, Attribution Issues, and OpenAI regurgitation of Diversity Theory}.
+Slides from Bryant's talk, linked in \cite{discussion}.
+\bibitem{revision}
+\texttt{nellore}.
+\href{https://github.com/mathcommunity/oai-math-revised/pull/100}{Cite diversity theory in the Euclidean tensor spectrum paper}.
+Pull request~100, \texttt{mathcommunity/oai-math-revised}, 10 December 2026.
+See also \href{https://github.com/mathcommunity/oai-math-revised/pull/138}{pull request~138}.
+\bibitem{atg}
+OpenAI.
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{Arithmetic tensor geometry}.
+11 December 2026 edition, dated 9 December.
+\bibitem{lean}
+OpenAI.
+\href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/LinearAlgebra/SpectralBooks}{SpectralBooks},
+Lean source in \texttt{openai/math}, revision
+\texttt{25d68c071b4859f800ddbe07a3d51f37830104d2}.
+\bibitem{wiregeometry}
+OpenAI.
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean}{Metric comparison for wire geometries},
+\texttt{Family.plane}, same revision as \cite{lean}.
+\bibitem{crossing}
+OpenAI.
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchCrossing.lean}{Crossing rule} and
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/Final.lean}{diagonal obstruction},
+same revision as \cite{lean}.
+\bibitem{fermion}
+OpenAI.
+\href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/LinearAlgebra/SpectralBooks/Fermion}{Fermionic crossing identity and two-cut factorizations},
+same revision as \cite{lean}.
+\bibitem{robust}
+OpenAI.
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/Tensor/Robust/Spec.lean}{Robust label-price obstruction},
+Lean specification in the same revision as \cite{lean}.
+\bibitem{euclidean-diversity}
+D.~Bryant and P.~F.~Tupper.
+\href{https://arxiv.org/abs/2612.34058v1}{Euclidean Tensor Geometry and Diversity Theory}.
+arXiv:2612.34058v1, submitted 21 December 2026.
+\bibitem{naskrecki}
+B.~Naskr\k{e}cki.
+\href{https://x.com/nasqret/status/2132219819298562424}{Account of studying Arithmetic Tensor Geometry with an AI tutor}.
+X, 13 December 2026.
+\href{https://www.xitter.cf/nasqret/status/2132219819298562424}{Indexed copy}.
+\bibitem{saha}
+A.~Saha.
+\href{https://x.com/ObhishekSaha/status/2132028542888071474}{Comparison of two approaches to a prime sum estimate}.
+X, 13 December 2026.
+\href{https://www.xitter.gq/ObhishekSaha/status/2132028542888071474}{Indexed copy}.
+\bibitem{peak}
+Peak Math.
+\href{https://www.peakmath.org/arithmetic-tensor-geometry/}{Arithmetic tensor geometry}.
+Reproduces the comparison in \cite{saha}.
+\bibitem{baez}
+J.~C.~Baez.
+\href{https://johncarlosbaez.wordpress.com/2026/12/13/new-number-theory-results/}{New Number Theory Results}.
+\emph{Azimuth}, 13 December 2026. See also comment~11, 18 December.
+\bibitem{mo}
+Wojowu.
+\href{https://mathoverflow.net/questions/519718/how-are-the-two-recent-ai-developed-approaches-to-diophantine-problems-related}{How are the two recent AI-developed approaches to Diophantine problems related?}
+MathOverflow, question 519718, 15 December 2026.
+See the comment by Keerthi Madapusi.
+\bibitem{zhou}
+H.~Zhou.
+\href{https://arxiv.org/abs/2611.38525v3}{Asymptotic spectral geometry and the complexity of tensors}.
+arXiv:2611.38525v3. See the citation in \cite[\S4]{atg}.
+\bibitem{alpoge}
+L.~Alp\"oge.
+\href{https://alpo.ge/remark.pdf}{Statement on the Riemann Hypothesis}, 20 November 2026.
+See also the Clay Mathematics Institute's
+\href{https://www.claymath.org/news/millennium-prize-problems-update/}{update of 4 December}.
+\bibitem{release}
+OpenAI.
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/history.md}{Release history}, 12 and 19 December 2026. See the use of ATG in the
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex\#L457}{extended Riemann paper}
+and the
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex\#L1080-L1084}{Birch and Swinnerton-Dyer rank paper}.
+\bibitem{liu}
+B.~Liu.
+\href{https://arxiv.org/abs/2612.21460}{An alternative proof of the extended Riemann hypothesis for Dedekind zeta functions}.
+arXiv:2612.21460. See the abstract.
+\bibitem{submodular}
+D.~Bryant and P.~Tupper.
+\href{https://arxiv.org/abs/2608.11468}{Submodular and strongly submodular functions and diversities}.
+arXiv:2608.11468.
+\end{thebibliography}

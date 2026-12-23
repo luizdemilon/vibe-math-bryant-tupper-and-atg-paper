@@ -1,0 +1,77 @@
+\phantomsection
+\section*{Scope of the reconstruction}
+\addcontentsline{toc}{section}{Scope of the reconstruction}
+\label{sec:scope}
+
+On metric spaces the diversities arising from spectral prices form a proper
+subclass of Bryant--Tupper diversities. \emph{Arithmetic Tensor Geometry}
+equips these diversities with additional structure in the form of
+compatible spectral evaluations.
+
+The three sites of Section~\ref{sec:examples} show why the subclass
+is proper. With all three pair distances equal to one, a diversity
+can assign the triple a value of two, even under intersecting
+submodularity. The semiperimeter bound limits the spectral price
+to \(3/2\). On a convex Euclidean region the diversity argument
+establishes hull invariance, while the spectral estimates identify
+the price with normalized mean width.
+
+\paragraph{What is established.}
+Fix a metric space of sites and a field of coefficients. The
+diversity and its compatible evaluations then determine every
+ordinary tensor price (Proposition~\ref{prop:ordinary-comparison}).
+For rational tensors the modular comparison permits insertion
+of a new midpoint while preserving the old prices. Iteration and
+passage to limits give a modular system on the line. To obtain the
+plane one needs a metric that violates the tree four-point condition.
+The signed expansion of two wires would otherwise give a crossing
+rule excluded by the arithmetic argument of \cite{crossing}.
+The resulting modular plane suffices for the planar two-error bound,
+the per-copy conclusion and the two transfers in \cite[\S16]{atg}.
+
+\paragraph{What remains conditional.}
+The existence argument for the next dimension requires uniform
+descent and a way to execute the shortened computation on the
+original tensor factors. Appendix~\ref{app:controller} gives bounds for individual
+operations. A single program must meet them all for every
+admissible input. The first missing proof is for dimension three.
+Proposition~\ref{prop:single-edge} gives an equivalent comparison
+on six sites in that case. In general, failure of the corresponding
+comparisons in unboundedly many dimensions would suffice for
+the invariant family in Appendix~\ref{sec:frames}. This is a gap in the reconstruction of \cite{atg}.
+The six-site tests differ. Proposition~\ref{prop:single-edge} uses
+\(432,1794\) in dimension three. The eight-witness bound
+(Proposition~\ref{prop:eight-terms}) uses \(432,1725\).
+Proposition~\ref{prop:fixed-six} uses \(58,41\) and power \(180\).
+
+\paragraph{Related arguments.}
+The cut-rank obstruction concerns arbitrary sums. For code arrays
+the integral does recover the price (Appendix~\ref{sec:code}).
+Scored exterior powers require further data even at a single site
+(Appendix~\ref{sec:sector}). Appendix~\ref{app:correlation} gives the
+correlation and averaging consequences of stability.\par
+\medskip
+\phantomsection\label{sec:guide}\noindent{\sffamily\bfseries\color{deep}Guide to the appendices}\par
+\smallskip
+{\small
+\noindent\begin{tabular*}{\linewidth}{@{}l@{\qquad}l@{\extracolsep{\fill}}r@{}}
+\toprule
+Appendix & Argument or construction & Page\\
+\midrule
+\ref{sec:rank} & Rank stability at a single cut & \pageref{sec:rank}\\
+\ref{sec:code} & The price of a code array & \pageref{sec:code}\\
+\ref{sec:sector} & Scored exterior powers & \pageref{sec:sector}\\
+\ref{sec:frames} & Conditional extension to inner product spaces & \pageref{sec:frames}\\
+\ref{app:correlation} & Correlation and averaging & \pageref{app:correlation}\\
+\ref{sec:templates} & Uniform signed restrictions & \pageref{sec:templates}\\
+\ref{app:axes} & Fixed comparisons and the signed restriction test & \pageref{app:axes}\\
+\ref{sec:batch} & Two error budgets in a contraction & \pageref{sec:batch}\\
+\ref{app:tools} & Sparse routing, sorting and coefficient recovery & \pageref{app:tools}\\
+\ref{app:controller} & Estimates for the dimension step & \pageref{app:controller}\\
+\ref{sec:places} & Arithmetic transfer and its hypotheses & \pageref{sec:places}\\
+\ref{sec:two-clusters} & Copied outputs in a circuit & \pageref{sec:two-clusters}\\
+\ref{sec:evidence} & Lean evidence and reproduction & \pageref{sec:evidence}\\
+\ref{sec:credits} & Mathematical sources and credit & \pageref{sec:credits}\\
+ & \hyperref[sec:references]{References} & \pageref{sec:references}\\
+\bottomrule
+\end{tabular*}\par}

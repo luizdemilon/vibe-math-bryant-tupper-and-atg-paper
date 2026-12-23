@@ -1,0 +1,175 @@
+\section{Why four terminals suffice for the plane}
+\label{sec:plane}
+
+The stability estimate takes a modular system as input. For the
+applications in \cite[\S\S1 and 16]{atg}, the sites lie in the Euclidean
+plane. In this case we can construct the required system without
+completing the induction on dimension. The argument combines the
+signed restrictions of Appendix~\ref{sec:templates} with two results
+from the pinned library, the diagonal obstruction \cite{crossing}
+and the metric comparison theorem \cite{wiregeometry}.
+
+\begin{theorem}[Planar case of {\cite[Theorem 5.8]{atg}}]\label{thm:plane}
+There is a compatible modular system for rational tensors on the
+whole Euclidean plane.
+\end{theorem}
+
+The reason to consider four terminals is the four-point condition
+for a tree metric. For a distance table \(d\) on the labels
+\(0,1,2,3\), write
+\[
+ X=d_{02}+d_{13},\qquad U=d_{01}+d_{23},\qquad V=d_{03}+d_{12}.
+\]
+In a tree, the two largest of these numbers agree. They are also
+the prices of the three possible products of two disjoint binary
+wires. We will force the strict inequality \(X>\max(U,V)\) at a
+modular point. A separate metric argument turns this single
+violation into all planar distance tables.
+
+\subsection{A modular point that violates the four-point condition}
+Suppose, on the contrary, that every modular point on these four
+labels satisfies \(X\leq\max(U,V)\). Denote the corresponding wire
+products by \(T_X,T_U,T_V\). Each tensor has one binary index at
+each label. Reordering the local coordinates identifies it with
+its two independent wires. Hence its logarithmic price is the
+displayed sum, even when two marked sites coincide.
+
+Fix an integer \(A\geq0\) and a positive integer \(D\).
+Apply the signed restriction theorem of Appendix~\ref{sec:templates}
+to \(T_X\) and the two alternatives \(T_U,T_V\), with both precision
+parameters equal to \(A\) and selector rate \(1/(2D)\).
+For every sufficiently large \(w\), the number of terms is at most
+\(2^{w/(2D)}\leq 2^{\lfloor w/D\rfloor}\). The last inequality
+uses \(w\geq D\). The scalar of each term is \(2^e\) with
+\(-(A+M)w\leq e<Aw\), for one constant \(M\) independent of \(w\).
+
+Consider one term. It uses \(u\) copies of \(T_U\) and \(v\) of
+\(T_V\), with \(u+v\leq w\). Group the indices at each site by
+which of these two matchings supplied them. The \(U\)-edges carry
+\(u\)-bit words \(i,j\), the \(V\)-edges \(v\)-bit words \(a,b\).
+The four local inputs in cyclic order are
+\[
+                    (i,b),\quad(i,a),\quad(j,a),\quad(j,b).
+\]
+The assignment is bijective on the support. For instance, the
+first components at sites \(0,2\) recover \(i,j\), and the second
+components at \(1,0\) recover \(a,b\). The equalities along the
+wires determine all remaining components. Undoing the grouping at
+each site recovers the original order of the copies.
+
+Thus the term, before multiplication by its scalar, is the integer
+contraction
+\[
+ C(x)=\sum_{i,j,a,b}
+ B_0(x_0,i,b)B_1(x_1,i,a)B_2(x_2,j,a)B_3(x_3,j,b),
+\]
+where \(x_s\) is a \(w\)-bit boundary word and each table entry
+belongs to \(\{-1,0,1\}\). The target entry is one precisely when
+\(x_0=x_2\) and \(x_1=x_3\). The signed expansion therefore gives,
+for every \(x\), an integer \(z_x\) with
+\[
+ \left|\mathbf 1_{\{x_0=x_2,\ x_1=x_3\}}
+      -\sum_\nu 2^{e_\nu} C_\nu(x)-2^{Aw}z_x\right|\leq 2^{-Aw}.
+\]
+Only \(z_x\) and the residual may be chosen separately at each
+entry. The contraction tables and scalar exponents are common to
+all entries. The rate \(A+M\) bounds both \(|e_\nu|/w\) and the
+logarithmic heights per bit of the tables. This is exactly the
+crossing rule excluded by \cite{crossing}. The Lean proof invokes
+\texttt{ATG.noCrossing}, assembled from the diagonal argument in
+that library. This proves the required strict inequality at some
+modular point.
+
+\subsection{From a distance table to one compatible system}
+Call a finite distance table realizable if its labels can be placed
+in a metric space carrying a rational modular system with those
+distances. Labels need not denote distinct points. The realization
+of a modular point by its wire pseudometric puts the table just
+constructed in this family.
+
+We use the metric theorem \texttt{WireGeometry.Family.plane}
+of \cite{wiregeometry}. It applies to closed families stable under
+pullback, positive rescaling and insertion of a point at any
+fraction of a segment. The distances must satisfy convexity along
+pairs of segments and a shifted crossing inequality. Under these
+hypotheses one violation of the four-point condition implies that
+the family contains every finite Euclidean plane configuration.
+
+Here pullback changes the marking. Rescale distances and prices
+together for positive rescaling. Modular segment insertion supplies
+the new marked point. For closedness, realize successive approximations
+to the table, extend each system to admit midpoints and take a
+limit of the marked systems. Passage to the metric quotient identifies
+only marks at zero distance. The modular inequalities survive the
+limit, which is essential to this use of the metric theorem.
+
+Convexity along segments follows from the ordinary wire price
+inequality. We give the verification of the other metric hypothesis
+because it uses information beyond the diversity. Write \(xy\)
+for \(d(x,y)\) in the next display. For \(t,u>0\) and
+\(|s|<t^2+u^2\), one needs, for any four auxiliary marks \(p,p',m,m'\),
+\begin{align*}
+ t\,xy+u\,zw &\leq \max\{C_+,C_-\},\\
+ C_+&=t(xp+yp')+u(zp+wp')+\sqrt{t^2+u^2+s}\,pp',\\
+ C_-&=t(xm+ym')+u(wm+zm')+\sqrt{t^2+u^2-s}\,mm'.
+\end{align*}
+The two-cut factorization from \cite{fermion} writes the product
+of the two wire tensors as a sum of two tensors. At scale \(n\)
+the logarithms of the wire sizes divided by \(n\) tend to \(t,u\).
+The two factorizations pass through intermediate indices whose
+logarithmic sizes per unit scale are bounded asymptotically by
+the respective square roots. In the first summand move \(x,z\)
+to \(p\) and \(y,w\) to \(p'\). In the second move \(x,w\) to
+\(m\) and \(y,z\) to \(m'\). The cost of these moves gives the
+first two terms of each bound. The intermediate wire pays the
+last term. The binary sum has a fixed additive overhead at the
+given placement. Dividing by \(n\) and passing to the limit
+proves the displayed inequality.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:plane}]
+The metric theorem now supplies a realization for each finite
+set \(S\) of plane points enlarged by the origin. Extend its
+marking to the whole plane by sending the omitted points to the
+mark of the origin. Take an ultrafilter on finite sets containing
+every tail under inclusion. For each fixed pair, the marked
+distance eventually equals its Euclidean distance. Apply the
+modular limit theorem at scale one. The resulting system has
+the required distances on the whole plane. The finite witnesses
+need not have agreed on any of their other tensor prices.
+\end{proof}
+
+\subsection{The planar estimate and its asymptotic form}
+Let \(\mathcal P\) be the supremum over all ordinary complex systems
+on the whole plane. Theorem~\ref{thm:plane} and the scalar
+extension used in Theorem~\ref{thm:two}
+show that the family is nonempty. For a shared-label product \(Y\)
+on \(S\), every system agrees on \(w=\mathcal P(Y)\).
+They need not agree on \(Z\).
+
+\begin{corollary}[{\cite[Theorem 1.1 and Corollary 1.2]{atg}}]
+With \(D=2\) and the hypotheses of Theorem~\ref{thm:two}, let
+\(N_Y\) count all entries of \(Y\). On the plane, \(Z\ne0\) and
+\[
+ (1-a-b)(w-\mathcal P(Z))\leq
+ (a+b)\operatorname{diam}(S)\log N_Y+W(S)\log 3.
+\]
+For decompositions of \(Y^{\otimes n}\) with \(B_n/Q_n\to0\)
+and \(\|L_n\|_F/\|Y\|_F^n\to0\),
+\(\liminf_n\mathcal P(Z_n)/n\geq w\).
+If \(Z_n\) is a sum of \(2^{o(n)}\) restrictions of wire products,
+the largest weighted wire length is at least \(nw-o(n)\).
+\end{corollary}
+
+\begin{proof}
+Apply the gathering bound following Theorem~\ref{thm:two} and
+\(\mathcal H(a,b)\leq\log3\). Nonvanishing follows from that theorem.
+In the grid case \(L=Y-Z-G\) lies on the same dyadic grid
+as \(Z\). The unrestricted \(G=0\) case uses no grid condition.
+
+For powers the two fractions tend to zero, so the strict hypothesis
+holds eventually. Divide by \(n\), using multiplicativity of
+entry counts and additivity of prices on powers. For the last
+claim the ordinary sum estimate bounds the price of \(Z_n\)
+by the largest length plus \(W(S)\) times the logarithm of the
+number of summands. This last cost is \(o(n)\).
+\end{proof}

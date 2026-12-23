@@ -1,0 +1,186 @@
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\usepackage[margin=28mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsfonts,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\usepackage{microtype,graphicx,xcolor,fancyhdr,titlesec}
+\definecolor{deep}{HTML}{15304C}
+\definecolor{teal}{HTML}{006663}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal,
+ pdftitle={How Does "Alien Mathematics" Become Familiar?},
+ pdfauthor={Luiz de Milon},
+ pdfsubject={Participant observation in an AI-assisted reconstruction of Arithmetic Tensor Geometry}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\titleformat{\section}{\color{deep}\sffamily\Large\bfseries}{\textcolor{teal}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{deep}}{\thesubsection}{.7em}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{deep}How Does ``Alien Mathematics'' Become Familiar?}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}Preprint\quad / \quad Luiz de Milon\quad / \quad December 2026}
+\fancyfoot[R]{\small\color{deep}\sffamily\thepage}
+\fancyfoot[L]{\footnotesize\color{deep}\sffamily Participant observation and Arithmetic Tensor Geometry}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\qedsymbol}{\textcolor{teal}{\rule{1.3ex}{1.3ex}}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[1]
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{deep}}{\thesubsubsection}{.7em}{}
+\renewenvironment{abstract}
+  {\par\medskip\noindent{\sffamily\bfseries\color{deep}\abstractname}\par
+   \smallskip\small\noindent}
+  {\par}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\bfseries\color{teal}ANTHROPOLOGY OF MATHEMATICAL PRACTICE\hfill PREPRINT}
+\par\vspace{6mm}
+\noindent{\sffamily\bfseries\color{deep}\fontsize{25}{29}\selectfont
+How Does ``Alien Mathematics''\\Become Familiar?\par}
+\vspace{3mm}
+\noindent{\large\itshape\color{teal}Participant observation in an AI-assisted reconstruction\\
+of Arithmetic Tensor Geometry\par}
+\vspace{3mm}
+\noindent{\large Luiz de Milon\par}
+\vspace{2mm}
+\noindent\textcolor{teal}{\rule{\linewidth}{.65pt}}\par
+\smallskip
+\input{priority}
+\begin{abstract}
+\emph{How does mathematics become familiar to mathematicians?}
+
+In December 2026, I began investigating the reception of OpenAI's \emph{Arithmetic Tensor Geometry} among mathematicians, with particular attention to public descriptions of the framework as ``alien mathematics''. I was interested in what practitioners themselves found unfamiliar about AI-generated mathematics and in the practices through which they sought to familiarize themselves with it.
+
+In the course of this investigation, I encountered an instance of mathematical recognition. Paul Tupper had identified substantial similarities between an earlier paper on tensor geometry and the theory of diversities he had developed with David Bryant. Interested in the extent to which this connection might render the new mathematics more intelligible, I directed AI assistants to formalize the basic theory of diversities in Lean 4 and subsequently attempt a reconstruction of \emph{Arithmetic Tensor Geometry} in its terms.
+
+What began as a recreational exercise in learning more about autoformalization soon demanded the seriousness of an academic undertaking as questions of authorship and attribution emerged. I had to consider the academic responsibilities arising from my involvement in the production of mathematical work I could not independently verify.
+
+I present a preliminary ethnographic account of these developments, together with the partial mathematical reconstruction produced in the course of the investigation.
+\end{abstract}
+
+\medskip
+\noindent{\small\textsf{\color{teal}Reading guide}\quad
+The participant account ends on p.~\pageref{end:account}.
+The optional reconstruction begins on p.~\pageref{sec:vibe}.
+\hyperref[sec:findings]{Findings and seven open comparisons} appear on p.~\pageref{sec:findings}.}
+\clearpage
+\input{history}
+\par\nobreak\medskip
+\noindent\textcolor{teal}{\rule{\linewidth}{.5pt}}\par\nobreak
+\noindent{\sffamily\small\color{deep}End of the participant account}\label{end:account}
+\clearpage
+
+\phantomsection
+\section*{Vibe math starts here}
+\addcontentsline{toc}{section}{Vibe math starts here}
+\label{sec:vibe}
+
+{\small\sffamily\bfseries\color{teal}Author's statement}\par
+\smallskip
+I did not write the mathematical exposition or the proofs that follow. AI assistants drafted them, drawing on the papers and the existing Lean code credited in Appendix~\ref{sec:credits}. Where the text says ``we prove,'' the argument is the assistants' reconstruction. I cannot independently judge whether it proves what the source claims.
+
+\medskip
+\noindent\textcolor{teal}{\rule{\linewidth}{.65pt}}\par
+\input{record}
+\clearpage
+\input{findings}
+\clearpage
+\section{Bryant--Tupper diversities}
+\label{sec:diversities}
+
+To understand what the pairwise prices in \emph{Arithmetic Tensor
+Geometry} determine, it is useful to return to the more general
+problem studied by Bryant and Tupper. Given a metric on a set \(X\),
+in what ways can one assign a size to every finite subset of \(X\)
+while preserving the prescribed distances between pairs?
+
+They call a function \(\delta\) on the finite subsets of \(X\)
+a \emph{diversity}~\cite[Section~2]{bt} if it is nonnegative, vanishes
+exactly on sets of at most one point, and satisfies
+\[
+ \delta(A\cup C)\leq \delta(A\cup B)+\delta(B\cup C)
+ \qquad(B\ne\varnothing).
+\]
+The intermediate set \(B\) plays the role of the intermediate point
+in the metric triangle inequality. In particular, two sets with a
+common point can be joined at a cost no greater than the sum of
+their costs.
+
+As Bryant and Tupper observe, ``every diversity has an induced metric,
+given by \mbox{\(d(a,b)=\delta(\{a,b\})\)} for all \(a,b\in X\)''~\cite[\S2, p.~3 of v3]{bt}.
+Among diversities inducing the same metric, the least possible value
+on a finite set is its diameter. The greatest is the infimum of the
+lengths of trees connecting the set with all vertices in
+\(X\)~\cite[Theorem~4]{bt}.
+This is the upper bound Tupper recognized in equation~(2.1)
+of the Euclidean tensor paper~\cite{discussion,etg}.
+If \(X\) consists of three points at mutual distance one, its diameter
+is one and the shortest tree joining them has length two.
+
+We will also allow distinct points to have zero distance, as when
+different labels name the same site. Dropping the requirement that
+every set of size at least two have positive value gives a
+\emph{semidiversity}. Its pair distances form a pseudometric.
+
+Euclidean space supplies another example. Project the points onto
+a uniformly random line through the origin, take the length of the projected interval and average
+over directions. Normalize the average so that a pair has its
+Euclidean distance. This gives the \emph{mean width diversity}
+\cite{bt,linear}. In the plane it is half the perimeter of the convex
+hull, with a segment counted twice. On the three vertices of the
+unit equilateral triangle it gives \(3/2\).
+
+The same pair data thus admit the three values \(1,3/2,2\) on
+the triple. Which of these measurements arises when the points are
+the sites of a tensor?
+
+\clearpage
+\input{atg-overview}
+\clearpage
+\input{formalization}
+\clearpage
+\input{geometry}
+\input{ordinary}
+\input{examples}
+\input{modular}
+\input{insertion}
+\input{terminals}
+\input{boundary}
+\input{plane}
+\input{controller}
+\clearpage
+\input{seven}
+\clearpage
+\input{scope}
+
+\appendix
+\clearpage
+\input{rank}
+\input{code}
+\input{exterior}
+\input{span}
+\input{segments}
+\input{thresholds}
+\input{frames}
+\input{correlation}
+\input{templates}
+\input{axes}
+\input{batch}
+\input{tools}
+\input{controller-details}
+\input{places}
+\input{transfer}
+\input{circuit}
+\clearpage
+\input{evidence}
+\end{document}

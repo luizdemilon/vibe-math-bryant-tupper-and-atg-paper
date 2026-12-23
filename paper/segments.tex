@@ -1,0 +1,200 @@
+\subsection{A common summand for scored columns}
+Keep the columns \(v_i\) spanning a space of rank \(r\). Work first
+with a homogeneous spectral system, so scaling both the positions
+and the scores scales the value. Write \(F(b)\) for the limiting
+sector price of the list placed at \(b_i=(x_i,t_i)\). The scalar
+functional \(F_1\) uses one column equal to \(1\) in rank one.
+For a tuple of nonempty compact sets \(K_i\), define \(F(K)\) by
+taking the supremum over finite spanning lists of copies of the
+\(v_i\), each copy placed in its own \(K_i\). Repetitions are allowed.
+
+For a finite list of generators the span rule and convexity let us
+fill the convex hull for each column. In particular the supremum for
+polytopes equals the value on their vertices. A common bounding
+polytope bounds all the prices from above. For two placements on
+the same list, convexity at the midpoint and homogeneity give
+subadditivity. Splitting each copy in a finite placement on
+\(K_i+L_i\) into its two components proves
+\[
+ F(K+L)\le F(K)+F(L).
+\]
+The same argument for \(K_i\subset L_i+\epsilon D\) gives
+\(F(K)\le F(L)+\epsilon F(D,\ldots,D)\). Here \(D\) may be
+any fixed compact neighbourhood of zero. Applying this estimate in
+both directions gives continuity for simultaneous Hausdorff
+approximation.
+
+\begin{proposition}
+For any segment, zonotope or Euclidean ball \(S\) in the space of
+positions and scores,
+\[
+ F((K_i+S)_i)=F(K)+r F_1(S).
+\]
+\end{proposition}
+\begin{proof}
+Write \(G(b,p)\) for the value on the doubled list at \(b,b+p\),
+using separate labels. Put \(d=G(b,p)-F(b)\). In the list of
+translates at \(b+jp\), \(0\le j\le m\), intersect the first \(j\)
+translates with the last adjacent pair. Their common translate spans.
+The preceding intersection inequality bounds the increment by \(d\),
+since moving all inputs by a score \(t\) adds \(rt\) to both prices.
+The list contains the two extremes. Hence
+\[
+ G(b,mp)\le F(b)+md,\qquad
+ mG(0,p)\le G(b,mp)+F(-b).
+\]
+The second inequality is subadditivity on the doubled list. Divide
+by \(m\) and let \(m\) grow. This gives \(G(0,p)\le d\), and
+subadditivity with \(b,0\) gives the reverse inequality.
+
+At the two endpoints of \([0,p]\) use the span rule to replace the
+two full lists by the same basis. In a direct sum the only nonzero
+determinants use the correct number of columns in each block.
+Sorting the columns into blocks contributes an orientation sign
+absorbed by a local basis change. Thus the prices add, including
+blocks of unequal rank, and \(G(0,p)=rF_1([0,p])\). The rank-zero
+case contributes zero. Applying the doubled-list identity to each
+finite placement on \(K\) proves the lower bound for \(K+[0,p]\).
+For the upper bound use subadditivity and the endpoint calculation
+on the common segment. Translation gives arbitrary endpoints.
+Iteration gives the identity for a finite sum of segments.
+
+For the unit ball, write its support function as
+\(\|u\|=\sqrt{\pi/2}\,\mathbb E|\langle u,g\rangle|\), with
+\(g\) standard Gaussian in the Euclidean product space. A finite
+simple approximation of \(g\) in \(L^1\) gives an approximation by
+a sum of absolute linear forms, uniform for \(\|u\|=1\). Each term
+is the support of a symmetric segment. Separation turns uniform
+support error into the two inclusions needed for continuity.
+Rescaling and translating finish the proof.
+\end{proof}
+
+The finite increment and the compact-set conclusion are
+\texttt{ATG.Scored.Body.increment} and
+\texttt{ATG.Scored.Body.common\_segment}. The round ball in
+\texttt{common\_ball} uses the Euclidean product norm, including
+the score coordinate.
+
+\begin{proposition}
+For \(\|v\|=1\) and real \(z\),
+\( F_1([0,(v,-z)])=\log(1+\exp(-z)) \)
+with natural logarithms.
+\end{proposition}
+\begin{proof}
+At length \(n\) in the sector using the second position \(a\)
+times, nonzero coefficients pair a subset of size \(a\) with its
+complement. Each such coefficient is a sign, also a unit in
+characteristic two. Local permutations and a diagonal rescaling
+therefore give the identity of size \(\binom na\). The two-site
+price with the score included is \(\log\binom na-az\). If \(M\)
+is the maximum, the binomial theorem gives
+\[
+ e^M\le (1+e^{-z})^n\le (n+1)e^M .
+\]
+Divide the logarithms by \(n\) and use the sector limit. The two
+endpoints generate the segment. This proof is implemented in
+\texttt{ATG.Scored.Matching.scalar\_two\_site}.
+\end{proof}
+
+\subsection{One probability law for all scalar bodies}
+The argument for the scalar formula in \cite[Appendix B]{atg}
+credits Bryant and Tupper \cite[Theorems 5 and 7]{linear}. We give
+a variant that uses the full sphere. The key choice is the class
+of support functions on which equality is required. It permits a
+single Hahn--Banach extension and avoids an averaging step for
+the equality cases.
+
+\begin{lemma}
+Let \(P\) be a monotone, positively homogeneous, Minkowski
+subadditive real functional on nonempty compact convex bodies in
+a finite-dimensional Euclidean space. Call \(Z\) additive if
+\(P(K+Z)=P(K)+P(Z)\) for every such \(K\). For each body \(D\)
+there is a finite positive measure \(\mu_D\) on the unit sphere
+such that
+\[
+ \int h_K\,d\mu_D\le P(K)
+\]
+for every body \(K\), with equality for \(D\) and for every additive
+body. Here \(h_K(u)=\max_{x\in K}\langle x,u\rangle\).
+\end{lemma}
+\begin{proof}
+Let \(\mathcal A\) consist of the bodies \(aD+Z\), where \(a\ge0\)
+and \(Z\) is additive. This cone contains the origin and \(D\).
+For \(A,A'\in\mathcal A\) we have
+\(P(A+A')=P(A)+P(A')\), since the two summands in the direction
+of \(D\) combine by convexity and homogeneity. Define, for
+continuous real functions on the unit sphere,
+\[
+ J(f)=\inf\{P(B)-P(A): A\in\mathcal A,\ f+h_A\le h_B\}.
+\]
+A ball of radius \(\|f\|_\infty\) with \(A=\{0\}\) gives a finite
+upper bound. For \(f=0\), separation gives \(A\subseteq B\), so
+each candidate is nonnegative. Adding witnesses for \(f\) and
+\(-f\) now gives a finite lower bound. More generally adding
+witnesses proves subadditivity, using equality on \(\mathcal A\)
+and the upper inequality for \(B+B'\). Rescaling in both
+directions proves positive homogeneity.
+
+Extend the zero functional on the zero subspace to a functional
+\(\ell\le J\). If \(f\ge0\), then \(J(-f)\le0\), giving
+positivity. Taking \(A=\{0\}\) gives \(\ell(h_B)\le P(B)\).
+For the other direction take \(B=\{0\}\) and \(f=-h_A\).
+Thus \(\ell(h_A)=P(A)\) for every \(A\in\mathcal A\).
+Riesz representation on the compact sphere supplies \(\mu_D\).
+\end{proof}
+
+\begin{theorem}
+For a homogeneous system on \(E\), there is a unique probability
+law \(\nu\) on \(E\) with finite first moment and
+\(\Pr(\langle Z,v\rangle>z)=1/(1+e^z)\) for every unit \(v\) and
+real \(z\). This law is invariant under orthogonal maps. For every
+nonempty compact convex \(D\subset E\times\mathbf R\),
+\[
+ F_1(D)=\int_E h_D(x,1)\,d\nu(x).
+\]
+\end{theorem}
+\begin{proof}
+Apply the lemma to \(P=F_1\). The common-segment result makes every
+segment additive, including singletons. Write \(u=(\xi,\tau)\)
+on the unit sphere and \(\mu=\mu_D\). The singleton at \((0,1)\)
+has value one by score translation. The downward segment to
+\((0,-1)\) has value zero, since in degree \(a\) the two
+positions coincide and the score contribution is \(-a\). Thus
+\[
+ \int \tau\,d\mu=1,\qquad \int(-\tau)_+\,d\mu=0 .
+\]
+In particular \(\tau\ge0\) almost everywhere. Exactness on the
+segments of the previous proposition gives
+\[
+ \int(\langle v,\xi\rangle-z\tau)_+\,d\mu
+   =\log(1+e^{-z}).
+\]
+The integral of \(\langle v,\xi\rangle_+\) on the equator is
+bounded above by this expression for every \(z\). Let \(z\) tend
+to infinity. Applying the conclusion to both signs of each member
+of an orthonormal basis would force \(\xi=0\) almost everywhere
+on the equator. Since \(u\) has norm one, the equator is null.
+This argument also covers the empty basis.
+
+Push the probability \(\tau\,d\mu\) forward by
+\((\xi,\tau)\mapsto\xi/\tau\). Its first absolute moment is at
+most \(\int\|\xi\|\,d\mu\). The same change of variables gives
+\(\mathbb E(\langle Z,v\rangle-z)_+=\log(1+e^{-z})\).
+Right difference quotients of the positive part are bounded by
+one in absolute value. Differentiation under the integral gives
+the stated strict tail, including the convention at an atom.
+The one-dimensional laws determine the characteristic function at
+every nonzero frequency by normalization. At zero it is one.
+Uniqueness of characteristic functions removes the dependence on
+\(D\) and gives orthogonal invariance. In dimension zero the only
+probability is concentrated at the origin.
+
+Finally \(\tau h_D(\xi/\tau,1)=h_D(\xi,\tau)\) almost everywhere.
+The right-hand side is continuous on the sphere. Applying the
+change of variables first to the absolute value and then to the
+function proves integrability and the equality.
+\end{proof}
+
+In the \texttt{ATG.Envelope} namespace, the lemma is
+\texttt{Price.supporting\_measure} and the theorem is
+\texttt{scalar\_logistic}.

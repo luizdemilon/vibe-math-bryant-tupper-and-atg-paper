@@ -1,0 +1,166 @@
+\subsection{Thresholds and the maximum over bases}
+Write \(J\) for the nonempty finite set of column labels. The next
+construction uses ordered pairs. It gives a finite list of generators
+for every threshold without having to choose a compatible order
+among tied columns.
+
+\begin{lemma}\label{lem:thresholds}
+For \(b_i=(x_i,t_i)\), let
+\[
+ Q=\sum_{(i,j)\in J^2}[b_i,b_j].
+\]
+For each nonempty \(S\subseteq J\) there is a polytope \(D_S\)
+with support
+\[
+ \ell_S(u)=h_Q(u)+\min_{i\in S}\langle b_i,u\rangle .
+\]
+We have \(D_{\{i\}}=Q+b_i\), and \(D_T\subseteq D_S\) for
+\(S\subseteq T\).
+\end{lemma}
+\begin{proof}
+Form a pool by choosing one \(b_i\) and adding one endpoint of
+each segment of \(Q\). Retain the sums belonging to \(b_j+Q\)
+for every \(j\in S\), then take their convex hull. These tests
+give the asserted nesting and the upper bound on the support.
+
+Fix \(u\) and choose \(i\) minimizing the scalar product on \(S\).
+On each ordered pair take the endpoint with larger scalar product,
+taking the second endpoint on ties. Add \(b_i\) to the sum. For
+each \(j\in S\) the pair \((i,j)\) contributed \(b_j\).
+Exchange this contribution with the initial \(b_i\).
+The resulting expression exhibits the same point in \(b_j+Q\).
+Thus the point survives every test and attains \(\ell_S(u)\).
+The singleton identity follows from uniqueness of support functions.
+\end{proof}
+
+The finite construction and its price under the scalar law are
+implemented in the \texttt{ATG.Envelope.Threshold} namespace.
+Counting both orders changes the common summand. The same change
+occurs in every basis sum below.
+
+\begin{proposition}[ATG B.6]\label{prop:lift}
+For a homogeneous system and any spanning list of columns,
+\[
+ F(b)=\int_E \max_{B\text{ a column basis}}
+                 \sum_{i\in B}\langle b_i,(x,1)\rangle\,d\nu(x).
+\]
+\end{proposition}
+\begin{proof}
+Write \(L_S\) for the span of the columns in \(S\) and
+\(d_S=\dim L_S\). Supplying a subspace on a polytope means
+supplying a basis at each vertex. By the span and hull rules
+the resulting value is independent of that choice. Start with
+the whole space on \(D_J\). In decreasing order of cardinality,
+add \(L_S\) on \(D_S\) for every other nonempty \(S\).
+
+Fix one addition. Compare its previous list with two auxiliary
+lists. Both supply the whole space on \(D_J\). The smaller list
+supplies \(L_S\) on the \(D_T\) for strict supersets of \(S\).
+The larger supplies the whole space on every previous polytope.
+To see the inclusions on actual labels, insert the smaller list
+into the previous list and insert both lists into the larger.
+The span rule makes these insertions redundant, including after
+the proposed addition. Use fresh labels for the addition itself.
+Proposition~\ref{prop:common} bounds the increment above by the
+smaller list's increment and below by the larger list's increment.
+
+In the auxiliary lists choose a basis adapted to \(L_S\).
+On the independent basis lines the value is additive. Indeed
+a change of basis multiplies the determinants by a common nonzero
+factor, and the determinant of a block diagonal matrix is the
+product of the block determinants. Ordering the lines by blocks
+removes shuffle signs. The degree choices in separate blocks then
+maximize independently. Exactly \(d_S\) lines acquire the new body.
+If their earlier support is \(g\), taking the convex hull with
+\(D_S\) replaces \(g\) by \(\max(g,\ell_S)\). The scalar theorem
+therefore gives the increment
+\[
+ d_S\int_E(\ell_S-g)_+(x,1)\,d\nu(x).
+\]
+For the smaller list \(g_1=\max_{T\supsetneq S}\ell_T\).
+For the larger, \(g_2\) is the maximum over all preceding sets.
+If \(\ell_S>g_1\) at a normal, an earlier incomparable \(T\)
+satisfies
+\(\min(\ell_S,\ell_T)=\ell_{S\cup T}\leq g_1\), so
+\(\ell_T\leq g_1\). Elsewhere both positive parts vanish.
+This proves equality of the two bounds, including ties.
+
+For a fixed normal put \(y_i=h_Q+\langle b_i,u\rangle\).
+Initially charge every selected basis element \(\min_J y_i\).
+At step \(S\) increase the charge of each selected element in \(S\)
+by \((\ell_S-g_1)_+\). Its charge is always the largest support
+among processed sets containing it. Indeed the previous maximum
+lies between \(g_1\) and \(g_2\) for each element in \(S\).
+The final charges are the \(y_i\).
+At most \(d_S\) basis elements lie in \(S\). When the increment is
+positive, \(y_i>y_j\) for all \(i\in S\) and \(j\notin S\), by
+considering \(S\cup\{j\}\). Such sets form a chain. Extend a
+basis of the smallest successively through this chain and then
+to the full span. This one basis attains \(d_S\) at every
+positive increment. Thus the sum of the increments and the
+initial \(r\ell_J\) gives the maximum basis sum pointwise.
+All terms are integrable by the finite first moment.
+
+Finally the singleton steps supply every \(v_i\) on \(Q+b_i\).
+Those translates also supply each preceding step, by nesting and
+the span rule. Hence the final value is \(F(b)+rF_1(Q)\).
+Every basis has \(r\) elements. Cancelling the common integral
+\(rF_1(Q)\) proves the formula.
+\end{proof}
+
+The Lean proof of Proposition~\ref{prop:lift} uses a finite collection
+of pairs consisting of a column and its augmented position. All
+positions in the common pool can be used as labels, with a zero
+column at each unused label. This makes the two inclusions of lists
+literal inclusions of finite sets. In
+\texttt{ATG.Envelope.Threshold.increment} the intersection inequality
+is applied before either change of basis. For each auxiliary list the
+change of basis multiplies every maximal determinant for one color by
+the same nonzero scalar. It preserves the price and puts the restricted
+subspace on the first \(d_S\) coordinates. Independent blocks then
+give the two scalar prices with their correct multiplicities.
+
+\subsection{Returning to the given flat}
+\begin{theorem}[Scored exterior powers, \cite{atg}, Appendix B]
+\label{thm:exterior-law}
+In the setting of Theorem~\ref{thm:sector} let \(Z\) have the
+rotationally invariant law of the preceding scalar formula.
+In dimension zero use \(Z=0\). Then
+\[
+ F=\mathbb E\max_{B\text{ a column basis}}
+              \sum_{i\in B}(t_i+\langle x_i,Z\rangle).
+\]
+The finite error in Theorem~\ref{thm:sector} applies to this expectation.
+\end{theorem}
+\begin{proof}
+Fix the isometric embedding \(e:E\to X\) giving the flat.
+For an arbitrary tensor \(T\) with placement \(y\) on \(E\),
+consider the function
+\[
+ a\longmapsto a^{-1}H_{e\circ(ay)}(T),\qquad a>0 .
+\]
+Convexity along the dilation ray and zero price at collapse give
+monotonicity. The transport estimate gives a uniform bound on
+this quotient. Take the limits at zero and at infinity, denoting
+the two families by \(H^-\) and \(H^+\). They are homogeneous by
+a change of scale and ordered on each tensor with
+\(H^-\leq H_e\leq H^+\).
+
+Both limits define ordinary spectral systems. Indeed, the rescaled
+diagonal price is the same width at every scale. When it vanishes,
+all tensor prices in this real-valued convention vanish. At positive
+width, the normalized spectral points at fixed width form a compact
+set in the product of the price coordinates. Convergence in each
+coordinate therefore realizes the limit by one point simultaneously
+for all tensors at the placement. The relations between placements
+pass to the limit, since they compare finitely many prices at a time.
+
+For each nonzero sector keep the scores fixed and use the two
+inequalities on its tensor price. Taking the maximum over the same
+finite set and then the limit preserves these inequalities.
+Proposition~\ref{prop:lift}, applied to \(b_i=(x_i,t_i)\), identifies
+both outer answers with the same integral. The projection laws
+determine the probability measure on \(E\), so one random vector
+serves every column in both applications. This gives the claimed
+identity, and Theorem~\ref{thm:sector} supplies the finite error.
+\end{proof}

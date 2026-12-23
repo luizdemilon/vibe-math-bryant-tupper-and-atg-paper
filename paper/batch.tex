@@ -1,0 +1,94 @@
+\section{Keeping two independent error budgets}
+\label{sec:batch}
+
+An arithmetic network may replace several bundles of wires in one
+contraction. A small real error can be multiplied by a very large
+integer error, so discarding all large terms by an absolute estimate
+is unsafe. The following calculation from \cite[Section~5]{atg}
+specifies which products can be retained. The template constants
+from Appendix~\ref{sec:templates} can be fixed before choosing either
+error budget.
+
+\begin{proposition}\label{prop:batch}
+Let \(s\) be a finite index set. Give \(i\in s\) a positive integer
+width \(w_i\), with \(w(s)\leq B\), where
+\(w(A)=\sum_{i\in A} w_i\). Fix \(0<\gamma<1\) and nonnegative
+integers \(c_L,c_H,M\). At any fixed output entry suppose
+\(X_i=Z_i+G_i+L_i\), with \(X_i\) zero or one and
+\[
+ Z_i\in 2^{-(c_L+M)w_i}\mathbb Z,\qquad
+ G_i\in 2^{c_H w_i}\mathbb Z,\qquad
+ |L_i|\leq 2^{-c_Lw_i}.
+\]
+The first condition holds in particular for an ordinary sum of
+integral digit terms whose exponents are at least \(-(c_L+M)w_i\).
+Write \(R\) for the part of the product expansion of \(\prod_i X_i\)
+in which the set \(S\) of low corrections and the set \(T\) of
+high corrections each have width at most \(\gamma B\). Then
+\[
+ \prod_i X_i-R = 2^{\lceil(\gamma c_H-c_L-M)B\rceil} z+\ell,
+ \qquad z\in\mathbb Z,\qquad |\ell|\leq 2^{(2-\gamma c_L)B}.
+\]
+\end{proposition}
+\begin{proof}
+First fix only the low set \(S\) and leave the other choices grouped
+together. Its contribution is
+\[
+ \prod_{i\in S}L_i \prod_{i\notin S}(Z_i+G_i).
+\]
+Each grouped entry equals \(X_i-L_i\) and has magnitude at most
+two. As \(|s|\leq w(s)\leq B\), the sum over the sets \(S\) of
+excessive width has magnitude at most
+\(2^B\cdot 2^{-c_L\gamma B}\cdot 2^B\). Take this sum as \(\ell\).
+
+For the remaining sets \(S\), expand fully. The equality
+\(L_i=X_i-Z_i-G_i\) places \(L_i\) in the same dyadic grid
+as \(Z_i\). For a high set \(T\subseteq s\setminus S\) of excessive
+width, the product of all high entries is divisible by \(2^{c_Hw(T)}\).
+The other entries cost at most \((c_L+M)B\) places in the denominator.
+Thus the net exponent, an integer, is at least
+\(\lceil(\gamma c_H-c_L-M)B\rceil\). This holds for each discarded
+product in the second expansion and hence for their sum. Every
+remaining term occurs in \(R\) exactly once.
+\end{proof}
+
+The estimate is entrywise and the retained index sets depend only on
+the widths. In the original application \(M\) must be chosen before
+the two precision rates. A proof for a single precision with
+\(M\) growing with that precision would leave a gap. The Lean
+theorem \texttt{ATG.Modular.Batch.binary\_templates} takes the
+ordinary digit expansion as input. The proof uses its lower cutoff,
+with no dependence on the upper cutoff or the number of digits.
+
+\subsection{A common exponent for a contraction}
+Suppose both ends of each selected wire are cut. For a fixed output
+coordinate this writes the contraction as a sum of paths with
+integer weights and scalars \(2^j\). We use the hypotheses of
+\cite[Lemma 9.2]{atg}. The sum of the absolute integer weights is
+at most \(2^{bU}\), the total multiplicity on any path is at most
+\(bU\), \(U\geq1\), and \(1\leq z\leq bU\) is integral. A motif
+of multiplicity \(m_i\) is charged \(q_i m_i\) in each cutoff.
+Choose \(Q>0\) bounding all \(q_i\). Fix the templates once per
+motif and multiplicity, before evaluating the cut coordinates.
+
+To see why a single precision works for all paths, discard
+\(j\geq z\) by integrality and \(j<-z-(b+2)U\) by magnitude.
+The latter discard costs at most \(2^{-z-2U}\). In the remaining
+window use separate weighted cutoffs \(\delta U\). Exceeding
+either cutoff entails unweighted multiplicity at least
+\(\delta U/Q\). With \(M\) common to the finite list, choose
+\(l\) first and \(h\) second so that
+\[
+ (\delta/Q)l\geq5b+1,\qquad
+ (\delta/Q)h\geq(l+M)b+3b+2.
+\]
+The grouped low discard costs at most \(2^{(2b-l\delta/Q)U}\)
+per path before the scalar. Multiplying by \(2^z2^{bU}\) gives
+at most \(2^{-z-U}\), using \(z\leq bU\). The high discard has
+exponent at least \((h\delta/Q-(l+M)b)U-z-(b+2)U\geq z\).
+Thus the sum of all changes is in
+\(2^z\mathbb Z+[-2^{-z},2^{-z}]\).
+Every retained exponent has absolute value bounded by
+\((2b+2+(l+h+M)b)U\). The weighted cutoffs change the set of
+retained terms, while denominator losses are still paid by actual
+multiplicities.

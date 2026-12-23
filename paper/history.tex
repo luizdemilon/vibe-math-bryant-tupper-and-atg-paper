@@ -1,0 +1,161 @@
+\section{Historical background and motivation}\label{sec:history}
+
+I wrote the first-person account in this chapter or reviewed and endorsed passages drafted by Astra 6.3. Codex subsequently edited the text and supplied the two notes marked with its name. The mathematical exposition that begins with ``Vibe math starts here'' was written by AI assistants.
+
+I am an anthropologist with no formal training in mathematics. I have been interested in mathematics all my life, though, and part of that interest has always been following the news in mathematics.
+
+In the last few months of 2026 I followed the announcements concerning two of the Millennium Prize Problems. On 20 November, Levent Alpöge announced that, working with Claude, Anthropic's AI assistant, he believed he had found a proof of the Riemann Hypothesis~\cite{alpoge}. On 12 December, OpenAI released a proposed proof of the extended Riemann hypothesis together with a paper introducing a mathematical framework it called \emph{Arithmetic Tensor Geometry} (ATG). A week later, on 19 December, OpenAI released a proposed proof of the rank part of the Birch and Swinnerton-Dyer conjecture for elliptic curves over the rationals. That argument, too, drew on ATG~\cite{release,atg}.
+
+Due to the high-profile nature of these results, I saw a few comments online talking about ATG. What caught my attention was that some of the mathematicians trying to understand it were using the word \emph{alien} to describe what they were reading~\cite{naskrecki,saha}. I wanted to know what it was about the mathematics that struck them as \emph{alien}, and what it would take, in time and in work, for it to become familiar.
+
+\medskip
+\noindent{\small\sffamily\bfseries\color{deep}Scope of the evidence
+\textnormal{(editorial note by Codex)}}\par
+\smallskip
+{\small\noindent On 22 December Codex searched for public accounts using the word ``alien'', then looked for discussions of learning ATG without requiring the word. At 01:49 UTC it returned six possible interviewees. Two had used the word in the material collected. The excerpts below come from indexed copies of their posts~\cite{naskrecki,saha}. The titles in the bibliography describe the posts.
+
+One writer was learning with an AI tutor. The other was comparing two approaches to a specific estimate. Their different aims and familiarity with earlier work could also help explain their reactions. The search cannot tell us how common either response was. The dated prompts preserve the language used at the time, including descriptions of proposed proofs.\par}
+
+\clearpage
+\subsection{Timeline of events}
+
+{\par\noindent\small It turns out, I started my investigation at a very opportune time, because Paul Tupper and David Bryant were working on related questions about Euclidean tensor geometry and diversity theory at the same time. The timeline includes selected messages I sent to ChatGPT and Codex. In the 00:03:34 message on 21 December, I replaced a chat title with a bracketed description and adjusted the capitalization.\par}
+
+{\par\noindent\small All dates and times are given in UTC.\par}
+
+{\par\noindent\small 10 December 2026 --- Paul Tupper opens issue \#99 on the mathcommunity/oai-math-revised GitHub repository~\cite{discussion}.\par}
+
+\smallskip\noindent{\sffamily\bfseries\color{deep}20 December 2026}\par\nopagebreak
+
+{\par\noindent\small 21:39:02 --- ``explain OpenAI's arithmetic tensor geometry visually''\par}
+
+\smallskip\noindent{\sffamily\bfseries\color{deep}21 December 2026}\par\nopagebreak
+
+{\par\noindent\small 00:03:34 --- ``grab the arithmetic tensor geometry paper, gather open courses in the topics that are the preliminary elements i need to understand it. salvage the first few responses from [other chat session] as I changed subjects there''\par}
+
+{\par\noindent\small 00:54:11 --- ``find out what people are saying about ATG''\par}
+
+{\par\noindent\small 00:57:38 --- ``dig deeper into the Bryant and Tupper controversy. how much of ATG had they already developed and what's actually novel?''\par}
+
+{\par\noindent\small 01:01:25 --- ``are there claims for ATG to be rebased on bryant-tupper diversities?''\par}
+
+{\par\noindent\small 01:06:41 --- ``handoff this issue to codex. let's formalize bryant-tupper and join the discussion as an anthropological spectator who is specifically making use of the "vibe math" medium because this is the world we live in now''\par}
+
+{\par\noindent\small 01:16:00 --- First Git commit (\texttt{cf6f95a}).\par}
+
+{\par\noindent\small 01:39:42 --- Convex hull invariance and Steiner bounds committed (\texttt{913dd6b}).\par}
+
+{\par\noindent\small 03:51:06 --- First partial reconstruction of ATG committed (\texttt{6f29825}).\par}
+
+{\par\noindent\small 05:29:37 --- David Bryant and Paul Tupper submit Euclidean Tensor Geometry and Diversity Theory to arXiv (arXiv:2612.34058v1)~\cite{euclidean-diversity}.\par}
+
+\smallskip\noindent{\sffamily\bfseries\color{deep}22 December 2026}\par\nopagebreak
+
+{\par\noindent\small Approximately 01:00 --- Scheduled public announcement of Bryant and Tupper's preprint on arXiv.\par}
+
+{\par\noindent\small 01:25:00 --- ``we've done all this work. does the reconstruction succeed?''\par}
+
+{\par\noindent\small 01:33:43 --- I requested Codex to draft an anthropological paper describing these events.\par}
+
+{\par\noindent\small 01:44:06 --- I requested Codex to gather the accounts and online discourse of ATG being described as "alien". This part is further described in ``Going alien-hunting'' (Section 1.2).\par}
+
+{\par\noindent\small 23:37:10 --- ``pause; write a file explaining what else remains to be proven''\par}
+
+\smallskip\noindent{\sffamily\bfseries\color{deep}23 December 2026}\par\nopagebreak
+
+{\par\noindent\small 02:14:16 --- Codex reports ``All 1,250 supplemental axiom reports matched, and the final review passed. The seven open entries remain open.''\par}
+
+{\par\noindent\small 02:17:34 --- The last proof revision is committed (\texttt{6bd127ec}).\par}
+
+{\par\noindent\small 02:40:26 --- ``what can we honestly complete in this run and hopefully publish?''\par}
+
+{\par\noindent\small By 02:41:49 --- Codex has found Bryant and Tupper's preprint~\cite{euclidean-diversity}. I ask whether we had been working on related questions at the same time.\par}
+
+{\par\noindent\small 02:41:56 --- Codex draws my attention to a question in §7 of the preprint.\par}
+
+{\par\noindent\small 02:43:40 --- Codex reports a possible argument and proposes to test it.\par}
+
+{\par\noindent\small 02:43:55 --- ``pause''\par}
+
+{\par\noindent\small 02:45:02 --- I ask Codex to document the seven outstanding problems and combine the two manuscripts.\par}
+
+{\par\noindent\small 02:52:47 --- The decision to suspend further formalization work is recorded in Git (\texttt{976021f}).\par}
+
+\clearpage
+\subsection{Mathematics is a social practice, and as such, I can study that part.}
+
+As previously stated, while looking into the antecedents of ATG, I came across an issue Paul Tupper had opened on 10 December in the GitHub repository \texttt{mathcommunity/\allowbreak oai-math-revised}. Issue \#99 concerned OpenAI's November paper on Euclidean tensor geometry~\cite{discussion,etg}. Tupper recognized much of the mathematics. He and David Bryant had been working on it for years under the name diversity theory.
+
+Paul Tupper raised a question of credit. The November paper had omitted references to that work. He also suggested that some of the arguments might be easier to follow if the authors made use of diversity theory. He even indicated a proof one could try rewriting. The community revision supplied references and left changes to the proofs for separate consideration~\cite{revision}. The arithmetic paper, for its part, already credited Bryant and Tupper~\cite{atg} (§4).
+
+\paragraph{An alternative history.}
+
+I thought that if Tupper claimed that there was overlap with diversity theory, even if I was not a mathematician, AI agents could help me verify this experimentally. I decided to construct a sort of "speculative history", where ATG was developed with diversity theory as its starting point explicitly. I called it a "rebase" of ATG on diversity theory, borrowing the concept from Git, the version control system. Git can replay a sequence of changes on a different starting point. I wanted the assistants to try replaying the arguments of ATG with diversity theory as their starting point, keeping the original claims in view. The exercise could tell me where that order worked and where it broke down.
+
+The expression ``vibe math'' borrows from ``vibe coding'', in which a person directs an AI assistant to write a program. In this account it refers to directing assistants to formulate and check mathematical arguments in Lean.
+
+As stated, I do not possess any mathematical training sufficient enough to understand the simplest of proofs involved. I possess merely the judgment and capability of directing Codex towards the general goal and asking questions such as "what makes a problem particularly hard to formalize?" and so on. This was sufficient to direct the model through the autoformalization effort for the purposes of this exercise.
+
+\medskip
+\noindent{\small\sffamily\bfseries\color{deep}A note on the records
+\textnormal{(compiled by Codex)}}\par
+\smallskip
+{\small\noindent On 22 December de Milon asked for a list of what remained to be proved. The next morning's report counted 1,250 checks on individual Lean declarations. The seven open items counted claims in the source paper. A proof could pass its checks while requiring an extra assumption. The report preceded the last proof commit. The timestamps alone cannot identify the exact files checked in that run.
+
+A second comparison concerned a three-site example. Three agents inherited the same proposal from the original exchange. Four accounts thus document one proposal. The exchange already mentioned Zhou~\cite{zhou}. It does not establish whether the assistant read his paper or drew the example from it. See the
+\hyperref[sec:finish]{revision table} and the
+\hyperref[sec:observations]{account of the example}.\par}
+
+\clearpage
+\paragraph{Going alien-hunting}
+
+In the middle of the formalization work, I was starting to realize that this was taking the form of a proper ethnographic study, so I directed Codex to draft the anthropological part of this work, and also to gather more sources from mathematicians describing ATG as "alien", beyond what I had already heard.
+
+\par\smallskip\noindent{\sffamily\bfseries\color{deep}22 December 2026, 01:33:43 UTC}\par\nopagebreak
+
+\begin{quote}\small\noindent ``draft a concompitant anthropology of mathematics paper (if such an area exists, or anthropology of science in general). take the overall motivation. i identified that ATG is becoming relevant, discovered bryant-tupper diversities, decided to do the legwork of ``historical reconstruction'' by analogy by autoformalizing bryant-tupper to verify whether ATG's connection to diversity theory places it within a broader more understood mathematics considering i've observed common complaints online of people calling ATG "alien mathematics"''\end{quote}
+
+\par\smallskip\noindent{\sffamily\bfseries\color{deep}22 December 2026, 01:44:06 UTC}\par\nopagebreak
+
+\begin{quote}\small\noindent ``do some research on the online discourse around ATG being ``alien mathematics'' and incorporate it into the paper as ethnographic material\end{quote}
+
+\begin{quote}\small\noindent considering its substantial use in proofs published by Anthropic and OpenAI of the millenium prize problems [list] [elaboration], mathematicians are paying increasing attention to ATG [research to verify]. Despite this, its AI-generated nature (and relatively short time since the entire revolution broke out), ATG remains hard enough to understand by the broader team of mathematicians that they call it "alien mathematics". [list mathematicians that complained, i will try reaching out to them for interviews about this]''\end{quote}
+
+In asking Codex to ``list mathematicians that complained'', for instance, I had already characterized the reactions of people whose accounts I was asking it to find. The word ``complained'' was mine. Had I kept only the list of names, that detail would have been lost.
+
+Codex returned six names as possible interviewees. Besides Paul Tupper~\cite{discussion}, they were Bartosz Naskręcki~\cite{naskrecki}, Abhishek Saha~\cite{saha}, John Baez~\cite{baez}, Keerthi Madapusi~\cite{mo} and Baiying Liu~\cite{liu}. In the material collected, Naskręcki and Saha used the word ``alien''. \emph{Peak Math} reproduced Saha's comparison~\cite{peak}.
+
+I would like to highlight two accounts specifically:
+
+\par\smallskip\noindent{\sffamily\bfseries\color{deep}1. Bartosz Naskręcki}\par\nopagebreak
+
+On 13 December, Bartosz Naskręcki opened an account of studying ATG with the words ``Alien mind, alien ideas.''~\cite{naskrecki} He had spent three hours the previous day asking an AI assistant to teach him the subject. Halfway through the post, he stopped to teach his readers a piece of the very mathematics he found alien. Unfortunately, I could not follow the explanation.
+
+His conclusion resonated with many of my motives for starting this work:
+
+\begin{quote}\small\noindent ``Why we thought the models were incapable of developing new ideas? Maybe because we were mostly asking about old questions. If you let the model do it's own code, it's own developments and let it prove them in mathematical language, it develops some sort of knowledge which might not have any kind of human drive or motivation, but might eventually become profound or novel. And here comes the final thought. I believe we are going to experience soon proofs which none of us will ever fully comprehend and the consequences of these proofs on our lives might become non-trivial.''\end{quote}\pagebreak[3]
+
+\par\smallskip\noindent{\sffamily\bfseries\color{deep}2. Abhishek Saha}\par\nopagebreak
+
+That same day, Abhishek Saha described trying to read OpenAI's paper on the extended Riemann hypothesis during a flight~\cite{saha}. He could identify a point of departure and a task the argument shared with another approach to the problem. It was the route OpenAI took from there that surprised him. He called what he encountered a ``rather alien mathematical theory.'' Both approaches in his comparison involved AI. The interesting question for me was why he could place Alpöge's proposed proof with Claude in a familiar mathematical tradition so much more readily than OpenAI's.
+
+This is the point where I started developing some idea of why ATG felt particularly "alien". My mathematical layman explanation is that it seemed to me that people were having difficulty with ATG because it introduced a lot of machinery depending on previously not well-known connections between certain areas of mathematics, such that it felt "new". To be more specific, my hypothesis is that ATG was developed by AI and therefore there was no widespread social knowledge about the theories that led into its creation, such that any mathematician looking to understand it will have to encounter the complexity of these new connections all at once, without having had the chance of developing the understanding over time.
+
+
+\paragraph{On the provisional character of this ethnographic account.}
+
+I offer this preprint as a preliminary ethnographic account of my participation in the reconstruction. I wanted to write it while I could still compare what I remembered of those few days with what I had actually typed.
+
+My material for 20--23 December consists of instructions I gave, model-written work notes, saved versions of the code, the computer's responses and successive descriptions of what had been achieved. I use my account for the motive, check reported actions against files where possible and treat retrospective notes as fallible. A model writing in the first person about a computation cannot report what I felt.
+
+I can describe what I did when I found myself unable to follow an explanation of ATG. I have yet to follow any of its readers long enough to learn how something they once described as alien might become familiar to them. A fuller theoretical analysis, drawing on the anthropology of mathematics, science and technology studies and the anthropology of AI, remains to be written.
+
+I had planned to interview all six once the formalization was complete. Meanwhile, the autoformalization and the comparison with ATG had proceeded before the first recorded encounter with Bryant and Tupper's preprint. Our starting point was Tupper's suggestion in issue \#99~\cite{discussion}. By 23 December, only the seven problems we had found hardest remained.
+
+When I asked what we could honestly finish and publish, Codex found Bryant and Tupper's \emph{Euclidean Tensor Geometry and Diversity Theory}~\cite{euclidean-diversity}. What I had been ``playing around'' with was an active research project for its authors. Had I started a day or two earlier, I might have published a vibe-mathed paper without ever speaking to them.
+
+Codex had already read §7 when it proposed testing a possible answer to one of their questions. I wrote ``pause''. I froze the reconstruction to document the results we had obtained before Codex found their preprint. All seven gaps were still open.
+
+I could compare the results on our list with the statements Lean checked. I could not judge for myself whether the corresponding statements meant the same thing.
+
+I will authorize Codex to examine Bryant and Tupper's preprint for results we can use in the reconstruction. I will then publish a follow-up paper reporting the results of that next stage. Once again, I claim no mathematical priority whatsoever.

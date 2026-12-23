@@ -1,0 +1,74 @@
+\section{From distances to a list of signed restrictions}
+\label{sec:templates}
+
+We now use the comparison theorem in the other direction. Suppose
+a finite list of wire patterns has been proposed as a substitute for a
+demand. A point of the modular spectrum may give the best price to
+a different pattern from the one preferred by another point. There
+is no reason to choose a common winner.
+
+\begin{theorem}[Uniform templates, after {\cite[Lemma 5.10]{atg}}]
+Fix at least two sites and products \(X,Y_1,\ldots,Y_t\) of
+binary wires. Assume that for every modular point the sum of the
+lengths in \(X\) is bounded by the largest such sum in the list
+of \(Y_j\). There is an integer \(M\) such that, for all
+\(0<\delta\leq1\) and nonnegative integers \(l,h\), all sufficiently
+large \(m\) admit an identity
+\[
+                X^m=Z+G+L .
+\]
+Here \(Z\) is a sum of at most \(2^{\delta m}\) restrictions of
+products of at most \(m\) listed patterns. The local matrices have
+entries in \(\{0,1,-1\}\) and each summand has a scalar \(2^e\),
+\(-(l+M)m\leq e<hm\).
+Entrywise \(G\in2^{hm}\mathbb Z\) and \(|L|\leq 2^{-lm}\).
+Each correction is a sum of at most \(2^{Mm}\) signed simple tensors
+with scalar exponents in \([hm,(h+M)m]\) for \(G\) and
+\([-(l+M)m,-lm]\) for \(L\).
+\end{theorem}
+
+\begin{proof}
+Let \(D_V\) be the number of coordinates of an array \(V\).
+Choose \(2^A>D_X+\sum_jD_{Y_j}\) and put \(M=A+3\).
+This choice precedes both precision parameters.
+
+The exponential of the distance sum is the spectral value of a
+wire product. At every point, for every block length \(b\),
+the value of \(X^b\) is at most that of \(\bigoplus_j Y_j^b\).
+Apply modular comparison with selector rate one. Choose \(b\)
+large enough that \(2t\leq 2^{\delta b/2}\).
+Write \(m=bu+r\), \(0\leq r<b\), and set \(c=l+h+1\).
+Take precision rate \(2b(c+1)\) at power \(u\). It gives at least
+\(cm\) bits on both sides. Tensor with \(X^r\), whose entries are
+zero or one. Expand the remainder in the coordinate basis and the
+direct sum into words. Each resulting term uses \(bu\) alternatives.
+
+The height bound is \(Hu\) for a fixed \(H\), which can depend on
+the requested rates. Replace each local matrix by its signed binary
+expansion. A digit plane is one matrix, with the digit taken at the
+same place in every entry. There are at most \(2Hu+1\) planes per
+site. With \(p\) sites the resulting count is at most
+\[
+ 2^u t^u D_X^r(2Hu+1)^p\leq 2^{\delta m}
+\]
+eventually. Before scaling, each integer term has magnitude at most
+\(2^{Am}\) at each coordinate, by counting the supply coordinates.
+Move all places at least \(hm\) into \(G\). Move places below
+\(-(l+M)m\) into \(L\). The old small error and this last tail
+together have magnitude bounded by
+\[
+ 2^{-(l+1)m}+2^{(\delta+A-l-M)m}\leq 2^{-lm}.
+\]
+The high grid is preserved. Subtraction in the identity puts \(L\)
+on the grid of step \(2^{-(l+M)m}\). Also
+\(|G|\leq 2+2^{(h+A+\delta)m}\leq2^{(h+M)m}\) for \(m\geq1\).
+Expand the two corrections anew, one coordinate at a time. Each
+uses at most \(D_X^m(Mm+1)\leq2^{Mm}\) terms eventually. The
+second expansion removes the dependence on \(H\) from the correction
+count.
+\end{proof}
+
+This argument also applies to signed arrays, with dominance of
+spectral values as hypothesis. The formalization separates this
+general statement from the translation of a wire to the distance
+of its two endpoints.

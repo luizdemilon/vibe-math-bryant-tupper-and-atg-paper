@@ -1,0 +1,810 @@
+\section{Testing dimension on the vertices of a cross-polytope}
+\label{app:axes}
+
+The cube construction of Section~\ref{sec:cube} tests \(2^d\)
+sites. There is a second way to pose the existence question in
+\cite[Theorem~5.8]{atg}. It needs only the \(2d\) signed coordinate
+vectors. We describe this variant separately because the change of
+test also changes the arithmetic comparison one has to rule out.
+
+\subsection{Recovering every direction from the coordinate axes}
+
+\begin{proposition}\label{prop:axes}
+Let \(d\geq 2\). Suppose a space carrying a modular system has
+marked points \(x_i^+,x_i^-\) for \(1\leq i\leq d\).
+Write \(a_i\) for the distance between the two marks on axis \(i\).
+If marks on different axes are at distance at most \(\sqrt{2}\)
+and \(\sum_i a_i\geq 2d\), a modular \(d\)-flat exists.
+\end{proposition}
+\begin{proof}
+Pass to the price-preserving extension with squared distance
+comparison \eqref{eq:cube-cn}. The quadrilateral inequality gives
+\(a_i^2+a_j^2\leq8\) for \(i\ne j\). Summing over unordered pairs
+gives \(\sum_i a_i^2\leq4d\), so
+\(\sum_i(a_i-2)^2\leq0\). Thus every \(a_i=2\).
+
+The map \(\pm e_i\mapsto x_i^\pm\) is now short, meaning
+\(1\)-Lipschitz. We need a short map \(p\) on the whole Euclidean
+space, retaining these distances. For each finite set of additional
+points, finite Kirszbraun extension supplies a short extension.
+Take an ultrafilter on the finite sets containing every tail of the
+inclusion order. Outside each finite domain use one fixed marked
+image. The distance from that image to the value at any fixed
+argument is bounded by the Euclidean distance to the corresponding
+mark. Consequently the metric ultralimit gives \(p\), short on
+every pair, into a space still carrying a modular system. We may
+again take the price-preserving extension to use segments.
+
+Say that \(x\) is preserved if the images of \(x,-x\) have
+distance \(2\|x\|\). For preserved \(x,y\), apply the quadrilateral
+inequality to the images of \(x,y,-x,-y\), in that order. By the
+parallelogram identity the squared diagonals already exhaust the
+Euclidean sum of the squared sides. Shortness therefore forces
+equality on every side. In particular
+\[
+              d(p(x),p(y))=\|x-y\|.
+\]
+Along any segment whose endpoints retain their distance, shortness
+forces the image of each intermediate point to divide the image
+segment in the same ratio. This proves preservation after shrinking
+a preserved vector towards zero.
+
+Suppose next that \(\|x\|=\|y\|\). The four images have the side
+and diagonal lengths of a rectangle. The opposite-side formula in
+Section~\ref{sec:cube}, with parameters \(t,1-t\), gives
+\[
+ d\bigl(p((1-t)x+ty),p(-((1-t)x+ty))\bigr)^2
+  =(1-2t)^2\|x-y\|^2+\|x+y\|^2
+  =4\|(1-t)x+ty\|^2 .
+\]
+Here \(x,y\) are both preserved. For two nonzero vectors with
+some positive preserved multiples, shrink those multiples to
+\(ux,vy\) of equal norm. Taking \(t=u/(u+v)\) preserves
+\(uv(x+y)/(u+v)\). Thus vectors with some positive preserved
+multiple form a linear subspace, since negation exchanges the two
+ends. It contains the basis.
+
+Finally use the maps \(x\mapsto p(x/n)\) with all prices scaled
+by \(n\). For each fixed pair \(x,y\) both \(x/n,y/n\) are preserved
+once \(n\) is sufficiently large. Their rescaled distance is then
+exactly \(\|x-y\|\). The scaled limit of these modular systems gives
+the desired flat.
+\end{proof}
+
+\subsection{Which arithmetic comparison would have to fail?}
+
+Let \(D\) be the product of one binary wire on each antipodal pair
+and \(W_e\) the wire on a single pair of marks from different axes.
+A modular \(d\)-flat exists if and only if for all positive integers
+\(q,r\) with \(r^2<2d^2q^2\) there is an integer \(t\geq1\) with
+\[
+      D^{\otimes qt}\ \not\preceq_{\mathrm M}\
+                  \bigoplus_e W_e^{\otimes rt}.
+\]
+Indeed the signed coordinate vectors in a flat give prices \(2d\)
+and \(\sqrt{2}\) for \(D\) and each \(W_e\), respectively.
+Conversely, at a normalized modular point let \(L\) be the sum of
+the antipodal lengths and \(B\) the largest distance across axes.
+The graph of cross-axis edges is connected, so \(B=0\) would
+collapse all the sites, contrary to normalization. Rescale by
+\(\sqrt{2}/B\). If the flat is absent, Proposition~\ref{prop:axes}
+gives \(L/B<d\sqrt{2}\). Continuity and compactness give a single
+rational \(r/q\) between the maximum and \(d\sqrt{2}\). At each
+point one summand on the right has price at least that on the
+left. The modular comparison theorem of Section~\ref{sec:modular}
+then gives the comparison for every \(t\).
+
+\subsection{Matching the number of incident wires at each mark}
+
+The preceding alternatives can concentrate all their wires on one
+edge. Instead, on each pair of axes choose one of the two matchings
+across them and use \(r\) copies of both edges. Each mark is now
+incident to \(r(d-1)\) wires. To analyze these choices, write the
+two antipodal lengths on a pair of axes as \(x=ab\) and \(y=cd\),
+using juxtaposition for distance. Put
+\[
+ p=ac,\quad q'=bd,\quad u=ad,\quad v=bc,\qquad
+ B_{ij}=\max(p+q',u+v).
+\]
+We claim \(x+y\leq\sqrt{2}\,B_{ij}\), with equality only for
+\(x=y\) and \(p=q'=u=v=x/\sqrt{2}\).
+
+For \(p+q'>0\) put \(s=p/(p+q')\). Applying
+\eqref{eq:cube-cn} successively to the two segments gives
+\[
+ d([a,b]_s,[c,d]_s)^2
+ \leq s(1-s)\bigl(2pq'+u^2+v^2-x^2-y^2\bigr).
+\]
+Here \((1-s)p=sq'\) combines the terms in \(p^2,{q'}^2\).
+Hence \(x^2+y^2\leq 2pq'+u^2+v^2\), also when \(p q'=0\)
+by identification of coincident endpoints. Interchange \(c,d\)
+and add the two bounds to get
+\[
+ (x+y)^2\leq2(x^2+y^2)\leq(p+q')^2+(u+v)^2\leq2B_{ij}^2 .
+\]
+Equality forces \(x=y\) and \(p+q'=u+v=B_{ij}\). If the common
+sum vanishes all lengths vanish. Otherwise both segment comparisons
+give coincidences, the second with \(t=u/B_{ij}\) and the second
+segment reversed. Measuring the distance between the two coincidence
+points along each segment yields
+\(\lvert s-t\rvert=\lvert s-(1-t)\rvert\).
+Thus \(s=1/2\) or \(t=1/2\). Equality in both bounds for \(x^2+y^2\)
+also gives \((p-q')^2=(u-v)^2\), so both parameters equal \(1/2\).
+
+Summing gives \((d-1)L\leq\sqrt{2}\sum_{i<j}B_{ij}\). Equality
+would give a common positive antipodal length and, after scaling,
+the hypothesis of Proposition~\ref{prop:axes}. As above, if the flat
+is missing, compactness gives positive integers \(q,r\) with
+\(r^2<2q^2\) and
+\begin{equation}\label{eq:axes-balanced}
+       q(d-1)L\leq r\sum_{i<j} B_{ij}
+\end{equation}
+at every modular point. The maximizing matching may vary with
+the pair and with the point.
+
+\paragraph{The first missing dimension.}
+If a \((d-1)\)-flat is available, repeat one of its coordinate
+axes to make \(d\) pairs of marks. Now \(L=2d\), and all the
+\(B_{ij}\) equal \(2\sqrt{2}\) except for the repeated pair,
+which gives \(4\). With \(N=d(d-1)\), \eqref{eq:axes-balanced}
+requires
+\[
+ (2q-\sqrt{2}r)N\leq(4-2\sqrt{2})r<\tfrac53 q.
+\]
+The strict inequality uses \(r<\sqrt{2}q\) and
+\(\sqrt{2}<17/12\). Since \(2q^2-r^2\geq1\), multiplication by
+\(2q+\sqrt{2}r<4q\) gives \(3N<10q^2\).
+This restricts the multiplicities, leaving arbitrarily large
+ones to consider.
+
+\paragraph{Why a single cut is insufficient in dimension three.}
+There are four cuts, up to reversal, that separate both marks of
+every axis. Each sees all \(6q\) demand wires. In an expansion of
+the kind in Appendix~\ref{sec:templates}, a term chooses a sequence
+of at most \(m\) matchings of the six marks, one matching on each
+pair of axes per letter. Its load on a cut is the total number of
+wires crossing it, counting multiplicities. Fixing the indices on
+these wires separates the two sides. Thus load \(b\) bounds the
+matrix rank of this term across the cut by \(2^b\).
+
+For any sufficiently small fixed positive selector rate \(\delta<1\)
+and fixed precision rates at least \(6q+2\), each cut must have a term
+with load greater than \((6q-1)m\) for all sufficiently large \(m\).
+Otherwise the sum has rank at most \(2^{(6q-1+\delta)m}\) on the
+identity submatrix of order \(2^{6qm}\). The determinant estimate
+in Section~\ref{sec:modular} rules this out. The signed tables and
+the upper exponent bound give an entry bound exponential in \(m\),
+as required there. The argument allows both errors simultaneously.
+
+Two distinct cuts agree on which matching crosses for just one pair
+of axes. On each of the other two pairs only one cut can charge
+the matching. Their combined load is therefore at most \(8rm\).
+Since \(2r<3q\) and \(q,r\) are integers, the same term cannot
+witness the required strict bound for both cuts. At least four
+distinct terms are necessary. The allowed selector count grows
+as \(2^{\delta m}\), so this separation alone gives no contradiction.
+
+\subsection{The exact limitation of planar tests}
+\label{sec:planar-limit}
+
+Could the known modular plane settle the comparison on six marks
+by varying their positions? There is a sharp obstruction to this
+strategy. For \(d=3\), inequality~\eqref{eq:axes-balanced} holds
+for every placement in the Euclidean plane exactly when
+\(5q\leq4r\).
+
+To prove necessity take two copies of the diameter from
+\((-3,0)\) to \((3,0)\) and the diameter from \((0,-4)\) to
+\((0,4)\). The total antipodal length is \(20\) and the three
+maximal transverse sums are \(12,10,10\). Thus \(40q\leq32r\).
+Every nonconstant placement in the modular plane gives, after
+normalization, the same comparison of the corresponding wire
+prices. The constant placement has zero costs.
+
+For sufficiency write \(a_i u_i\) for the difference of the two
+points on axis \(i\), with \(a_i\geq0\) and \(u_i\) unit, taking
+any direction for a zero difference. Put
+\(c_{ij}=|\langle u_i,u_j\rangle|\). The Gram determinant of the
+three unit vectors vanishes, so
+\[
+ 1\leq \sum_{i<j}c_{ij}^2+2c_{12}c_{13}c_{23}
+ \leq \biggl(\sum_{i<j}c_{ij}\biggr)^2 .
+\]
+The triangle inequality bounds \(B_{ij}\) below by the larger of
+\(\|a_i u_i\pm a_j u_j\|\). By concavity of the square root this gives
+\[
+ B_{ij}\geq b_{ij}+c_{ij}(a_i+a_j-b_{ij}),\qquad
+ b_{ij}=\sqrt{a_i^2+a_j^2}.
+\]
+The sum of the three correction terms is at least the smallest
+of the three nonnegative differences \(a_i+a_j-b_{ij}\). Relabel
+so that this is the difference for \(1,2\). Then
+\[
+ \sum_{i<j} B_{ij}\geq a_1+a_2+b_{13}+b_{23}
+ \geq a_1+a_2+\frac{3a_1+4a_3}{5}
+              +\frac{3a_2+4a_3}{5}=\frac85 L,
+\]
+by Cauchy--Schwarz. This proves the assertion. In particular the
+integer comparison associated with a missing three-dimensional
+flat must have \(5/4\leq r/q<\sqrt{2}\).
+
+\paragraph{Allowing a common choice for many tests.}
+Let \(X\) be the demand matching with its repetitions and let
+\(Y_j\), \(j\in J\), be the competing collections of wires.
+Write \(C_Z(v)\) for the sum of lengths of the wires of \(Z\)
+at the planar positions \(v_i\). For unit vectors \(x_i\) opposite
+on each demand wire define
+\[
+             P_x(v)=\sum_{ab\in X}\langle x_a,v_a-v_b\rangle.
+\]
+Here orientation of the demand wires is immaterial.
+One might require a list of at most \(2^{\delta m}\) words of
+length at most \(m\) in \(J\), fixed before choosing \(x\).
+For each \(x\), a single word \(w\) on the list must then satisfy
+\[
+    m(P_x(v)-\epsilon)<\sum_{j\text{ in } w} C_{Y_j}(v)
+       \qquad\text{for every }v\text{ with }\|v_i\|\leq1,
+\]
+with letters counted with multiplicity. We require this for all
+positive \(\delta,\epsilon\) and all sufficiently large \(m\).
+Even this test has the same threshold.
+
+Indeed \(P_x(v)\leq C_X(v)\). Given \(v\), equality is attainable
+by choosing the unit vector on each demand pair in the direction
+of its difference. Thus the word test implies
+\(C_X(v)\leq\max_j C_{Y_j}(v)\) by letting \(\epsilon\) decrease
+to zero and using homogeneity. Conversely suppose this last
+inequality holds and fix \(x\). The upper closure, in coordinate
+order, of the vectors
+\((C_{Y_j}(v)-P_x(v))_{j\in J}\) is convex by convexity of the
+coordinate functions. It misses the open negative orthant.
+Separation gives a nonzero linear functional with nonnegative
+coefficients, since increasing any coordinate preserves membership
+in the upper closure. Both sets have zero in their closures.
+Normalize the coefficients to sum to one, obtaining
+\(P_x(v)\leq\sum_j p_j C_{Y_j}(v)\) simultaneously for all \(v\).
+Use \(\lfloor m p_j\rfloor\) copies of letter \(j\).
+Rounding loses at most \(2\sum_j |Y_j|\) on the unit balls.
+The list of all count vectors of total at most \(m\) has size
+at most \((m+1)^{|J|}\), within the selector bound for large \(m\).
+These words certify only inequalities between lengths. Constructing
+signed tables that realize the same tensor at every entry imposes
+further constraints.
+
+\subsection{A different comparison from finite distortion}
+\label{sec:finite-distortion}
+
+One can also trade the small number of marks for a fixed ratio of
+multiplicities. The key is that a uniform bound on distortion over
+all finite configurations would suffice to produce an exact flat.
+
+\begin{proposition}\label{prop:distortion}
+Let \(E\) be a finite-dimensional real inner product space and
+\(K>2\) an integer. On each finite \(A\subset E\) with at least two
+points, take all ordered pairs \(e\) of distinct points. Put
+\[
+  d_e=\|e_1-e_2\|,\qquad
+  M=1+\sum_e d_e,\qquad w_e=\lceil M/d_e\rceil .
+\]
+Write \(B_e\) for a product of \(w_e\) parallel binary wires on \(e\).
+Form the products
+\[
+ X=\bigotimes_e B_e^{\otimes K},\qquad
+ Y_{ef}=B_f\otimes\bigotimes_{j\ne e}B_j^{\otimes K}.
+\]
+Then \(E\) carries a modular system if and only if for every such
+\(A\) there exists a positive integer \(n\) such that
+\[
+       X^{\otimes n}\not\preceq_{\mathrm M}
+           \bigoplus_{e,f} Y_{ef}^{\otimes n}.
+\]
+\end{proposition}
+\begin{proof}
+For a fixed set, the condition on powers is equivalent to the
+existence of one normalized modular point at which \(X\) costs more
+than every \(Y_{ef}\). Indeed, if each point has some dominating
+alternative, the modular comparison theorem applies at every power.
+For the converse, let \(u\) be the multiplicative evaluation of \(X\)
+and \(v<u\) the largest evaluation of an alternative at the chosen
+point. If \(J\) counts alternatives, then \(Jv^n<u^n\) for large
+\(n\). This same point rules out the comparison.
+
+For a point with distance table \(\rho\), the required strict
+inequalities are precisely \(Kw_e\rho_e>w_f\rho_f\) for all \(e,f\).
+Here we subtract the common real prices. We need no cancellation
+law for the tensor preorder. In a flat these inequalities follow
+from \(M\leq w_e d_e\leq 2M\) and normalization by a common positive
+factor. Conversely let \(P=\max_e w_e\rho_e>0\).
+Rescale by \(2KM/P\). The resulting realizable table satisfies
+\[
+                     d_e\leq (2KM/P)\rho_e\leq 2K d_e .
+\]
+
+It remains to explain why the distortion \(2K\) can be removed.
+Call a distance table on all of \(E\) admissible if it lies between
+the two indicated bounds pointwise and every finite restriction is
+realizable. Take a limit over the finite subsets, using their given
+tables and the original distances outside each subset. The tails
+of the inclusion order ensure that every fixed finite set eventually
+lies in the domain. Closedness of finite realizability under limits
+therefore gives an admissible table. The set of such tables is compact
+in the product of the closed bounded coordinate intervals.
+
+A direction \(v\) is straight for a table \(D\) if
+\[
+          D(x,x+tv)=|t|D(0,v)\quad(x\in E,\ t\in\mathbb R).
+\]
+Suppose a finite set of directions has already been made straight.
+These equalities define a closed subfamily, preserved by replacing
+\(D(x,y)\) with \(D(z+rx,z+ry)/r\) for any \(z\) and \(r>0\).
+For one more direction \(v\), maximize \(D(0,v)\) in this family
+and denote the maximum by \(s\). Translation and scaling give
+\(D(x,x+tv)\leq |t|s\) throughout the family. In a maximizing
+table the whole segment from \(0\) to \(v\) must attain this bound
+by the triangle inequality. The tables \(nD(x/n,y/n)\) therefore
+have a limit along an ultrafilter in which \(D(0,tv)=ts\) for all
+\(t\geq0\), reusing \(D\) for this limit.
+
+For each \(x\) the function \(D(0,x+tv)-ts\) is nonincreasing in
+\(t\) and bounded below for \(t\geq0\) by \(-2K\|x\|\).
+Thus, for fixed \(u>0\), its change between \(t\) and \(t+u\)
+tends to zero. By the reverse triangle inequality,
+\(D(x+tv,x+(t+u)v)\) tends to \(us\). Taking a common limit of
+the translates makes \(v\) straight at every base point. Negative
+parameters follow by symmetry. Compactness now supplies a table
+straight in every direction.
+
+Consequently \(D(x,y)=N(x-y)\) for a norm \(N\). The quadrilateral
+inequality on each finite realization yields
+\[
+        N(x+y)^2+N(x-y)^2\leq2N(x)^2+2N(y)^2
+\]
+by using the parallelogram with vertices \(0,x,x+y,y\).
+Substituting \(x+y,x-y\) gives the reverse inequality. Hence \(N\)
+is an inner product norm. This last change of norm matters. We use
+a linear isometry between two real inner product spaces of the same
+finite dimension. Pulling back along that isometry and taking the
+limit of the finite realizations gives a modular system for the
+original norm on \(E\).
+\end{proof}
+
+The proposition allows \(K=3\) in every dimension. The unresolved
+part is to exclude the indicated comparison for every configuration.
+A missing dimension could give a different finite set for each
+choice of \(K\).
+
+\subsection{A single comparison in each dimension}
+\label{sec:corner-comparison}
+
+Which tensors should one try to separate? In the preceding tests
+the required multiplicities or even the configuration could depend
+on a hypothetical missing dimension through an unknown gap. We now
+give the two tensors explicitly as functions of \(d\). The extra
+sites in this construction have no incident demand wires. Their
+cost in the normalizing diagonal is controlled by the convex-hull
+law.
+
+We first explain how a strict separation can replace exact distance
+equalities. Let \(X\) carry a modular system. Consider a Lipschitz
+map \(f:\mathbb R^d\to X\) and a map \(g:\mathbb R^d\to\mathbb R^d\)
+satisfying
+\[
+        \|g(x)-g(y)\|_\infty\leq C\,d_X(f(x),f(y)).
+\]
+Suppose that on opposite faces \(x_i=\pm r_i\) of a box about
+zero, \(\pm g_i(x)\geq m_i\), where \(r_i,m_i>0\).
+Then a modular \(d\)-flat exists.
+
+Indeed, for \(|y_i|<m_i\), apply Brouwer's theorem to
+\(x\mapsto x+y-g(x)\) clipped coordinatewise to the box. A fixed
+point cannot be on a face, since the corresponding coordinate
+would move inward. Thus \(g(x)=y\). The image of \(g\) has positive
+\(d\)-dimensional measure. By Rademacher's theorem \(g\) is
+differentiable almost everywhere, and its Lipschitz bound sends
+the exceptional set to a null set. The change of variables
+inequality bounds the measure of the image of the differentiability
+set by the integral there of the absolute Jacobian. Hence at some
+point \(z\) the derivative \(A\) is nonsingular.
+
+Take a common limit of the tables
+\[
+    n\,d_X\bigl(f(z+x/n),f(z+y/n)\bigr).
+\]
+The upper Lipschitz bound gives compact coordinate intervals.
+Differentiability gives the lower bound
+\(\|A(x-y)\|_\infty/C\) for the limit, and every finite restriction
+remains realizable. The straightening argument of
+Proposition~\ref{prop:distortion} now applies. We only used the
+derivative at \(z\), so no local inverse theorem for \(g\) is needed.
+
+\begin{proposition}\label{prop:corner-comparison}
+For \(d\geq1\) take poles \(p_i^+,p_i^-\) and one further site
+\(c_s\) for each \(s\in\{+,-\}^d\). Write \(D\) for the product
+of one binary wire on each antipodal pair. For each
+\(v=(i,s,t)\) with \(s_i=+\) and \(t_i=-\), form \(Y_v\) by
+replacing only wire \(i\) by the two wires
+\(p_i^+c_s\) and \(p_i^-c_t\). With \(b=6d^3\), a modular
+\(d\)-flat exists if and only if
+\[
+       D^{\otimes b}\ \not\preceq_{\mathrm M}\
+                      \bigoplus_v Y_v^{\otimes b}.
+\]
+\end{proposition}
+\begin{proof}
+Suppose that at a modular point every replacement strictly lowers
+the sum of wire lengths. Realize the distances and pass to the
+geodesic extension. Around each \(p_i^\pm\) take the closed ball
+of radius
+\[
+ R_i^\pm=\max_{s_i=\pm}d_X(p_i^\pm,c_s).
+\]
+The two maximizing corners may be chosen independently. Thus
+\(R_i^++R_i^-<d_X(p_i^+,p_i^-)\). Each sign choice gives a point
+in all its prescribed balls.
+
+Interpolate the corners along geodesics, one coordinate of
+\([-1,1]^d\) at a time, using parameter \((1+x_i)/2\). Convexity
+of the balls keeps each face in its prescribed ball. This gives a
+Lipschitz map \(f\). Indeed simultaneous interpolation of two pairs
+of endpoints bounds the distance by the corresponding convex
+combination of endpoint distances. Varying the parameter alone
+costs at most the corner diameter times the parameter change.
+Induction gives the claim, and clipping extends \(f\) to all of
+\(\mathbb R^d\). Set
+\[
+ m_i=\tfrac12\bigl(d_X(p_i^+,p_i^-)-R_i^+-R_i^-\bigr),\qquad
+ g_i(x)=d_X(f(x),p_i^-)-R_i^--m_i.
+\]
+The face inequalities follow by the triangle inequality. The
+preceding argument gives a flat. Consequently, if the flat is
+absent, at every modular point some \(Y_v\) has value at least
+that of \(D\). This proves the comparison by the modular spectral
+criterion, for every positive exponent.
+
+Conversely, in a flat take \(p_i^\pm=\pm d e_i\) and
+\(c_s=\sum_i s_i e_i\), identifying signs with \(\pm1\).
+An incident pole and corner are at distance
+\(\sqrt{d^2-d}\leq d-\tfrac12\). Each replacement saves at least
+one unit of length. Every corner is the barycentre of its \(d\)
+incident poles. The diversity of the complete set therefore equals
+that of the poles, which is at most \(2d^2\) by the star through
+the origin. After normalization the log price gap is at least
+\(1/(2d^2)\). Raising to power \(b\) gives a value ratio of at
+least \(2^{3d}\) against every summand. There are
+\(d\,2^{2d-2}<2^{3d}\) summands, so their sum is strictly smaller
+than the demand value.
+\end{proof}
+
+\subsection{One comparison on the signed coordinate vectors}
+\label{sec:single-edge}
+
+The corner sites can also be removed in every dimension above the
+plane. We first give a tolerance for the antipodal sum in
+Proposition~\ref{prop:axes}. This allows us to choose both wire
+multiplicities before we see a modular point.
+
+\begin{lemma}\label{lem:axis-tolerance}
+Let \(d\geq3\) and \(s=1/(2d)\). In the setting of
+Proposition~\ref{prop:axes}, keep the bound \(\sqrt2\) across
+different axes. If \(\sum_i a_i>2d-s\), a modular \(d\)-flat exists.
+\end{lemma}
+\begin{proof}
+The quadrilateral inequality gives \(a_i+a_j\leq4\) for distinct
+axes, by \(a_i^2+a_j^2\leq8\). On deleting any one axis we still
+have at least two. Averaging that inequality on the remaining
+pairs gives \(\sum_{j\ne i}a_j\leq2(d-1)\), so \(a_i>2-s\).
+Summing instead over the pairs containing \(i\) gives
+\[
+ (d-2)a_i+\sum_j a_j\leq4(d-1).
+\]
+It follows that \(a_i<2+s/(d-2)\leq2+s\).
+
+Set \(L=1+s/2\). The map taking \(\pm L e_i\) to the two marks on
+axis \(i\) is short. Extend it to a short map on Euclidean space
+in a price-preserving extension, as in Proposition~\ref{prop:axes}.
+On the box \([-L/d,L/d]^d\) each point of the face \(x_i=L/d\)
+lies within \(L\sqrt{1-1/d}\) of \(L e_i\). The same estimate
+holds on the opposite face with the opposite pole. The two image
+balls are disjoint, since
+\[
+  2L\sqrt{1-1/d}<2-s<a_i .
+\]
+Indeed the difference of the squares of \(2-s\) and
+\((2+s)\sqrt{1-2s}\) is \(8s^2+2s^3\).
+Half the difference of distances to the negative and positive
+marks gives the separating coordinate on these faces. The
+box argument of Section~\ref{sec:corner-comparison} applies.
+\end{proof}
+
+\begin{proposition}\label{prop:single-edge}
+Let \(D\) be the product of the \(d\) antipodal wires.
+Index the transverse wires \(W_e\) by ordered pairs of marks
+on different axes, counting both orientations. For \(d\geq3\) set
+\[
+ q=16d^3,\qquad r=\left\lfloor\frac{2dq-6d^2}{\sqrt2}\right\rfloor .
+\]
+A modular \(d\)-flat exists if and only if
+\[
+   D^{\otimes q}\ \not\preceq_{\mathrm M}\
+             \bigoplus_e W_e^{\otimes r}.
+\]
+\end{proposition}
+\begin{proof}
+Suppose first that the flat is missing. Rescale a normalized
+modular point so that the largest transverse length is \(\sqrt2\).
+As before, connectivity makes this rescaling possible.
+Lemma~\ref{lem:axis-tolerance} bounds the antipodal sum by
+\(2d-1/(2d)\). Rounding costs less than \(\sqrt2\), whereas
+\(q/(2d)=8d^2\), so
+\[
+ q\bigl(2d-1/(2d)\bigr)\leq r\sqrt2\leq 2dq-6d^2 .
+\]
+At least one summand therefore pays for the demand at every
+modular point. Spectral comparison gives the asserted preorder
+relation in this case.
+
+Conversely, use the signed unit vectors of a modular flat.
+The star through zero bounds the normalizing diversity by \(2d\).
+The unnormalized gap against each summand is at least \(6d^2\),
+so the normalized gap is at least \(3d\) bits.
+There are \(4d(d-1)<2^{3d}\) ordered transverse edges.
+Adding all their spectral values still gives less than the
+spectral value of the demand.
+\end{proof}
+
+For \(d=3\) this asks for noncomparison with \(432\) copies of
+each antipodal wire on the left and \(24\) summands of \(1794\)
+parallel wires each on the right. The comparison is still open
+in this reconstruction. The use of fixed multiplicities removes a
+choice of scale, while leaving the asymptotic quantifiers in
+\(\preceq_{\mathrm M}\) intact. The Lean statement is
+\texttt{ATG.Modular.Single.exact\_test}.
+
+\paragraph{The exact signed restriction problem.}
+The quantifiers in this last statement can be expressed using
+only two positive integers \(n,m\). Write \(X=D^{\otimes q}\),
+\(Y_e=W_e^{\otimes r}\), and \(U=\bigoplus_e Y_e\).
+In a trial at \(n,m\), take a list of \(p\) terms with \(p^n\leq2^m\).
+Each term restricts a word of at most \(m\) letters \(Y_e\) using
+local matrices with entries in \(\{0,\pm1\}\), and is multiplied
+by \(2^a\) for an integer \(|a|\leq 2nm\). An empty word is allowed.
+The trial succeeds if the resulting sum \(Z\) satisfies, entrywise,
+\[
+       X^{\otimes m}-Z\ \in\ 2^{nm}\mathbb Z+[-2^{-nm},2^{-nm}].
+\]
+For fixed \(n,m\) these are finite choices. Repeated letters may
+be grouped into equally sized blocks as in Appendix~\ref{sec:templates}.
+Taking blocks of size one permits every word.
+
+\begin{proposition}\label{prop:failure-test}
+For \(d\ge3\) a modular \(d\)-flat exists if and only if for every
+sufficiently large \(n\) there are arbitrarily large \(m\) at which
+the trial fails.
+\end{proposition}
+\begin{proof}
+If the flat is missing, the pointwise bound in
+Proposition~\ref{prop:single-edge} applies. Take the overhead \(M\)
+from Appendix~\ref{sec:templates} and choose \(n\ge\max(1,M)\).
+At selector rate \(1/n\) and precision rates \(n,n\) we obtain
+successful trials for all sufficiently large \(m\), since
+\((n+M)m\le 2nm\).
+
+Conversely, suppose that for arbitrarily large \(n\), all sufficiently
+large \(m\) admit a successful trial. Given a selector rate
+\(\epsilon>0\) and required precision rate \(c\), choose such an
+\(n\ge c\) with \(1/n\le\epsilon\). Each word embeds in \(U^{\otimes m}\).
+At a used position take the summand specified by the letter. At an
+unused position fix a coordinate of coefficient one in any summand,
+for example the all-zero wire assignment. Extend each local matrix
+by zero off the resulting injection. The tensor contraction is unchanged,
+since on the image the coefficient is the product of the word
+coefficients and the unused factors are one. Put the scalar on
+one site. Both the magnitude of every matrix entry and its dyadic
+denominator are bounded by \(2^{2nm}\). A common copy index now
+adds the \(p\le 2^{\epsilon m}\) terms. The entrywise condition
+implies the required one at precision \(cm\). Hence \(X\preceq_{\mathrm M}U\),
+which excludes the flat by Proposition~\ref{prop:single-edge}.
+\end{proof}
+
+The converse uses no bounds on decompositions of either correction
+array. In fact \texttt{Template.Available.compare} permits a different
+linear height bound for every chosen \(n\). The equivalence with
+the prescribed bound is \texttt{Single.flat\_iff\_failures}. A finite
+search at a single pair of integers cannot verify the conclusion.
+
+\paragraph{How many terms must a six-site expansion use?}
+For dimension three we can decrease \(r\) to \(1725\) while keeping
+\(q=432\) in the missing-flat implication. Indeed if
+\(432\sum_i a_i\ge1725\sqrt2\), each \(a_i\) is at least
+\(1725\sqrt2/432-4>2\sqrt{2/3}\), by the bound on the other
+pair. Trim each antipode longer than two along its segment to
+length two. Convexity of distance along segments preserves the
+transverse bounds. The box argument now works with \(L=1\).
+
+\begin{proposition}\label{prop:eight-terms}
+For the menu \(q=432,\ r=1725\) in dimension three, consider the
+full decompositions of Appendix~\ref{sec:templates}. Fix the
+overhead \(M\). There is a positive selector rate \(\eta\) such
+that for all sufficiently large low-error rates \(l\), then all
+sufficiently large high-grid rates \(h\), and then all sufficiently
+large powers \(m\), a decomposition with selector rate at most
+\(\eta\) needs at least eight terms.
+\end{proposition}
+\begin{proof}
+We first justify using several planar placements on the same
+decomposition. In the notation of Section~\ref{sec:planar-limit},
+fix unit vectors \(x_i\) opposite on each demand wire. Write
+\(b_i\) for the number of demand bits at site \(i\), and put
+\(w=\sum_i b_i\). The demand placed at \(x\) has price \(w\).
+
+Fix a small gap \(g>0\). Some term must have price greater than
+\((w-2g)m\) at this placement. Indeed, choose a width bound \(W\)
+for the sites and take \(W\eta\le g\). Otherwise summing the terms
+would cost at most \((w-g)m\). The main sum lies on the grid of
+step \(2^{-(l+M)m}\) because every signed contraction is integral.
+The high correction lies on the grid of step \(2^{hm}\).
+The format bound for the latter costs at most \(Hm\), with
+\(H=W\log_2 |A|\) for the coordinate set \(A\) of the demand.
+Take \(l\ge |A|+1\) so the total absolute error is at most
+\(2^{-m}\), and then take \(hg>(l+M)H\). These are the hypotheses
+of the planar obstruction of \cite{robust} used in
+\texttt{Branch.tp\_rates}. For a finite family of placements take
+the smallest admissible selector rate. Then take the successive
+thresholds for \(l,h,m\) in that order. In particular the threshold
+for \(h\) is allowed to depend on \(l\).
+
+The same expensive term, with word \(s\), must satisfy
+\[
+ (w-2g)m < C_s(tv)+m\sum_i b_i\|x_i-tv_i\|
+ \qquad (t>0,\ \|v_i\|\le1).
+\]
+Indeed one may contract the supply at \(tv\) and move the output
+legs to \(x\). Since
+\(\|x_i-tv_i\|\le1-t\langle x_i,v_i\rangle+t^2/2\),
+we get
+\[
+          m\bigl(P_x(v)-2g/t-tw/2\bigr)<C_s(v).
+\]
+Choose \(t\) small and then \(g\) small so that the loss is at
+most two. For any cut separating all three antipodal pairs, take
+\(v\) constant on one side and its negative on the other.
+Maximizing over that unit vector gives
+\[
+       2\,\operatorname{load}_s(y)>
+           m\left(\left\|\sum_i b_i\,\sigma_y(i)x_i\right\|-2\right),
+\]
+where \(\sigma_y\) is the sign of the side. The term was chosen
+before the cut \(y\).
+
+There are four such cuts up to reversal. For each cut \(x\),
+use two placements. In the first, the three selected points
+coincide at a unit vector. In the second they are the three unit
+vectors of an equilateral triangle centered at zero. The other
+three points are their negatives. Each \(b_i=432\). In the first
+placement the norm in the display is \(2592\) on \(x\) and
+\(864\) on each other cut. In the second it is zero on \(x\)
+and \(1728\) on each other cut, since changing one or two signs
+in a zero sum gives twice a unit vector up to sign.
+Thus the load divided by \(m\) must dominate one of the following
+rows for each placement, with the distinguished cut first.
+\[
+\begin{array}{lrrrr}
+\toprule
+ & x & \multicolumn{3}{c}{\text{other cuts}}\\
+\midrule
+\text{Collinear} &1295&431&431&431\\
+\text{Equilateral} &0&863&863&863\\
+\bottomrule
+\end{array}
+\]
+Every transverse wire crosses just two cuts, so one word has
+total load at most \(3450m\). Yet for any two different placements
+the coordinatewise maximum of their two rows sums to at least
+\(3452\). For two collinear rows the sum is \(2(1295+431)\),
+for two equilateral rows it is \(4\cdot863\), and for a mixed
+pair it is at least \(1295+2\cdot863+431\). Hence no term can
+serve twice. This is \texttt{ThreeCuts.at\_least\_eight}.
+\end{proof}
+
+\paragraph{Why this does not grow into an exponential bound.}
+In fact the planar directional tests admit lists of bounded
+cardinality for this same menu. Use the balanced inequality of
+Section~\ref{sec:planar-limit} with \(q=216,r=270\). The demand
+is unchanged. The six transverse edges in the chosen network
+each cost at most the longest transverse length. Hence the demand
+costs at most \(1620\) times that length. The separation argument
+of that section now gives, for each \(x\), probabilities \(p_e\)
+with
+\[
+         P_x(v)\le1620\sum_e p_e\|v_{e_1}-v_{e_2}\|
+                   \qquad\text{for every planar }v .
+\]
+Round \(648p_e\) up to an integer \(a_e\). There are only 24
+coordinates, so \(\sum_e a_e\le648+24\le684\). Use each letter
+\(a_e\lceil m/690\rceil\) times. For \(m\ge78660\) the word fits
+in \(m\) positions since \(684(m/690+1)\le m\).
+Its cost is at least \(mP_x(v)\) for every \(v\), by
+\(648\cdot1725=690\cdot1620\). The same finite list of rounded
+vectors works at every such power. These words solve the
+directional inequalities, even without a tolerance. The missing
+constraint is a choice of signed local matrices and scalars that
+realizes the required tensor at all coordinates simultaneously.
+
+\subsection{A balanced comparison on six sites}
+
+In dimension three we can require every summand to meet all six
+sites. The following comparison uses a different set of multiplicities.
+Use the three antipodal pairs and the eight choices \(\sigma\)
+of a matching on each pair of axes from \eqref{eq:axes-balanced}.
+Write \(X\) for the product with \(58\) wires per antipodal pair
+and \(Y_\sigma\) for the product with \(41\) wires on each of the
+six edges selected by \(\sigma\).
+
+\begin{proposition}\label{prop:fixed-six}
+A modular three-flat exists if and only if
+\[
+     X^{\otimes180}\ \not\preceq_{\mathrm M}\
+                   \bigoplus_\sigma Y_\sigma^{\otimes180}.
+\]
+\end{proposition}
+\begin{proof}
+In a three-flat use the signed unit vectors. Before normalization
+the price difference is \(348-246\sqrt2>1/10\). The star through
+zero bounds the normalization by six. Multiplication by \(180\)
+therefore makes the difference strictly greater than three bits,
+which pays for all eight summands.
+
+For the converse let \(a_i\) denote the antipodal lengths in a
+realization, and \(L=(a_1+a_2+a_3)/3\). We will show that
+\[
+          58\sum_i a_i>41\sum_{i<j}B_{ij}
+          \tag{*}
+\]
+forces a three-flat. This suffices since otherwise a maximizing
+choice of the three matchings gives the comparison at each point.
+
+To see the required precision, write \(x=a_i\), \(y=a_j\),
+\(B=B_{ij}\), and \(p,q',u,v\) as above. Put
+\(E=2B^2-(x+y)^2\). The squared quadrilateral bound and Ptolemy's
+inequality give
+\[
+      (x-y)^2\leq E,\qquad (p-q')^2\leq 2E .
+\]
+For the second inequality use \(xy\leq pq'+uv\) and both
+matching bounds to get \((p-q')^2\leq2B^2-4xy=E+(x-y)^2\).
+Here Ptolemy follows directly from \eqref{eq:cube-cn}. For positive
+cross lengths take the two segment points with endpoint weights
+\((q'v,pu)\) and \((q'u,pv)\), respectively. Write \(U,V\) for
+the sums of the respective weights. Apply the squared distance
+bound first to one segment and then to the other. Nonnegativity
+of the resulting squared distance, after clearing denominators
+and cancelling \(pq'uv\), gives
+\(V^2x^2+U^2y^2\leq 2UV(pq'+uv)\).
+The left side is at least \(2UVxy\). A vanishing cross length
+identifies two endpoints and gives the inequality directly.
+
+Under \((*)\) we have \(L>0\). Each deficit
+\(\sqrt2 B_{ij}-a_i-a_j\) is nonnegative and their sum is at most
+\((174\sqrt2/41-6)L<0.0019L\). Initially \(x+y\leq3L\), so
+\(E\leq0.0019\cdot6.01L^2\). This gives
+\(|a_i-a_j|\leq0.11L\), whence
+\(0.926L\leq a_i\leq1.074L\) by averaging. Subtracting the
+third length gives \(x+y\leq2.074L\). Now
+\(E\leq0.0019\cdot4.15L^2\) and
+\(|p-q'|\leq0.126L\). Combining this with
+\(p+q'\leq B\leq 2.0759L/\sqrt2\) bounds every cross length
+by \(\sqrt2 R\), where \(R=0.565L\).
+
+The map from \(\pm R e_i\) to the six marks is thus short, since
+also \(a_i\leq 2R\). Extend it as in Proposition~\ref{prop:axes}.
+Each face of the box \([-R/3,R/3]^3\) lies within
+\(R\sqrt{2/3}\) of the corresponding pole. The resulting radii
+satisfy \(2R\sqrt{2/3}<0.926L\leq a_i\). We have the same
+strict face separation as in Proposition~\ref{prop:corner-comparison},
+so a three-flat exists.
+\end{proof}
+
+Both propositions are equivalences. The outstanding implication
+for Theorem~5.8 is the failure of the specified arithmetic
+comparison. In particular the evaluation on the signed unit vectors
+already assumes the flat whose existence is in question.

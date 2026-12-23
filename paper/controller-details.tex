@@ -1,0 +1,3047 @@
+\section{Estimates for the proposed upper construction}
+\label{app:controller}
+
+Section~\ref{sec:controller} explains why the upper construction
+would suffice. This appendix records what can be checked for its
+individual steps. We retain the parameters of that section.
+First we count the terms of a compression and bound its corrections.
+We then follow a single signed calculation through the local memory
+and routing operations. The final estimates choose budgets for
+those operations. They leave the two construction hypotheses of
+Proposition~\ref{prop:two-constructions} in force.
+
+\paragraph{Where the five partial constructions enter.}
+The numbers here are those of ATG. For \hyperref[gap:10.1]{10.1},
+Sections~\ref{sec:histories}--\ref{sec:energy-bill} count histories
+and bound corrections under a given schedule. For
+\hyperref[gap:11.1]{11.1}, Sections~\ref{sec:localcost} and
+\ref{sec:workercheck} price individual reads given the addresses
+and masks. For \hyperref[gap:13.1]{13.1}, compare a fixed history
+in Section~\ref{sec:localcost} with the cost of a common evaluator
+in Section~\ref{sec:elimtag}. For \hyperref[gap:14.1]{14.1}, the
+threshold on p.~\pageref{sec:strictthreshold} separates the cheap
+case from the remaining descent. For \hyperref[gap:9.1]{9.1},
+the allocation in Section~\ref{sec:uniform-budgets} leaves the
+physical construction of the blocks in Section~\ref{sec:controller}
+open.
+
+\subsection{Counting public histories and private assignments}
+\label{sec:histories}
+
+A controller which selects a compressed term should not have to
+include its own previous selector in the new request. Doing so would
+charge \(m\) bits against a selector already limited to \(m\) bits.
+The following calculation isolates this problem from the cost of
+evaluating the terms.
+
+Write a finite family on the input set \(Y\) as
+\[
+ Q(y)=\sum_{v\in H}2^{j_v}\sum_{b\in B_v}u_v(y,b,b),
+ \qquad u_v\in\{-1,0,1\}.
+\]
+Here \(B_v\) comprises all binary assignments to the demands of
+term \(v\). Opening the demands means allowing separate arguments
+in the last two positions. A round expands every term on these
+openings and applies the signed substitutions to the corresponding
+cells. The expansion uses the same cell widths, cutoffs and
+choices of new histories for every \(y\). This last condition is
+essential. It permits the side computation to be chosen later.
+
+\begin{lemma}\label{lem:private-count}
+Let \(Q_0,\ldots,Q_n\) be such a run, with \(|H_0|\le2^t\)
+and at most \(2^{f_i}\) children per parent in round \(i\).
+Put \(h_i=t+\sum_{r<i}f_r\). Let \(b_i\) be the largest
+number of demand bits at stage \(i\), taking zero for the empty
+family. For any finite \(L\) with \(|L|\le2^s\) and any
+\(a:X\times L\to Y\), set
+\[
+ R_i(x)=\sum_{l\in L}Q_i(a(x,l)).
+\]
+At round \(i\) a single substitution on \(R_i\) has at most
+\(2^{s+h_i+2b_i}\) openings. Its result is \(R_{i+1}\).
+There are at most \(2^{s+h_n+b_n}\) nonzero terminal paths
+at any \(x\). If \(h_n+1\le m\), the retained histories and
+the identity fit in a selector of \(m\) bits.
+\end{lemma}
+\begin{proof}
+Inductively \(|H_i|\le 2^{h_i}\). Replace each term \(v\)
+by the terms \((v,l)\) with unchanged demands and exponent and
+table \(u_v(a(x,l),\cdot,\cdot)\). The opened row count is
+\(|L|\sum_v |B_v|^2\). The cell volumes are unchanged. Embedding
+each row's cells into their disjoint union preserves its cut
+value and its retained value, so summing over \(l\) commutes with
+this substitution. This accounts even for repeated values of
+\(a(x,l)\). Closing the demands at the last stage uses only
+\(|L|\sum_v|B_v|\) paths. Grouping by the public index \(v\)
+preserves the coefficient sum and its count of surviving terms.
+The retaining window only removes public indices, and
+\(2^{h_n}+1\le 2^m\).
+\end{proof}
+
+For the first menu take all integer shifts in
+\([-V^4,V^4]\), where \(V=2^{2^\ell}\). This costs at most
+\(4\cdot2^\ell+2\) bits. The accelerator shift is bounded by
+\(V^3\) and the selector shift by \(100E\). The range is sufficient
+eventually since \(E\le T_0P\le V^2\). Take \(L\) to be the
+accepted pairs of an old selector and an accelerator descriptor
+of length \(d\), so \(s=m+1+d\) suffices. Each pair activates
+exactly its total shift in the menu. One sums over the message
+word inside the table. Extending that word by zero to the maximum
+length and requiring zero padding gives one representation per
+assignment. A free scalar factor \(2^r\) is represented by \(r\)
+additional summed bits.
+
+The numerical conditions are now explicit. The substitution
+budget at each step must accommodate \(s+h_i+2b_i\) bits, the
+individual cell loads and precision \(40E\). At most \(2^{20E}\)
+rounds then give the chain in Proposition~\ref{prop:execution}.
+Require also \(s+h_n+b_n\le9E\). The selector condition above
+only involves \(h_n\). This argument gives a common menu and
+the accounting for its use. A table in this calculation may be
+an arbitrary function of all of its arguments. Producing
+the local tables on the prescribed spatial layout and compiling
+their checks within the worker time bounds remain separate
+requirements.
+
+\subsection{Energy and the cost of the corrections}
+\label{sec:energy-bill}
+
+The number of terminal words depends on the sum of the edge
+widths. The physical construction estimates a second moment
+instead. If \(R\) has edge set \(D\) and widths \(w_i\), put
+\[
+       B(R)=|D|\sum_{i\in D}w_i^2 .
+\]
+Zero-width edges are included in the cardinality. Thus inserting
+vacant positions is not free in this estimate.
+
+\begin{lemma}\label{lem:paid-width}
+Suppose each block along a branch consists of \(n\) steps with
+successive bounds \(B'\le rB+d_i\), followed by two steps with
+bounds \(B'\le aB+e\) and \(B'\le bB+f\). Take
+\[
+  r=\frac{199/100}{2(1-1/1000)},\qquad
+  a,b>0,\qquad b a r^n\le 1/8.
+\]
+For the block numbered \(j\) from zero write its correction as
+\[
+  u_j=ba\sum_{i=0}^{n-1}r^{n-1-i}d_{j,i}+be_j+f_j .
+\]
+If the initial energy is at most \(M^2\), the sum of the final
+widths after \(N\) blocks satisfies
+\[
+  \left(\sum_i w_i^{\rm final}\right)^2
+      \le 8^{-N}M^2+\sum_{j=0}^{N-1}8^{-(N-1-j)}u_j .
+\]
+Consequently a final width bound \(M/2^N\), for \(M\ge0\), follows
+if the weighted corrections sum to at most
+\((4^{-N}-8^{-N})M^2\).
+\end{lemma}
+\begin{proof}
+Substitute the first \(n\) inequalities in order and then the
+last two. The coefficient of the entering energy is \(b a r^n\),
+and the remaining terms are precisely \(u_j\). Replace the
+coefficient by \(1/8\) using nonnegativity of the entering energy.
+Iteration gives the displayed bound on the final energy.
+Cauchy--Schwarz bounds the squared sum of widths by that energy,
+including when the edge set is empty.
+\end{proof}
+
+For fixed \(a,b\), the choice of \(n\) is possible since \(0<r<1\).
+In the companion construction the two final operations are a cut
+and the restoration of the allowed incidence pattern. The
+restoration charge includes the number of old positions times
+a sum of squared correction widths and a rounding term.
+Discarding these terms would turn a statement about the coefficient
+of the leading energy into an unjustified estimate for the entire
+output. The formal \texttt{Geometry.Blocks.width} keeps this budget
+explicit.
+
+\paragraph{The public charge of the finite schedule.}
+Let \(c\) be the copy exponent and write
+\(V=2^c(G+W)\) for the volume, with \(G,W\) the numbers of
+gates and wires. Write \(d\) for the initial descriptor length.
+In the fixed construction under cube exclusion,
+\texttt{Bundle.counted} supplies constants \(g,c_0,n\)
+before the stage, the grouping exponent \(k\) and the number
+of blocks \(N\). For \(k+c_0N\le c\) its final descriptor
+length allowance is \(d+F\), where
+\[
+ F=4\cdot 2^{c-k}(G+W)\,2g(k+g+1).
+\]
+The exponent bounding an individual final field width is
+\(k+N(n+1)g\). The number of surviving private paths is bounded
+by \(2^{d+F+W'}\), where \(W'\) is the final wire allowance.
+The reset estimates here include all occurrences of each input.
+
+For each fixed \(t\) and \(g\), eventually in \(k\), uniformly
+over \(2N\le k\le c\), one has \(2^{N+t}F\le V\).
+Indeed \(2^t\,8g(k+g+1)\le 2^{\lfloor k/2\rfloor}\)
+eventually, and \(N+\lfloor k/2\rfloor\le k\). Multiplication
+by \(2^{c-k}(G+W)\) gives the assertion, also at volume zero.
+This controls the extra public bits at the indicated scales.
+The bound on \(W'\) still requires the weighted corrections
+and the available grouping range to work together.
+
+\paragraph{A conditional halving estimate.}
+Write \(p_Q\) for the number of sites, \(T_Q=\sum_e w_e\)
+for the traffic, \(\mathcal E_Q\) for the energy and
+\(D_Q(u)=\sum_e(w_e-u)_+^2\) for the squared excess of
+a graph \(Q\). A useful bound for a subsequent computation
+\(Q\to F\) is \(p_F\le p_Q\) together with
+\[
+ \mathcal E_F\le a\mathcal E_Q+
+ Cp_Q\{p_Qm^2+u\eta(N+T_Q)+D_Q(u)\}\qquad(u\ge m).
+\]
+This is the energy part of \texttt{Geometry.Cost}.
+When composing two computations one also needs the bounds
+on traffic and on the excess at a rescaled threshold.
+
+\begin{lemma}\label{lem:pay-group}
+Let \(B=12(1+d)\), \(H=d(4B+2dB)\). Assume all parameters
+are nonnegative, \(C\ge1\), \(k,d\) are integers, \(u\ge m\),
+\(N\le\kappa U\) and
+\[
+ \mathcal E_Q\le HU^2,\qquad T_Q\le 2U,\qquad
+ p_Qu\le BU,\qquad 2^kp_Qm\le BU,\qquad
+ 2^kp_QD_Q(u)\le 2dBU^2.
+\]
+If the displayed energy and site bounds hold and
+\[
+ 16aH\le1,\quad
+ 2^k\ge\max\{1,2B,16C(B^2+2dB)\},\quad
+ 16CB\eta(\kappa+2)\le1,
+\]
+then \(\mathcal E_F\le(U/2)^2\) and \(p_Fm\le U/2\).
+\end{lemma}
+\begin{proof}
+The last site estimate follows from \(2^k\ge2B\).
+The leading term in the energy is at most \(U^2/16\).
+The two terms containing \(m^2\) and \(D_Q(u)\) together
+cost at most \(2^{-k}C(B^2+2dB)U^2\), since
+\(2^k(p_Qm)^2\le (2^kp_Qm)^2\).
+The remaining term is at most \(CB\eta(\kappa+2)U^2\).
+Their sum is at most \(3U^2/16\).
+\end{proof}
+
+For a straight input with \(2^k\) replicated lanes, the physical
+regrouping uses one lane permutation for all sites.
+The proof in \texttt{Intervals.repack\_physical} gives the
+following estimates. With \(b\) outgoing
+positions per site and \(b(8b+1)\le d\), it preserves the signed
+value and exponent and doubles the total traffic. In particular
+for input energy at most \(U^2\), \(U=p_R x\), \(x>0\) and
+\(m\le x\), the construction gives the estimates on \(Q\) at
+\(u=2^kx\). The bound on the subsequent computation is a
+hypothesis of the Lean lemma
+\texttt{Geometry.physical\_half}. Its verification
+must use compatible parameters at every stage.
+
+The cost hypothesis can be met by a finite sequence of cuts
+under the missing-flat hypothesis. In
+\texttt{Geometry.paid\_program} the final two-cut round first
+fixes a coefficient \(A\) and the required number of lanes.
+Write \(\gamma=995/999\) for the contraction rate of the
+preceding rounds. Choose \(n\) with
+\(16A\gamma^n H\le1\). The construction for those \(n\)
+rounds works backwards from the required lanes to reserve
+a finite input space. The resulting coefficient of the leading
+term and the constant \(C\) are fixed before choosing \(\eta\).
+One can then make \(16CB\eta(\kappa+2)\le1\).
+The lower threshold on the widths and the allowance for the
+exponents can depend on this choice. At requested precision
+\(z\), the prefix and the final round each use precision
+\(z+1\). Both large errors remain divisible by \(2^z\) and
+the two small errors sum to at most \(2^{-z}\) in magnitude.
+This argument requires the reserved space and the size
+bounds at the input of the sequence.
+
+\paragraph{Iterating with a common precision budget.}
+For one class of initial graphs we can now satisfy these conditions
+at all passes. Consider a trivalent stage with \(h^K\) copies of
+one block, \(h=2^\ell\) and \(K\geq6\). Each descriptor can choose
+the exterior permutation and set the control pins separately at
+each copy. Internal wires repeat within copies. Write \(B_0\) for
+one plus the numbers of gates and internal wires in a block, and
+put \(S=h^K B_0\). Assume that the descriptor uses at most \(B_0\)
+bits and \(S\leq2^{2h}\).
+
+\begin{proposition}\label{prop:prescribed}
+Suppose a finite modular dimension is missing. There are
+\(0<\alpha<10^{-3}\) and an integer \(C_0\geq1\) such that for
+every fixed \(c_z\geq0\) and all sufficiently large \(\ell\)
+the following holds. For integers \(1\leq r\leq\alpha\ell\)
+and \(0\leq z\leq c_z W\), where \(W=C_0S/2^r\), the stage
+admits a sequence of \(r\) passes whose final signed sum differs
+entrywise from the original by an integer multiple of \(2^z\)
+plus an error of magnitude at most \(2^{-z}\).
+Each resulting graph has traffic at most \(W\) and absolute
+exponent at most \(hS\). For some integer \(m_0\leq W/h\) there
+are at most \(2^{m_0}\) public histories and at most
+\(2^{m_0+\lfloor W\rfloor}\) surviving paths in total per entry.
+\end{proposition}
+\begin{proof}
+First fix the outgoing degree \(b\) and the number \(t\) of
+lane bits consumed in one pass. The preceding choice of \(k\)
+can be made with the first two bounds alone. Only the tolerance
+\(\eta\) in the third bound must wait for \(\kappa=c_z+2\).
+Thus we can set \(C_0=8b\) and
+\(\alpha=1/(2000(t+1))\) before \(c_z\) is specified.
+
+Reserve \(2^{\lfloor\ell/20\rfloor}\) groups of complete replicas.
+The bound \(tr\leq\lfloor\ell/20\rfloor\) pays for every
+regrouping. Each group still contains
+\(2^{K\ell-\lfloor\ell/20\rfloor}\) copies, eventually exceeding
+the fixed width threshold. Give the repeated wires the same
+indices at both ends. The resulting straight graph has at most
+\(4\cdot 2^{\lfloor\ell/20\rfloor}B_0\) sites and energy at most
+\((8bS)^2\). The descriptor and the finite schedule require
+\(m_0\leq41h^3 B_0\) public bits with the individual width cap
+\(2^{3h}\). For large \(h\), \(hm_0\leq W\), since
+\(2^r\leq h\) and \(K\geq6\).
+
+Let \(n_0\) denote the fixed number of preliminary cuts in a
+pass. The common precision allowance is
+\(N=z+r+n_0+m_0+2\leq(c_z+2)W\) for large \(h\).
+At each stage of width \(U\), regrouping doubles traffic to at
+most \(2U\), which fits the cap since \(2C_0S\leq2^{3h}\).
+Apply the paid sequence with \(N\leq\kappa U\). The energy and
+site bounds now hold with \(U/2\). Each individual width is at
+most the new total traffic, so one can use the original cap
+again. This is what allows the same public allowance at every
+pass.
+
+Starting with requested precision \(z\), run the first pass at
+\(z+1\) and require the rest together to attain \(z+1\). Induction
+uses at most \(z+r\) and combines the two errors as above.
+In the last pass the exponent is bounded by \(e(N+4W)\), for
+a fixed \(e\), hence by \(hS\) for sufficiently large \(h\).
+Finally each history leaves at most \(\lfloor W\rfloor\) bits
+to sum over.
+\end{proof}
+
+\paragraph{Permuting replicas within each group.}
+The proof only needs a common group number along each wire.
+This is useful when several exterior terms read the same
+compressed tensor. Let a nonempty directed multigraph have at
+most \(s\) vertices, with at most four incoming and four outgoing
+arcs per vertex. At each vertex \(v\) and replica \(i\in L\)
+put a table with values in \(\{-1,0,1\}\) on its incident bits
+and an exterior input \(x\). An arc \(e\) carries the outgoing
+bit at \(i\) to the incoming bit at \(\pi_e(i)\) for a permutation
+\(\pi_e\) of \(L\). Denote the contraction by \(F(x)\).
+
+Take \(h=2^\ell\), \(K\ge6\), \(G=2^{\lfloor\ell/20\rfloor}\),
+\(J=h^K/G\), and \(S=|L|s\le 2^{2h}\). Suppose each vertex admits
+a numbering of \(L\) by \(G\) groups of size \(J\). The numberings
+may differ between vertices. For each arc, the group of the source
+replica must equal the group of its destination replica.
+
+\begin{proposition}\label{prop:replicas}
+Under the missing-dimension hypothesis of
+Proposition~\ref{prop:prescribed}, one can choose the rate
+\(\alpha\) and constant \(C_0\) uniformly for these graphs.
+With \(r,z,W\) in the same ranges, fix \(0\le d\le W\) integral.
+There is one family of compressed sums indexed by the integer
+shift \(j\) for \(2^jF\). It works simultaneously for every
+output which is a signed sum of at most \(2^d\) such entries,
+counting repetitions. For each output the two errors have
+precision \(z\), the absolute exponents are at most \(Sh\),
+and the number of surviving paths is at most
+\(2^{d+m_0+\lfloor W\rfloor}\) with \(hm_0\le W\).
+\end{proposition}
+\begin{proof}
+Give the incoming arcs distinct slots at each vertex and do the
+same separately for outgoing arcs. Within a group the permutation
+only renumbers coordinates of a \(J\)-bit word. Thus one can
+collect the bits by source and absorb this renumbering into
+the receiving table. Loops have separate sending and receiving
+slots. The placement in \texttt{Replica.Frame.Network.placed}
+uses at most \(20Gs\) sites, with energy at most \((80bS)^2\)
+for a fixed slot allowance \(b\ge4\). Taking \(C_0=80b\)
+pays for this placement. As above the group size eventually
+covers the fixed width threshold, and \(G\) covers the reserved
+lanes. The public cost uses \(20Gs\) as the site bound and
+\(3h\) bits for each width.
+
+For each \(j\), start by putting that exponent on the initial
+graph and run at precision \(z+d\). This replaces \(c_z\) by
+\(c_z+1\) in the budget. The graph at each shift can thus be
+chosen before the incidence lists of the exterior maps. In a
+signed sum the divisible parts remain multiples of \(2^z\),
+and the absolute values of the small errors add to at most
+\(2^d2^{-(z+d)}\). Counting all paths with multiplicity costs
+the same factor \(2^d\).
+\end{proof}
+\paragraph{Paying for exceptional incidences.}
+Let \(\delta\) count the pairs \((e,i)\) at which the group
+number changes. Count each replica separately, even if many
+replicas use the same permutation. Double \(C_0\), and write
+\(W\) for the resulting quota. If \(d+\delta\le W/2\), the
+conclusions on precision and path counts still hold, and the
+internal traffic plus the \(\delta\) additional bits is at
+most \(W\).
+
+Indeed, keep the agreeing incidences of each permutation.
+In each group there are equally many unmatched sources and
+targets, so they can be paired within the group. Force the
+new, unused wires to carry zero. At both ends of each original
+exceptional incidence let the tables read one common exterior
+bit in place of that wire. Fixing these bits leaves exactly one
+assignment on the unused wires. Summing over the \(2^\delta\)
+choices therefore recovers the original contraction with its
+multiplicities. Apply Proposition~\ref{prop:replicas} at quota
+\(W/2\), with precision multiplier \(2c_z\) and exterior length
+bound \(2^{d+\delta}\). The path count follows from
+\(\delta+\lfloor W/2\rfloor\le\lfloor W\rfloor\). A permutation
+may change group at every replica. Thus the estimate does not
+cover all translations, and it leaves the work and uniformity
+requirements of \cite[Lemma~10.1]{atg} open.
+
+\paragraph{Binary translations.}
+There is a stronger conclusion for the wiring required in the
+compression lemma. Identify \(L\) with the binary strings of
+length \(K\ell\). For each arc choose a string \(\sigma_e\)
+and send \(i\) to \(i+\sigma_e\) with addition coordinatewise
+modulo two. A single nonzero high bit of \(\sigma_e\) can change
+the group number at every replica. Paying for exceptional
+incidences would then be expensive.
+
+\begin{proposition}\label{prop:binary-replica}
+For these translations the conclusions of
+Proposition~\ref{prop:replicas} hold without any group agreement
+condition. They hold also for the product of a nonempty finite
+family of such contractions on separate inputs, with
+\(S=h^K\sum_i s_i\) and a common \(K\), where \(s_i\) bounds
+the number of vertices of graph \(i\). In the latter case the
+output is one compressed sum for the product.
+\end{proposition}
+\begin{proof}
+Use the first \(\lfloor\ell/20\rfloor\) bits as the group number.
+In unsigned notation the group and offset are the quotient and
+remainder upon division by \(J\). Addition of \(\sigma_e\) shifts
+the group by the high bits of \(\sigma_e\), independently of the
+offset. It therefore sends each whole interval to a whole interval.
+
+The difficulty is regrouping after a cut. An arbitrary permutation
+of lanes can destroy this translation rule. Use a common affine
+bijection \(p\) instead. For each displacement \(u\) the vector
+\(v=p^{-1}(u)-p^{-1}(0)\) satisfies
+\[
+                      p(x+v)=p(x)+u .
+\]
+This rule holds on every arc for the same choice of \(p\).
+
+The packet estimate used in regrouping survives the restriction
+to affine maps. Given distinct \(i,j\) and any \(k\ne i\), a
+linear isomorphism taking \(j-i\) to \(k-i\), conjugated by
+translation, fixes \(i\) and sends \(j\) to \(k\). Thus a uniform
+affine map samples the images of distinct positions uniformly
+without replacement. For centered weights \(f\) on a set of
+\(M>1\) lanes the mean product at two such positions is
+\[
+    \frac{\sum_{x\ne y} f(x)f(y)}{M(M-1)}
+             =-\frac{\sum_x f(x)^2}{M(M-1)}.
+\]
+These cross terms can only lower the second moment of the
+packet sum. The singleton case has no cross terms. Summing the
+tail estimates over vertices before choosing \(p\) gives one
+permutation for all of them.
+
+Keep the displacement on the receiving end when regrouping.
+A whole packet of power-of-two width still has a single destination
+packet, by the same quotient calculation. Its internal permutation
+is accounted for by renumbering coordinates. For cuts and restoration,
+use binary addition also on each new power-of-two set of slots.
+Products of these lane spaces again have \(x+x=0\), so the same
+argument applies at the next pass. The execution in
+\texttt{BinaryCycle.Plan.result} has the same traffic and precision
+bounds. Finally use the disjoint union of the input graphs.
+Distributing the product of the finite sums over the disjoint
+wire assignments gives the required product tensor.
+\end{proof}
+
+\paragraph{Recovering the factors.}
+A product at the input does not by itself give a factorization
+of each graph in the output sum. Here is how to retain this
+information in Proposition~\ref{prop:binary-replica}. Suppose
+each input space is inhabited. Give each vertex the index of
+its original graph. We need two invariants. Both ends of each
+edge carry the same index, and the table at a vertex depends
+only on the corresponding input. Keep the index on every copy
+of a vertex. The new edges in the two layouts are internal to
+a copy or follow an old edge. An unused slot has no dependence
+on other inputs. The same observations apply when inserting
+digits, restoring the terminal values and completing a pass.
+The use of a common affine permutation changes a replica
+coordinate only.
+
+Fix a summand in the final sum. Restrict the vertices and edges
+to each index. Arbitrarily fill the other input coordinates
+when evaluating a restricted table. By the second invariant
+the result is independent of this choice. By the first, the
+edge assignments are exactly a product of the restricted
+assignments. Distribute the finite sums to obtain
+\[
+       Y(x)=2^{e(Y)}\prod_i Y_i(x_i),\qquad
+       \sum_i\sum_{e\in E(Y_i)} w_e=\sum_{e\in E(Y)}w_e .
+\]
+The exponent belongs to the whole summand and occurs once.
+The sum over summands may still couple the blocks.
+
+For the plan in \texttt{Painted.product}, write \(b\) for its
+degree bound and \(F,L\) for its factors bounding the increase
+in vertex count and in the logarithm of message width per round.
+There are at most \(20F^r2^{\lfloor\ell/20\rfloor}s_i\)
+vertices of index \(i\), with individual widths at most
+\(2^{K\ell-\lfloor\ell/20\rfloor+rL}\). Multiplication and
+\(r\le\ell\) give
+\[
+       \sum_{e\in E(Y_i)}w_e\le 20b\,s_i h^K h^{F+L}.
+\]
+The constants \(b,F,L\) can be fixed before the precision
+rate. Indeed, the estimate for a single output width in
+\texttt{Controlled.field\_rate} is linear in the input width
+cap once that cap exceeds both correction thresholds.
+Increasing the starting height takes care of the thresholds
+without changing the linear coefficient.
+
+The same induction tracks intervals of length
+\(J=2^{K\ell-\lfloor\ell/20\rfloor}\) at an original vertex.
+Initially give each such interval a single owner and distinct
+slots for its \(J\) positions. When several vertices are merged,
+prefix the old slots by a label distinguishing the vertices
+over the same image. The width bound pays for these labels.
+A permutation merely relabels the slots. In the final graph
+each interval thus has one owner in the correct block, and
+all the positions owned by one vertex inject into its
+\(2^{K\ell-\lfloor\ell/20\rfloor+rL}\) slots. Agreement of
+the original tables on those intervals suffices for agreement
+of the entry at the vertex. This is a dependence statement.
+The time and the cost of computing the entry and constructing
+the task plans still need bounds in \cite[Lemma~10.1]{atg}.
+
+\paragraph{From replica intervals to short queries.}
+The preceding dependence result permits an entry to use
+an entire interval. To read several entries in one word we
+need a finer description. The refinement in
+\texttt{Fiber.Openings.packets} keeps the interval assignment
+and also records which entries use its short subintervals.
+On the short scale the initial length is
+\(2^{\lfloor\ell/4\rfloor}\). In a binary translation the
+low bits change by a fixed translation independently of the
+high bits. Retaining the low-coordinate index through each
+regrouping thus keeps the pieces of an interval together when
+the larger tasks are reassembled. The allowed permutations
+preserve the partition into cosets of the low-coordinate
+subgroup. For two positions in different cosets, the average
+product of the centered weights is nonpositive. The proof
+sums over the second position outside the first coset and
+uses the vanishing of the full sum. The resulting negative
+sum of squares of coset totals bounds the covariance.
+No group sent to the same destination has two positions
+from one coset. The variance argument therefore still bounds
+the simultaneous overload, as proved in
+\texttt{Low.covariance} and \texttt{Low.simultaneous}.
+
+After decreasing the iteration rate, the accumulated increase
+in the logarithm of the short length is at most
+\(\lfloor\ell/2000\rfloor\). Suppose an original table at
+each vertex and lane depends on at most four designated open
+bits. The bits may differ between lanes. For one fixed history,
+write \(F_i\) for the number of such positions in block \(i\),
+\(W_i\) for the sum of its final message widths and \(N_i\)
+for its number of short positions. One key per position suffices.
+At position \(v\) include its assigned open bits and the bits
+of the incident messages at their respective ends. With \(a_v\)
+the key length, the formal estimates are
+\[
+ \begin{split}
+   a_v&\le (4+2b)\,2^{\lfloor\ell/4\rfloor+\lfloor\ell/2000\rfloor},\\
+   \sum_{v\text{ in }i} a_v&= F_i+2W_i,\qquad
+   2^{\lfloor\ell/8\rfloor}N_i 2^{\lfloor\ell/20\rfloor}
+         \le 20 s_i h^K .
+ \end{split}
+\]
+Indeed, the placement injects the short pieces into the
+available slots, and the incoming and outgoing degrees are
+both at most \(b\). The sum counts each original open
+position once and each message bit twice, including a loop.
+The last inequality uses the bound on growth in the number
+of positions over all passes.
+
+Equality of the sampled bits forces equality of the entry,
+by dependence on its assigned leaves and locality on the
+incident messages. Choose the resulting ternary function on
+each attainable key and extend it by zero elsewhere. This
+proves existence of the short tables. The number of
+\emph{distinct} functions chosen this way matters in the
+following implementation, and the estimates on key lengths
+alone do not bound it sufficiently.
+
+\subsection{What the local record costs}\label{sec:localcost}
+\label{sec:local-record}
+
+Consider one ordered family of cells in a tagged routing step.
+For this calculation let \(U\) be the total volume of the parent
+calls, \(M>0\) the frame scale and \(P_c\) the number of catalyst
+bits across the family. The distinction between an integer record
+and a circuit for its local weight is important.
+
+In the public decomposition, a cell reports a validity bit, a shift,
+the earlier partial shifts, the low and high counts at each round,
+and five further integer fields. The first and last of the five are
+the crossing cost and the number of enabled packets. The record
+used in \texttt{Register.Check} is a tuple of these reports.
+The tests use sums of integers and fixed thresholds rounded
+outward or inward according to the direction of the inequality.
+For example, for an integer crossing cost \(C\), the discard test
+is \(C<\lceil 2MP_c-U\rceil\).
+
+For an assigned packet packing within the volume allowance,
+\texttt{Tables.realize} gives the decomposition with both error
+terms. The integral term is divisible by \(2^{cU}\), the other
+has magnitude at most \(2^{-cU}\) at each entry. One can sum over
+the integer records passing the tests. Indeed, group the histories
+of each cell by their report and sum their signed weights within
+each group. Distributivity identifies the product of those local
+sums with the sum over tuples having the specified reports.
+The aggregate shift is the sum of the reported shifts. The tests
+on the tuple agree with those for the underlying histories.
+A report with an empty fiber gives local weight zero.
+
+For a discarded record the sum of the ordinary prices is at most
+\(2P_c-U/(2M)\). The bound holds for independently chosen prices
+on the ambient space and isometric placements of the cell frames.
+In the other case the measured enabled volume is at most \(25U\).
+The scalar estimate does not construct the smaller calls or force
+the indicated enabled count after the external ports are freed.
+
+\paragraph{Checking an arbitrary register word.}
+With \(r\) cells and \(n\) rounds, suppose the entries of the
+report are in \([-2^dU,2^dU]\), and \(U,r\le 2^{2h}\).
+Put \(w_0=d+4h+2\). The input has exactly
+\(r(7+3n)w_0\) bits. Reading an entry as a signed integer in
+two's complement gives a unique value. Check the range of
+every entry before accepting a report. The magnitude of every
+partial column sum is at most
+\[
+ r\,2^dU\le 2^{d+4h}.
+\]
+Thus the same signed width suffices for the aggregate comparisons
+and the exponent. At a bit of an addition, the two operands and
+the incoming carry give the sum bit and next carry using two
+ternary truth tables. A signed comparison can scan the bits in
+order, reversing the comparison of the sign bits. A threshold
+outside the representable interval gives a constant comparison.
+
+A three-input truth table can be evaluated by five binary gates.
+Evaluate the two restrictions at the third input equal to zero
+and one. Mask each by the corresponding choice and take their
+disjunction. Here the input signals are already available.
+The cost convention in the worker formula language below also
+charges for each occurrence of an input.
+The resulting binary circuit of \texttt{Register.Binary.retain}
+accepts exactly the encodings passing the public tests on the
+retained side of the threshold. It gives the exponent in sign
+and magnitude form on valid encodings. Its cost is
+\(O((n+1)(r+1)^2w_0)\), including range tests. The input length
+and cost are subpower whenever \(n,d,r,h\) are subpower.
+This handles the public arithmetic separately from computing a
+cell's private output.
+
+\paragraph{Summing the private records of a cell.}
+Suppose the \(u\) parents of a cell have separate private strings
+\(v_i\) of length \(b\). For fixed external signals \(x_i\), let
+\(p_i(v_i)\) be a vector of integer entries and
+\(f_i(v_i,x_i)\) a sign in \(\{0,\pm1\}\). For a public vector \(z\)
+the required contraction is
+\[
+ \sum_{v_1,\ldots,v_u}
+ {\bf1}\!\left\{\sum_i p_i(v_i)=z\right\}
+ \prod_i f_i(v_i,x_i).
+\]
+The shared register constrains the sum. Testing each parent
+separately against \(z\) would give a different expression.
+If each entry has magnitude at most \(2^dL\), with
+\(uL\le U\), every partial sum has magnitude at most \(2^dU\).
+One can therefore read the vector and compare the sum by the
+same binary arithmetic. On valid inputs the parent tests access
+only their row, private string and prescribed external bits.
+Each disabled cell contributes zero.
+
+For \(s\) such cells and a cost of at most \(q\) to read the
+entries and sign for one parent, the local readings cost at
+most \(suq\). One must add the register comparisons for each
+cell. The proof of the displayed identity on the loaded pins
+uses the actual input assignment for every private record,
+so two distinct records giving the same signals are both
+counted. A finite table suffices to implement each reading,
+but the table can grow exponentially in the number of bits
+read by one parent. The desired uniform estimate still
+requires a bound on \(q\).
+
+\paragraph{What the first shorter height buys.}
+Here is the count for a pooled stream of packets. Let \(t=2^{-W}\),
+\(a=\lfloor tg\rfloor\), \(g'=a-b>0\), where \(b\) is fixed before
+the height tends to infinity. Write \(w,v\) for the parent and child
+word widths, with \(0<v\le w\). For \(u\) parents in a cell,
+suppose at most \(uC2^gv\) bits need transport. Reserve
+\(uC2^{g-a}\) groups of \(2^a\) words of width \(v\).
+
+A batch of half the \(2^{g'}\) child positions carries
+\(2^{g'-1}\) words. Reserving \(2^{b+1}\) batches per group
+therefore covers the last, possibly incomplete batch as well.
+Counting every reserved batch at full physical width gives
+\[
+  uC2^{g-a}\,2^{b+1}\,2^{g'}v
+  =2Cu2^gv\le 2Cu2^gw.
+\]
+The advice for a group has input to output ratio \(2^b\).
+The compact assignment theorem applies to any two injections
+of the active words into the group. Extending the two assignments
+by the prescribed padding yields one permutation per batch and
+the product of the switches tests equality of the active words.
+
+In \texttt{Timing.priced\_children}, \(b,C\) precede the precision
+parameter. For \(w=\lceil g^{1+\kappa}\rceil\), \(v=\lceil (g')^{1+\kappa}\rceil\) and
+\(1<p<1+\kappa\), the ratio \(v/w\) eventually lies between
+\(t^{1+\kappa}/2\) and \(t^p\). The lower estimate pays for the
+number of groups. To see how the endpoints are assigned, we first
+need a fixed sequence of partitions.
+
+\begin{lemma}\label{lem:radix}
+Write \(g=(n+1)b+c\) with nonnegative integer parameters.
+On \(2^g\) positions there is a fixed sequence of \(2n+1\)
+partitions into groups of sizes between \(2^b\) and \(2^{b+c}\).
+Permuting positions inside the successive groups can realize
+any prescribed permutation.
+\end{lemma}
+\begin{proof}
+For \(n=0\) use one group. Otherwise split the positions into
+blocks of \(2^b\). Form a bipartite multigraph on the input and
+output blocks, with one edge for each position and its destination.
+Every degree is \(2^b\), including parallel edges. A set of input
+blocks sends all its edges into its neighbor set, whose total
+degree therefore bounds theirs. Hall's theorem supplies a perfect
+matching. Remove it and repeat until all edges have colors with
+exactly one edge of each color at every block.
+
+The first partition sends the edge of each color to the
+corresponding slot in its input block. Within a fixed color the
+edges now prescribe a permutation on the blocks. Use the same
+inductive sequence in parallel for all colors. A last permutation
+within each output block places the edges in their requested
+positions. The two outside stages increase the length by two.
+The partitions depend only on the sizes.
+\end{proof}
+
+Adding \(16n\) identity stages gives the \(18n+1\) positions
+in the longer schedule. For \(n+1=2^W\),
+\(b=\lfloor 2^{-W}g\rfloor\), the remainder \(c\) is at most
+\(n\). This existence argument selects colorings separately for
+each permutation and does not bound the time to find them.
+
+\paragraph{Assigning the actual packets.}
+Use the prescribed route of each packet to fix the list of its
+first endpoint. The opposite endpoint lies on the same list at
+the prescribed step of the routing schedule. Keep the positions
+ordered within each packet, append zeros to its last word, and
+reserve whole groups for the resulting words on each list.
+Apply the two injections to the positions on that list and
+complete the unused slots in increasing order. Since the padded
+representation is injective, equality on the filled positions
+tests equality on the original packet bits. The lists themselves
+are fixed before choosing a route. The particular injections
+can depend on the private record.
+
+In \texttt{Timing.routed} the number of installed positions
+times \(v\) and the number of groups times \(2^{g'}v\) per cell are each at most
+\(N=u2^g w\). Counting all first calls at full physical width
+costs at most \(2CN\). The enabled count in the public report
+is exactly the number of enabled batches. There is a separate
+bound on the number of bits exposed by cutting these calls.
+For \(g\le w\), \(0<g'\le v\) a child exposes at most
+\(4\cdot 2^{g'}v\) bits, counting both data legs, the addresses
+and the enable bit even at idle calls. This contributes
+at most \(8CN\) bits in addition to the external legs and
+private histories. This count pays for recording the bits.
+It leaves the cost of finding the injections and checking
+the chosen orders to be bounded.
+
+\begin{lemma}\label{lem:local-predicate}
+Suppose \(q\) integer scores each depend on at most \(d\) designated
+bits of the available signals. Given constants, the tests for being
+nonzero and for being negative for all the scores can be appended
+using at most \(2q\,2^d(3d+3)\) Boolean operations.
+\end{lemma}
+\begin{proof}
+For one score and one predicate, mark a word of length \(d\) if
+it occurs and the predicate holds on a realizing input.
+Dependence on the designated bits makes the mark well defined.
+For each word, compare its bits to the designated signals and
+conjoin the comparisons, using at most \(3d+1\) operations. Mask
+the answer by the mark and take the disjunction over the words.
+This uses at most \(2^d(3d+3)\) operations. Repeat twice per
+score. The empty word uses the same estimate.
+\end{proof}
+
+In the grid construction with common rail positions there is a
+specific list of these signals. For a cell with \(u\) parents,
+\(N_c\) catalyst bits per parent, height \(g\), word width \(w\),
+\(t\) setting bits and \(b\) private bits, its length is
+\[
+ d=t+b+u\bigl(2^g(2w+g)+2N_c\bigr).
+\]
+The last two terms count both data words and the address at
+each site and both ends of each catalyst. At a cell with alternatives
+\(a\), let \(V_a\) denote the set of binary variables of the
+corresponding scene. The private choice set is a disjoint union
+of the assignments to these sets. Its size is exactly
+\(\sum_a 2^{|V_a|}\), before testing compatibility with the public
+record. A bound by \(2^b\) therefore gives an injection into
+the private register. Reject unused encodings.
+
+The theorem \texttt{Panel.single\_grid} uses this construction
+for a supplied decomposition and a common wiring of the cells.
+It gives a finite trivalent replacement, with a cost that includes
+the truth tables in Lemma~\ref{lem:local-predicate}. The exponential
+in the whole local width prevents inferring the required
+asymptotic saving from this estimate. A bound on the number of
+private assignments alone does not give a short verifier.
+
+The public part admits a different estimate.
+In \texttt{Invoice.with\_controls} the product of the old
+descriptor and the new register is encoded injectively.
+Check both acceptances, add the exponents, and copy the
+prescribed settings from the old descriptor or from a
+designated input. With \(j\) row bits and \(t\) settings per
+row this adds a term \(2^j t\) to the cost of the register and
+the arithmetic. For \(j\le\ell^4\), \(2^j\) is subpower in
+\(2^{2^\ell}\). Thus, if the input widths, the old control
+cost, the public arithmetic parameters and \(t\) have subpower
+rates, the joint public cost does too. The private predicate
+cost above is separate.
+
+\paragraph{What the row counts determine.}
+The public fields of a routing round have more structure than an
+arbitrary predicate. At each row, count the occurrences of every
+possible reply letter. To verify one count, mark the occupied
+slots carrying that letter and sum the marks. With \(Kw\) slots
+one needs \(\lceil\log_2(Kw+1)\rceil\) magnitude bits and one
+sign bit for this signed computation. Distinct occupied slots
+represent distinct replies. Empty slots contribute zero. The
+injection into the slots and uniqueness of the count encoding
+give a single valid report. The transition reads the counts
+at the appropriate row together with its previous view.
+Induction over the rounds in \texttt{Timing.script\_comparison}
+shows that the initial address and these reports determine
+the public fields, including the truncation tests.
+
+The same counts determine the sorted list of labels in each
+row. Indeed, for each letter match the two finite sets of its
+occurrences, which have equal size. Combining the matches gives
+a permutation. Pad both rows in the same way and sort. The
+ordered labels then agree, independently of the payload.
+For a fixed alphabet and fixed payload width this local sort
+costs \(O((Kw+1)(1+\log(Kw+1))^2)\) by padding to the next
+power of two and applying Lemma~\ref{lem:worker-sort}.
+
+The counts alone lose the return addresses. In \texttt{Scatter.circuit} the outgoing key is followed
+by the original index and then the payload. The index resolves
+every tie before a payload bit is consulted. Sorting again by
+that index restores the original order. These extra indices
+increase the word width in the sorting bound.
+
+For a scheduled family the same ordering can be maintained
+across rounds. Keep the indices of unchanged wires and the
+two indexed ends of each wire that is cut. Permute the new
+blocks by the order of their letters, retaining the index in
+case of ties. Equal initial addresses give identical starting
+lists. If two lists agree before a round and the counts agree,
+then the ordered letters and the resulting lists agree after
+it. The theorem \texttt{Tables.sorted\_orders} realizes this
+induction under the schedule, width and waste hypotheses.
+The time for choosing the commands and the final wiring under
+\cite[Lemma~13.1]{atg} remains to be bounded.
+
+\paragraph{Unique routing choices.}
+Two independent checks address multiplicities in this procedure.
+First, a change of order permutes both ends of each affected
+local connection. Summing over the renamed bit leaves its
+contribution unchanged. Under the hypotheses of the preceding
+construction, positive payload width also allows one to
+identify a source by testing a single marked bit. The ordered
+inventory therefore determines the source addresses and the
+final count of enabled calls. These are the checks in
+\texttt{Job.routed} and \texttt{Timing.sorted\_comparison}.
+
+Second, consider a fixed advice graph for compacting \(m\)
+positions to \(K\) outputs, with at most \(K/2\) active positions.
+The advice gives separate primary and reserve neighbor lists.
+The primary choice is the least available neighbor after excluding
+claims by earlier indices. The expansion assumption on the
+primary lists bounds the number of deferred positions. On the
+reserve lists the advice guarantees a private destination in
+each nonempty remaining set of that size.
+
+Assign time zero outside the deferred set. At each positive time
+remove simultaneously all positions with a private neighbor.
+For a proposed removal time \(\tau_i>0\), test that there is a
+neighbor whose other incident positions all have time less
+than \(\tau_i\). If \(\tau_i>1\), require that no neighbor
+passed the test at \(\tau_i-1\). These tests force exactly
+the simultaneous removals. Indeed, by induction the positions
+of time less than \(q\) are already determined. Readiness at
+time \(q\) is then determined, and persists at all later times.
+Consequently a ready position still present must have time
+\(q\). Otherwise it would violate the preceding-time test.
+Choose the least winning neighbor. No two winners can use the
+same destination, since each would require the other to
+have left earlier. There are at most \(m\) nonempty rounds.
+This gives the unique record of \texttt{Clock.verifies}.
+
+\paragraph{Volume of the delayed calls.}
+There is also a bound on the space available for a shorter
+sorting procedure. Write \(w(s)=\lceil s^{1+\kappa}\rceil\),
+where \(0<\kappa\le1\), and take \(0<d<1/10\) so that
+\(1+18d<(1+\kappa)(1-d)\).
+For fixed \(t>0\) let
+\[
+ \tfrac12t g^{1-d}\le l\le(2/t)g^{1-d},
+ \qquad n\le C\,2^g(1+\log_2 g)^r .
+\]
+For records of \(ag\) bits, \(a\ge5\) integral, put
+\(p=\lceil(8a/t)g^d\rceil\) and round \(p^{16}\) up to
+a power of two \(B\). Then \(p\lfloor l/3\rfloor\ge ag\)
+eventually. Also \(B ag\le w(l)\) since the exponent on the
+left is at most \(1+16d\). The number \(B\) divides \(2^l\)
+and \(4B2^{\lfloor l/3\rfloor}\le 2^l\) for large \(g\).
+
+Round the slot count up to the next strict multiple \(L\)
+of \(2^l\) above \(4n\). The lifted exact sorter on \(L/B\)
+packages, together with the \(L/2^l\) local calls, costs at
+most \(34L\) positions per pass. Hence \(p\) passes have
+volume at most \(34pLw(l)\). This is \(o(2^gw(g))\), since
+\(L\le4n+2^l\) and \(pw(l)/w(g)=O(g^{-\kappa d})\).
+The estimate alone does not say
+that the output records are in order.
+
+\paragraph{Reading through the gaps.}
+A stable radix pass must preserve the previous order among
+records of equal digit. Let \(N=2^l\), \(q=2^{\lfloor l/3\rfloor}\).
+Keep at most \(L/2\) physical positions between passes, of which
+at most \(L/4\) hold real records. Split this list into pieces
+of length at most \(N/2\) and pad each to \(N\). Within a piece,
+group the real records stably by digit, filling a package of
+\(B\) positions with just one digit at a time. Leave the end
+of the last package for each digit blank. This wastes fewer
+than \(Bq\) slots per piece. The bound \(4Bq\le N\) leaves
+room in every piece. Across all pieces the packages containing
+data occupy at most
+\[
+                L/4+(L/N)Bq\le L/2
+\]
+positions, including their gaps.
+
+Fill the remaining packages with a distinguished last digit.
+Stably sort the packages by their digit and retain the first
+\(L/(2B)\) of them. No real record was discarded. Reading past
+the gaps gives precisely the stable digit pass, because equal
+digits keep both the piece order and the order within each
+piece. The two size bounds are restored, so the construction
+iterates from the least to the most significant digit.
+For repeated records and blanks the local witness pairs equal
+occurrences in order. This fixes its address even at a blank.
+The contraction in \texttt{Delay.short\_memory} consequently
+tests the sorted read and write history and gives the final
+machine value. It applies the preceding estimates to stamped
+records, increasing the fixed bit constant \(a\) to include
+time and both data fields. This argument specifies the local grouping by its result.
+
+There is also a way of testing that grouping with two tags.
+Stably sort the old list by digit with blanks last. Stably
+sort the proposed expanded packages by occupancy with blanks
+last. Require the same output. Within a package all data
+must have the indicated digit. Test adjacent headers in
+increasing order, allowing equality only after a full package
+or at the last, empty digit. These rules force the gaps. A partly filled package ends its digit. Stable order forces
+both permutations, including the addresses of the blanks.
+Thus summing over the proposals and the common output retains
+one term. With the field encodings of \texttt{Delay.gate},
+the local comparison diagram costs at most \(120Nl\)
+operations. The second tag at most doubles the preceding
+volume bound.
+
+For the final memory test, carry a pair consisting of the
+last occupied address and the word written there. Start with
+an absent address and the common initial word. At a gap copy
+the entire pair. At a real record compare the read with the
+carried word if the addresses agree, and with the initial word
+otherwise. Then replace the pair by the current address and
+write. Sorted order makes these exactly the chronological
+tests at each address. The initial pair and the local updates
+force every intermediate pair, including those before the first
+record and after the last one.
+
+For \(s\) slots and field encodings of width \(b\), the diagram
+in \texttt{Skip.end\_test} uses at most \(s(52b+26)+1\)
+operations. Together with the two local calls, the comparisons
+and the designated package sorts, the resulting charge in
+\texttt{Delay.checked\_memory} is still \(o(2^gw(g))\).
+This counts calls at their stated widths.
+
+The diagram argument can be realized on wires for raw
+bits. A chronological input record now consists only of the
+three fields for the address, the read and the write. Its
+time and occupancy are fixed. In a binary encoding ordered
+from most to least significant bit, each digit used in the
+radix passes is obtained by projections and constants.
+Sort the packages by the wide version of the physical
+permutation check described below and
+feed their outputs to the padded scan. Guessing the states
+of the scan introduces only the term forced by the updates
+when the history is consistent. Inconsistent inputs have
+weight zero. In \texttt{Scan.direct} the total of the gate
+charge, exposed input bit count and volume of the delayed
+calls is at most \(\varepsilon 2^g w(g)\), for every fixed
+\(\varepsilon>0\) at sufficiently large \(g\).
+
+One consequence concerns a supplied signed memory program
+with constant initial memory. Assume \(2^k\) steps satisfying
+the preceding length bound, address and word width \(ag\),
+register width at most \(ag\), and bit formulas for its
+instructions of cost at most \(g^{\kappa/2}\).
+Use the chronological verifier with this scan. Its extra
+charge \(e\), together with the volume of all the calls,
+still fits the same asymptotic allowance. The instruction
+term is bounded by a constant times
+\(2^g(1+\log_2 g)^r g^{1+\kappa/2}\), which is
+\(o(2^g w(g))\). For \(j\) private choice bits, \(m\) input
+bits and \(P\) physical pins, the resulting circuit uses at
+most \(16(3j+2m+e)+28P+12\) gates. The signed output is
+the sum over the original choices, by \texttt{Scan.supply}.
+The assumption on instruction formulas still needs to be
+proved for the geometric controller.
+
+\subsection{Multiplicity in the side computation}
+\label{sec:multiplicity}
+
+Fix the public request, its message and the external bits.
+The old selector and accelerator descriptor are still private.
+A verifier for one such choice can have many rejected histories.
+Even two accepting histories of the same sign would invalidate the
+count in general. We first isolate a finite statement about this
+issue.
+
+\begin{lemma}\label{lem:packed-multiplicity}
+Fix linearly ordered nonempty alphabets for addresses, words and
+registers. Fix a tile size \(t>0\) and \(2^k\) tiles. One set of
+comparison tables works for every family of machines \(P_i\) over
+these alphabets, run for \(2^k t\) steps. Suppose their final values
+are integers \(f(i)\). With \(g\) ranging over all proposed sequences
+of register states and reads, the packed verifier has output
+\[
+       v(i,g)=
+       \begin{cases}
+         f(i)& g\text{ is the actual history of }P_i,\\
+         0&\text{otherwise}.
+       \end{cases}
+\]
+It uses at most \(14\cdot 2^k(k+1)^2\) packed steps. Projection
+onto \(i\) gives a sign- and value-preserving bijection on the
+nonzero terms.
+\end{lemma}
+\begin{proof}
+Fix \(i\). In time order, test the initial register and each
+successive transition. Form the address, time, previous word
+and new word for each access. Sorting by address and time brings
+successive uses of the same address together. Test the first read
+against the initial memory and each later read against the previous
+write. In chronological order these two tests force the entire
+history by induction. Conversely the actual history passes both
+tests. Its last transition supplies the correct register to the
+output map.
+
+The fixed table construction in
+\texttt{Compress.Packet.task\_tables} implements the two tests
+and the sort with the stated packed step count. It computes the
+output from the trailing register only for a passing guess.
+The integer part used to read this real-valued computation
+preserves both possible outputs exactly. For each \(i\) with
+\(f(i)\ne0\), the inverse of projection appends its actual history.
+If \(f(i)=0\), every history has weight zero.
+\end{proof}
+
+\paragraph{From local checks to the product.}
+Suppose the tasks for the fixed request have finite index set \(J\),
+assignment sets \(A_j\) and signed tables \(a_j\). For a worker
+assignment \(c:J\to W\) the regrouping map
+\[
+ \prod_{j\in J}A_j\ \longrightarrow\
+   \prod_{w\in W}\prod_{j\in c^{-1}(w)}A_j
+\]
+has inverse given by reading entry \(j\) at worker \(c(j)\).
+It preserves the product of the tables. A worker with empty
+fiber contributes one empty assignment with weight one.
+Suppose each worker's nonzero wire assignments decode to its
+nonzero task records, preserving their weights, with exactly one
+preimage of each such record. Regrouping,
+followed by the product of these inverses, gives the correspondence on all tasks.
+If the nonzero task assignments in turn decode uniquely and
+with the correct sign to the prescribed branch terms, the
+correspondence required by Proposition~\ref{prop:execution}
+follows. For the identity request it suffices that each worker
+has exactly one successful assignment of weight one when all
+its paired rails agree and none otherwise. The rail permutation
+then gives equality on the whole boundary.
+
+\paragraph{Which message is accepted?}
+Suppose a private assignment has been split into one record \(y_a\)
+per worker \(a\), with local score \(s_a(y_a)\). For every ordered
+pair \(a,b\) there are \(m_{ab}\) bits to send. Write \(S(y)\)
+for the concatenation of all sender bits and \(R(y)\) for the
+concatenation of the receiver bits in the same order. The contribution
+before choosing a message is
+\[
+ f(y)={\bf 1}_{S(y)=R(y)}\prod_a s_a(y_a).
+\]
+Let \(P_Q\) append zeros to each string up to a multiple of \(Q>0\).
+Place every padded interval of a word \(t\) at both its endpoints,
+using distinct bucket positions at each worker. This includes
+giving a self-message two distinct positions at the same worker.
+Let \(g_a(t,y_a)\) be the local score with value replaced by zero
+if any incident bit disagrees with its predicted value, including
+the specified zeros.
+
+\begin{lemma}\label{lem:port-product}
+For each fixed record tuple and word,
+\[
+ \prod_a g_a(t,y_a)={\bf 1}_{t=P_Q S(y)} f(y).
+\]
+In particular each nonzero tuple has a unique contributing word.
+\end{lemma}
+\begin{proof}
+Reading a source position recovers exactly its component of \(t\).
+Taking all source tests gives \(t=P_Q S(y)\). The target positions
+give \(t=P_Q R(y)\). Deleting the added zeros is a left inverse of
+\(P_Q\), so these equalities together are equivalent to
+\(t=P_Q S(y)\) and \(S(y)=R(y)\). If either condition fails,
+a factor on the left is zero. Otherwise all scores are unchanged.
+\end{proof}
+
+For instance, let the original choice at \(a\) be \(x_a\), and
+let each message out of \(a\) be a function of \(x_a\). The
+score at \(b\) may depend on \(x_b\) and its incoming messages.
+Extend each record by a copy of the incoming fields. Consistency
+forces precisely one such extension for each original tuple,
+even when two original tuples send the same data. Conversely,
+forgetting the incoming fields recovers that tuple. If the
+outgoing bits and the copied incoming bits are available as
+local signals, one equality test per padded endpoint suffices.
+At a padding position the second signal is the constant zero.
+With padded message lengths \(m'_{ab}\), this costs exactly
+\(\sum_b(m'_{ab}+m'_{ba})\) tests at \(a\), with no further
+guess bits for the comparisons.
+
+The previous argument also applies to an existing sign-preserving
+bijection on nonzero assignments if it preserves the word on those
+assignments. Restrict both sides of the bijection to the fiber of
+\(t\) and use the lemma. In the compressed sum one may first
+enumerate the whole product of a private descriptor pair and the
+endpoint record of the selected leaf. Set the weight to zero on
+an incorrect message. The inverse on a nonzero occurrence puts
+the pair and record back into the fiber, even when two pairs
+supply the same data. No division by a multiplicity is involved.
+
+The packed step count measures operations on entire tiles.
+The remaining tasks include exhibiting this split for each
+compressed leaf and implementing the local checks within the
+bit and time bounds on the chosen layout.
+
+\subsection{Signed programs and comparison layers}
+\label{sec:worker-program}
+
+There are two costs behind Lemma~\ref{lem:packed-multiplicity}.
+One is the cost of representing a particular Boolean computation as
+a trivalent block, including the choices summed over in the block.
+The other is the cost of finding the Boolean computation. Here we
+give the first conversion and a bit bound for one part of the second.
+
+\begin{proposition}\label{prop:signed-worker}
+Start with \(n=d+2^bP+u\) bits in any fixed order. There are \(d\)
+private bits, \(2^b\) groups of \(P\) data bits and \(u\) setting bits.
+A straight-line program appends one bit at each step until there are
+\(m\) registers. A step may append a constant, copy a register or
+apply any binary Boolean function to two registers. Evaluate a fixed
+table with entries in \(\{-1,0,1\}\) on two specified final registers.
+There is a single trivalent block of cost at most
+\[
+                     4\big(3(m-n)+7+m+d\big)
+\]
+with the given data and setting pins and no further free pins.
+For each fixing of these pins, its nonzero internal assignments
+correspond bijectively to the private words with nonzero table
+value. The sign agrees at each corresponding pair.
+\end{proposition}
+\begin{proof}
+Use a three-port equality at a read to retain the original bit
+and deliver its copy. Two such reads and the graph of the binary
+function suffice even if the operands coincide. This gives at
+most \(3(m-n)\) vertices. Append two more reads, allowing three
+vertices each, terminate all \(m\) old registers by unary tables
+of ones, and test the two remaining values at a single vertex.
+Close each private input by another unary table of ones.
+
+For a fixed private word, every gate before the final test forces
+its outgoing bits. Its contribution on those values is one.
+A wrong bit gives a zero factor at the first failed gate.
+Thus the test gives the sign and the closed inputs recover the
+word uniquely. In particular, closing two inputs whose values
+happen to agree keeps their positions distinct. Numbering the
+internal wires and grouping the external pins preserve every
+factor in the product. The cost counts vertices and incident
+ports, with each internal wire counted twice. There are at most
+three ports per vertex, proving the bound.
+\end{proof}
+
+\begin{lemma}\label{lem:worker-sort}
+Let \(N=2^k\), and suppose the record order embeds into the
+lexicographic order on \(b\)-bit words. There is a trivalent
+diagram sorting \(N\) encoded records, with at most
+\[
+                      2(k+1)^2 N b(16b+8)
+\]
+elementary operations. Here an operation is a literal, a copy,
+a binary gate or a deletion. Reindexing and passage of an untouched
+wire cost zero.
+\end{lemma}
+\begin{proof}
+Merge two sorted halves by separating the even and odd positions
+in each half, merging the two pairs in parallel, interleaving and
+comparing adjacent pairs starting at position one, indexed from
+zero. Indeed, at each threshold the number of entries below or
+equal to it on the even side exceeds that on the odd side by
+zero, one or two. The last comparisons correct the one possible
+inversion in the interleaved threshold indicators. This proves
+the merge assertion simultaneously for all thresholds, including
+ties. With two halves of length \(2^j\), the merge uses \(3j+1\)
+layers, counting the two reindexings. Starting with one identity
+layer on a singleton, parallel sorting followed by merging thus
+uses at most \(2(k+1)^2\) layers.
+
+Each row of a layer copies a record, takes a minimum or takes a
+maximum. The comparison flag costs at most \(8b+1\). Start with
+false for empty words. At each preceding position compute strict
+inequality and equality of the two leading bits and combine with
+the flag on the suffix, using four reads and four binary gates.
+To produce one selected bit, compute the flag twice, mask each
+candidate and join the results. Including the two candidate reads
+costs at most \(2(8b+1)+5\). Retain the input registers while
+producing the \(Nb\) output bits, then delete the inputs for
+another \(Nb\) operations. This gives \(Nb(16b+8)\) per layer.
+\end{proof}
+
+Concatenation of ordered fields preserves the lexicographic order
+of pairs. Each component remains accessible by projection.
+
+\subsection{Verifying one signed memory computation}\label{sec:workercheck}
+\subsubsection{From a memory trace to a fixed instruction table}
+\label{sec:ram-worker}
+
+For fixed data bits \(x\) and private choices \(i\), consider a
+deterministic machine with \(a\)-bit addresses, \(b\)-bit memory
+words and a \(c\)-bit register. Every address initially stores
+the same fixed word. In each step the machine addresses one word,
+reads it, and updates the register and that word. Its return value
+is in \(\{-1,0,1\}\) on the genuine run. We count the steps after
+padding and require the same number \(N=2^s\) for every input.
+
+\begin{proposition}\label{prop:worker-ram}
+Suppose there are \(P\) data bits and \(j\) private choices of
+one bit each. Write
+\[
+ r=a+s+c+2b,\qquad q=j+N(c+b),\qquad m=P+q .
+\]
+Guess a register and a read word at every time. Require a Boolean
+formula of cost at most \(f\ge1\) for each initial register bit,
+each address bit, each updated register and store bit, and each
+of the two final tests for \(+1\) and \(-1\). The inputs are the
+data, the choices and the guessed bits. A literal, an input and
+a binary gate each cost one. Each formula must work on every
+putative history. If
+\[
+ s+1,\ r,\ f\le H,\qquad m\le NH ,
+\]
+one trivalent block of cost at most \(512NH^4\) realizes the
+signed computation. At each fixed data word the correspondence
+between nonzero assignments and nonzero choices is bijective
+and preserves the sign.
+\end{proposition}
+
+\begin{proof}
+Emit each record in the order address, time, register, read word,
+store word. Check the first register against the initial register
+and each later register against its computed predecessor output.
+Sort by the indicated lexicographic order using
+Lemma~\ref{lem:worker-sort}. Each address now occupies a single
+interval in increasing time order. Its first read must be the
+initial word. Each subsequent read must equal the previous store
+in that interval.
+
+The genuine run passes every check. Conversely, induct on time.
+The register test fixes the current register and hence the address.
+At that address the preceding store, if any, is already determined
+by the induction hypothesis. Thus the read word is forced, as are
+both outputs. This proves uniqueness even for repeated identical
+writes. Use the two final tests to return the sign, giving zero on
+every failed history. Closing the \(q\) private bits sums over the
+choices and guesses. Each accepted choice has precisely its own
+history, and all circuit wires are then forced.
+
+For clarity, an upper bound before the factor of four for ports
+and vertices is
+\[
+ \begin{aligned}
+ &N\big(c(2f+2)+2\big)+1+Nrf+m\\
+ &\quad+2(s+1)^2Nr(16r+8)+L+Nr+2f+2+q,\\
+ &L=4b+3+(N-1)(8a+8b+8).
+ \end{aligned}
+\]
+The first line pays for the register comparisons, record generation
+and input deletion. The second includes sorting, the adjacent tests
+and the deletion of sorted bits. The last terms cover the sign,
+the joint test, and the private inputs. Substituting \(H\) for the
+width and formula bounds, and \(NH\) for each of \(m,q\), gives
+the claimed estimate since \(N,H\ge1\).
+\end{proof}
+
+In particular \(H=h^D\), \(h\ge512\) and
+\(Nh^{4D+1}\le 2^h\) suffice for the elementary size cap.
+The proof applies to a supplied family of instruction formulas.
+It leaves the uniform choice of interpreter, the cost of producing
+the tasks and their execution within this step cap to be justified.
+
+\paragraph{Using short tagged permutations.}
+When exact tags are available, the memory check need not use a full
+comparison network. Here is the corresponding cost for the verification
+part of \cite[Lemma~11.1]{atg}. Retain the processor and formula
+hypotheses of Proposition~\ref{prop:worker-ram}, and put
+\(w_0=a+s+c+2b\). Choose a tag height \(g\) and positive field
+count \(R\) with
+\[
+      16\leq 2^g,\quad N\leq(2^g)^t,\qquad
+      1+w_0+(16t^{16}+1)\leq Rg .
+\]
+The spare positions are for padding symbols at successive levels.
+A short sort uses \(R\) nonswitchable calls on \(2^g\) records of
+\(g\) bits with a common list of local source addresses. For the
+given inputs, private choices and guessed history the resulting
+signed verifier returns zero on every incorrect history and the
+prescribed sign on the genuine one. Its tag depth is at most
+\(16t^{16}+1\). Counting the data and address ports of each tag
+and the trivalent checks, its charge is at most
+\[
+ \begin{aligned}
+ m+(N+2^g)g\,\big[&(32t^{16}+1)(11R+11)\\
+                  &+R(3f+21)+2f+1\big].
+ \end{aligned}
+\]
+In particular for fixed \(R,t\) the contribution after the input
+term is \(O((N+2^g)g(f+1))\).
+
+To see this, encode a new padding symbol by a leading one followed
+by zeros, and prefix ordinary records by zero. This respects order
+at every level. Split the result at fixed positions, filling the
+unused bits with zeros. A common source address on every field
+forces all output records to be valid whenever the inputs are
+valid. Check each adjacent pair in lexicographic order, breaking
+ties by the local source address. This forces exactly one list of
+addresses even for repeated padding. The address travels only
+through its short sort. The original time, by contrast, travels
+with the record through every pass.
+
+The four-pass lifting plan gives at most \(32Nt^{16}+2^g\)
+record positions, including padding. Each position costs at most
+\(8Rg+8g+3\) for the order checks and \(3Rg\) for tagged calls.
+At each pass the collected sorted lists determine every subsequent
+input by fixed wiring. The trivalent register tests, record generation
+and final adjacency checks cost at most \(m+NRg(3f+21)\).
+The two sign tests and their combination add at most \(2f+1\).
+These bounds give the displayed charge. This calculation begins
+with supplied formulas on the guessed trace. Producing such
+formulas from all the compressed task descriptions at the required
+cost remains open.
+
+\paragraph{The prescribed height.}
+For the actual scale, let \(h=2^\ell\) and put
+\(g=h-(A+10)\ell\) for fixed \(A\). Assume \(s\le3h\),
+\(r\le Dh\) and \(P+j\le NDh\), with \(D\) fixed.
+Then the charge above is \(O_D((N+2^g)hf)\) uniformly in the
+data. Indeed \(2g\ge h\) eventually, so \(N\le(2^g)^6\).
+Take \(t=6\) and \(R=2D+1\). The spare \(g\) bits eventually
+cover \(16\cdot6^{16}+2\) padding bits. Also
+\(m=P+j+N(c+b)\le2NDh\).
+
+To check multiplicity, order the private positions as the \(j\)
+choice bits followed by the register and read bits at successive
+times. This is a bijection of private words with pairs consisting
+of a choice and a tentative history. For each choice exactly one
+history passes both consistency checks. Its weight is the given
+score. Deleting zero weights therefore gives a sign-preserving
+bijection, even when the scores of two choices cancel. This is
+the content of \texttt{Readback.short\_worker}.
+
+\paragraph{Initial tables and shared calculations.}
+The initial memory need not be uniform if the writes that set it
+up are included in \(N\). Choose a fixed prefix of \(p\) addresses
+covering every location that can differ from the blank word.
+At a prefix step, leave the register unchanged and store the
+intended initial word at that address. After any prefix the memory
+has the prescribed values at all visited locations,
+with all others still blank. Repeated writes to an address do
+not affect the assertion. Once initialization ends, each further
+step coincides with the corresponding original step by induction.
+
+If \(p+2^k=2^s\), replace each time \(i\) in a register or
+load probe of the original formula by \(p+i\). The other leaves
+and all gates stay fixed, so this transformation preserves
+formula size. Provided the bits written at each prefix position
+also admit formulas of cost at most \(f\), the preceding bound
+applies with the enlarged \(N\). In particular the number of
+table entries written is charged even when all their bits are
+constants.
+
+A shared calculation can precede the local tests.
+A trivalent diagram of cost \(q_0\) on the input and guessed
+history, with \(m'\) output bits, adds \(q_0\) to the displayed
+short-sort estimate with \(m'\) in place of \(m\). The local
+tests now read those outputs. Summation over the intermediate
+words and internal assignments contributes precisely the value
+at the deterministic output of the diagram.
+
+For example, a zero-filled shift of an \(n\)-bit word controlled
+by \(d\) bits costs at most \(8d(n+d)\), retaining the controls.
+At layer \(i\) select between the current bit and the bit
+\(2^i\) positions ahead, using zero beyond the boundary.
+Two such shifts add their displacements, including when the
+whole word is lost. This proves correctness by induction on
+the low control bits. Each selection costs at most seven,
+and discarding the old signals costs at most \(n+d\) per layer.
+
+\paragraph{Amortizing a fixed instruction table.}
+Here is one way to discharge the formula hypothesis. Let the
+machine use \(a\)-bit addresses, \(b\)-bit words and a \(c\)-bit
+register. In \(2^n\) steps it follows a fixed schedule of
+instructions from a set of size \(2^k\). Each instruction can
+specify arbitrary address and transition functions. Only the
+initial register and memory vary with the data and choice bits.
+Each initial bit is a constant or a designated input or choice bit.
+
+\begin{proposition}\label{prop:rom}
+For fixed \(A\), sufficiently large \(h=2^\ell\) and the prescribed
+tag height \(g=h-(A+10)\ell\), assume
+\[
+ a\le\max(n,g),\qquad k+c+b\le g,\qquad n+3\le3h,
+ \qquad P+j\le 2^n h .
+\]
+If the genuine scores lie in \(\{-1,0,1\}\), a short-tag reader
+has charge \(O((2^n+2^g)h)\) and constant tag depth.
+It preserves the signed sum and gives a sign-preserving bijection
+of the nonzero choices with the nonzero private words.
+\end{proposition}
+\begin{proof}
+Give the data, address table and transition table distinct
+address prefixes. Their combined size in words is
+\[
+                 2^a+2^k2^c(1+2^b).
+\]
+There is one copy of each row, however often the instruction
+occurs. The extended address has \(2+k+a+c+b\) bits. A word
+and a register each have \(2+c+a+b\) bits, with the two extra
+bits recording the sign tests.
+
+One step now takes four accesses. First read the address for the
+instruction and current register. Then read the data at that
+address. Third, read the transition row keyed by the instruction,
+register and loaded word. Its fields include the updated register,
+the original address, the replacement word and both sign tests
+for the updated register. Finally write the replacement data at
+the original address. A read restores the word it found.
+Induction on the old time proves that each group of four
+accesses restores the tables and implements exactly the old
+memory update. At each fixed time all new field bits are
+constants or direct projections, even on incorrect histories.
+The terminal sign tests have formula cost at most three.
+
+Put \(u=\max(n,g)+3\). The table rows and \(4\cdot 2^n\)
+accesses fit within \(2^u\) steps by the first two hypotheses.
+Use the remaining positions as repeated initialization writes.
+The full record width including time is at most \(32h\), and
+\(u\le3h\). Apply the loading argument with \(f=3\) and
+\(2^u+2^g\le9(2^n+2^g)\). This proves the estimate.
+\end{proof}
+The instruction schedule here is fixed across inputs.
+The proposition does not pay for generating a different schedule
+from each compressed description.
+
+\subsubsection{Counting the physical wires}
+One can now realize the signed verifier by a trivalent circuit
+with the short calls still exposed. The point requiring care is
+that a contraction over intermediate records must pay for actual
+bits, including the bits which carry the intermediate addresses.
+
+Let \(N=2^g\), \(g,r\ge1\). For a sort of \(n\) records
+with codes of length \(m\le rg\), let \(s\) count the binary
+diagram operations and \(c\) the bundles of \(r\) short calls.
+We construct a circuit with \(cr\) or fewer such calls. For
+a valid input and \emph{any} output bit string its summed
+weight is one at the encoding of the sorted input and zero
+elsewhere. If \(A\) counts trivalent tests plus private bits,
+the induction gives
+\[
+                A+nrg\le 2s+3cNrg .
+\]
+In particular the estimate is independent of the number of
+levels of the sorting plan.
+
+To see this, retain one wire per computed binary gate. A
+permutation of wires, a discarded wire and a duplicate use
+of a wire need no new gate in this representation. Gate
+equalities force a unique internal assignment. At a leaf the
+\(r\) calls all use the same \(Ng\) proposed address bits.
+Their agreement forces every field of every output record
+from the corresponding input, including its padding. The
+address order used by the diagram is the physical address
+order, since both list all binary words increasingly. A final
+gate tests the stable ordering of the pairs of record and
+address. Only the sorting permutation survives, and
+\(A\le 2s+1+Ng\), as required.
+
+For a shorter list use a leading bit to mark the sentinel
+and pad both sides. Reading the unpadded positions recovers
+the entire proposed output. In a four-pass step on \(n=bk\)
+records there are \(4k+1\) calls on \(b\) records each. On
+each pass every true position occurs in exactly one bucket.
+The padded bucket outputs therefore determine the unpadded
+list. Summing over all Boolean strings at the three intervening
+boundaries costs \(3nm\) private bits. Induction has reserved
+\((4k+1)brg\) bits, which covers \(3nm+nrg\). This proves
+the bound in \texttt{Physical.physical}.
+
+Finally there are exactly as many possible stamped machine
+records as fixed-length codes, since the time set has size
+\(2^k\) and the other fields are full bit strings. Thus the
+input to this sort is always valid. Use the two sign tests
+as the inputs of a single signed table, with value their
+difference. If \(H\) is the diagram and call charge of the
+reader and \(q\) its number of private guess bits, the verifier
+costs at most \(A'=4H+1+q\) trivalent tests and private bits.
+To expose the calls on a circuit with \(E\) external bits,
+make one checked copy of each external bit and share it among
+all the calls. Conversion of the board to a trivalent network
+gives at most
+\[
+                 16A'+28E+12
+\]
+gates in the accounting of \texttt{Shell}, and pending volume
+at most \(crNg\). The resulting contraction is exactly the
+sum over the original branches by \texttt{Physical.machine}.
+
+\paragraph{One table for a list of jobs.}
+The cost of storing a short program can matter more than the
+cost of running it. Suppose, for example, that the same program
+runs once for every vertex, with its initial memory supplied by
+the incident messages. Giving each vertex a different instruction
+number would multiply the size of the table by the number of
+vertices.
+
+Let \(I\) index the jobs, and let \(f(i)\) select a program from
+a finite collection. Program \(d\) takes \(N_d>0\) steps and
+returns a sign in \(\{-1,0,1\}\). Use \(p\) bits to identify
+a job, \(a\) bits for a local address, \(b\) bits for a word
+and \(c\) bits for the register together with an accumulated
+sign. A job starts with the register specified by its program.
+Each bit in its initial memory is a constant, an input bit or
+a choice bit. The same choice bit may occur in several jobs.
+
+Choose \(k,n\) so that
+\[
+    1+\sum_d N_d\le 2^k,\qquad
+    \sum_{i\in I}N_{f(i)}\le2^n .
+\]
+Under the preceding table bounds with address width \(p+a\),
+there is a trivalent circuit with value
+\[
+    \sum_y\prod_{i\in I} v_i(x,y),
+\]
+where \(v_i\) is the output of job \(i\) and \(y\) ranges over
+the original choice bits. For fixed \(A,\kappa>0\), at all
+sufficiently large heights it uses
+\(O((2^n+2^g)h+E+1)\) gates and
+\(O((2^n+2^g)w(g))\) pending volume. All calls have height \(g\)
+and width \(w(g)=\lceil g^{1+\kappa}\rceil\) and are enabled.
+
+To prove this, concatenate the jobs in a fixed order. The table
+receives only a program number and a local time, with one extra
+code for padding. The first instruction reads the starting
+register. The last multiplies the sign accumulator by the
+program output. Both operations apply to a one-step job.
+The table supplies the low bits of an address. The schedule
+supplies its \(p\) high bits directly to the data read and
+write, isolating the memory of each job. Padding preserves
+both the memory and the register. Induction over the list of
+jobs now gives the product for each fixed \(x,y\).
+
+The four-access construction allows this address substitution,
+since each substituted bit is a projection or a constant.
+The signed verifier therefore takes the sum over \(y\).
+For the prescribed width, copy the first \(g\) data bits to
+the enlarged call and fill the other positions with zero at
+both ends. The addresses and the permutation test stay the
+same. This proves the bounds in \texttt{Rom.Banks.shared}.
+The cost of deriving a schedule from variable public reports
+still needs a separate argument.
+
+\paragraph{Packing different keys into one word.}
+Here is the precise extra hypothesis under which one can
+evaluate the short tables at the preceding scale. Include
+the key length in the identity of each table. Suppose there
+are at most \(2^r\) distinct tables with
+\(1+r\le 2^{\lfloor\ell/20\rfloor}\). Assume that the
+designated open bits are projections of \(m\) supplied bits
+or constants. Put \(W=\sum_i W_i\) and
+\[
+ Z=\sum_i F_i+3W+m+
+    \left\lfloor\frac{20\sum_i s_i h^K}{2^{\lfloor\ell/8\rfloor}}\right\rfloor .
+\]
+If \(Z\le2^{2h}\) and
+\(8(2^{\lfloor\ell/20\rfloor}+
+(4+2b)2^{\lfloor\ell/4\rfloor+\lfloor\ell/2000\rfloor})\le h\),
+then for fixed \(A,\kappa>0\) and all sufficiently large \(h\)
+a circuit realizes the contraction of this graph, with the
+power of two applied once outside the circuit. Its gates cost
+\(O(Z+2^g h+E+1)\), and the pending volume is
+\(O((Z+2^gh)w(g)/h)\).
+
+For the proof, concatenate a leading one, the \(r\)-bit
+table number and the key. Each record occupies at most
+\(h/8\) bits. In a word of \(g-5\) bits this uses at most
+half the available space for large \(h\). Add records until
+the next one would no longer fit, then start another word.
+All but at most one word are at least half full. Zero padding
+is unambiguous since a new record must start with one, and
+the table number fixes its length. Thus a single function of
+one word can return the product of all its answers, with
+the empty product equal to one.
+
+The register and program fields need only five further bits
+for the one-instruction program and its sign accumulator.
+Use the shared-table construction above. A single choice bit
+supplies every occurrence of a given message bit. The extra
+\(W\) in \(Z\) pays for these choices. Reading binary digits
+gives a bijection between their assignments and the message
+tapes, so summing over the choices gives the required
+contraction with no extra multiplicity. The word count,
+rounded to a power of two and padded for the input bits, is
+\(O(1+Z/h)\), proving the assertion
+(\texttt{Fiber.Openings.readout}).
+The table-count hypothesis and the implementation of varying
+public plans are still required for a general compression
+step.
+
+\begin{corollary}\label{cor:mode}
+Suppose \(c\ge1\), \(j\le N\), and at most \(N\) pairs of
+data positions are designated. A further input pin, included in
+\(P\), can select between the original computation and a test of
+equality on all those pairs. In test mode equal inputs contribute
+exactly one accepting assignment with sign \(+1\). Unequal inputs
+contribute none. The formula bound increases from \(f\) to \(f+14\).
+\end{corollary}
+\begin{proof}
+Assign each pair to a distinct time and each private bit to a
+distinct time. The two assignments may use the same times.
+Initialize a register bit to one. Keep it set only if the current
+pair agrees and the current private bit vanishes, taking an absent
+check to be true. Use a fixed address and always store the common
+initial word. At time \(t\) the register is one precisely when
+all earlier checks passed. The assignment of private bits to times
+therefore forces the unique all-zero word. The memory history
+remains unique by Proposition~\ref{prop:worker-ram}.
+
+A comparison or a check against zero costs at most three. Joining
+the two checks and conjoining with the previous bit costs three more,
+including that bit's read. The terminal sign tests use this same
+bit and a constant zero. For each formula of the joint machine,
+mask the two alternatives with complementary tests on the mode pin
+and take their exclusive or. Two pin reads, two masks and one
+binary gate add five to the sum of the two formula bounds.
+\end{proof}
+
+For the common layout, \(64kp\le P\) and \(kp>0\) leave room for
+a mode pin. The \(2kp\) designated endpoints occupy the same
+positions in all copies, so their complement is nonempty and
+independent of the copy. Choose one position there for the mode
+pin. Writing that bit in each copy changes only the auxiliary
+coordinates at that position. The local equality tests then use
+the same pairs in every copy. The task plan must be evaluated
+with the resulting auxiliary settings, including the mode bit.
+
+\subsubsection{Applying the reader to a trivalent stage}
+The preceding bound charges the open pins twice, once in the
+keys and once in the input. To see the cost for the stages
+of \cite[\S11]{atg}, suppose a stage has \(2^c\) copies of a
+block with \(B\) gates, \(u\) setting bits and \(f\) free bits.
+Write \(2^nP\) for the total ordinary input length, with \(P\ge1\).
+Group the copies in packets of \(h^K\), where
+\(K\ge6\) and \(K\ell\le c\). Put
+\[
+ S=2^c(B+1),\qquad F=2^nP+2^cu,\qquad W_*=CS/2^N .
+\]
+Both \(S\) and \(F\) are at most the stage cost \(Y\). The
+unit in \(B+1\) can be charged to an ordinary input bit in
+each copy.
+
+Here is how to recover the original value before estimating
+its error. Use one additional vertex of value one in each
+base block. Direct each internal wire from its first end to
+its second, leaving the replica number unchanged. The gate
+incidence bijection gives a unique location for every ordinary
+and setting bit. The two ends of a loop read the same wire
+variable. Transposing the array of wire assignments now
+identifies the contraction with the product over the copies,
+apart from the free bits. Add \(2^cf\) to the exponent of
+each valid descriptor to restore their contribution. The
+exterior list has one entry per valid descriptor, with its
+prescribed permutation and settings. Thus the reconstruction
+is exact even if no descriptor is valid.
+
+Assume exclusion as in the compression argument. The constants
+\(C\ge1\) and \(0<a<1/1000\) can be fixed before the
+precision multiplier \(t\ge0\). Suppose \(Y\le V^{11/10}\),
+\(1\le N\le a\ell\), the descriptor length \(d\) is at most
+\(W_*\), and \(z\le tW_*\). For large \(\ell\), the compression
+gives the two errors at precision \(z\). For each exterior
+shift it gives at most \(2^m\) graphs with
+\(2^{\lfloor\ell/16\rfloor}m\le W_*\), each with total
+internal width at most \(W_*\) and exponent of magnitude at
+most \(Sh\). Across the exterior list the number of surviving
+paths per output is at most
+\(2^{d+m+\lfloor W_*\rfloor}\).
+
+In each such graph the settings can be exposed as ordinary
+input pins. This makes one choice of wiring work for every
+descriptor using that graph. Its exact reader budget is
+\[
+ Z=2F+3W+\left\lfloor20S/2^{\lfloor\ell/8\rfloor}\right\rfloor
+ \le 2F+23W_* .
+\]
+Indeed \(N\le\lfloor\ell/8\rfloor\). In particular \(Z\le
+(2+23C)Y\le V^2=2^{2h}\) eventually. The bound on the
+length of one record also fits for large \(\ell\). This leaves
+the number of distinct tables to check. The result
+\texttt{Stage.probed} supplies the keys and proves that if
+their tables admit the labels above, the same circuit evaluates
+that graph for every compatible input. Distinct labels for
+all vertices suffice when there are at most \(2^r\) vertices.
+In general, bounding the number of distinct tables and
+implementing the choice of graph within the public budget
+remain separate obligations.
+
+\paragraph{Choosing the number of rounds.}
+Here \(n=\ell^4\) as in the compression step. The count of ordinary pins \(e=2^nP\) also gives a lower
+bound on the amount of hardware. The port bijection and
+trivalence give \(e\le3S\), regardless of how many free bits
+the original stage has. Take the largest integer
+\(N\le\lfloor a\ell\rfloor\) for which \(e2^N\le6CS\).
+For large \(\ell\) the choice \(N=1\) is available. Put
+\(D=Yh^{-a}+e\). Then
+\[
+                 e/6\le W_*\le 2CD .
+\]
+Indeed, at the upper cutoff \(h^a\le2^{N+1}\), and otherwise
+maximality gives \(6CS< e2^{N+1}\).
+In the layout of \cite[\S11]{atg}, \(64E\le e\), whence
+\(2048E\le192W_*\). The precision multiplier can therefore
+be fixed at \(192\). The descriptor and settings use a
+subpower number of bits. Since \(V\le e\) eventually, this
+gives \(d\le W_*\) and \(F\le2e\).
+
+Consequently \(Z\le(4+46C)D\). With
+\(g=h-(A+10)\ell\), we have \(2^gh\le V\le D\)
+and \(w(g)\le2h^{1+\kappa}\). Substitution in the reader
+bound gives \(O(Dh^\kappa)\) for the gates and call volume
+of each fixed graph with short labels. Each call has the
+required height and width and is always enabled. The
+power of two is applied once per graph, with exponent of
+magnitude at most \(Sh\le V^3\). The statement
+\texttt{Stage.paid} chooses \(a\) before \(A\) and
+\(\kappa\). It does not sum the costs of these circuits over
+the graphs. A uniform implementation of that sum, with the
+required bound on the number of factors per block, is the
+remaining issue even when the labels fit.
+
+\paragraph{Making the exponent public.}
+For a fixed input descriptor \(\theta\), write \(j_i\) for the exponent
+of graph \(i\) in its expansion and \(B_i(x)\) for its unscaled
+sum of products. Pull the original permutation of \(x\) outside
+this expression. Since \(V=2^h\), the bound \(|j_i|\le V^3\)
+permits a sign bit, an endpoint bit and \(w=3h\) low bits. The
+endpoint bit sets the magnitude to \(2^w\) regardless of the low
+bits. Encode that endpoint with all low bits zero, and zero with
+positive sign. Denote the resulting encoding by \(c\) and the
+decoder by \(d\). Every word decodes in range. Now
+\[
+   \sum_i 2^{j_i} B_i(x)
+     = \sum_t 2^{d(t)}
+         \sum_{i\,:\,c(j_i)=t} B_i(x).
+\]
+The restriction in the inner sum is essential. Using the test
+\(j_i=d(t)\) would count the endpoint and zero more than once.
+This is the identity used by \texttt{Scale.public\_sum}. It holds
+before any error estimate. The new public bits and the circuits
+for reading them increase a control bound \(f\) to \(f+2w+2\).
+Given a repeated reader for the inner sum, composing its pin
+permutation with the old one costs at most \(2^{3n+1}\) gates,
+by testing every possible intermediate index for each pair of
+indices. This is \(V^{o(1)}\) since \(n=\ell^4\).
+
+\paragraph{How many different tables are needed?}
+For a common local rule, a key needs only the live input positions
+and the bits selected from its incoming wires. Suppose there are
+at most \(2^r\) rule labels, \(2^c\) different masks of live positions
+and \(a\) wire slots, with each width in \(\{0,\ldots,m\}\),
+where \(m+1\le 2^u\). The rule label, mask and width vector
+determine both the key length and its signed table. This gives
+at most \(2^{r+c+ua}\) distinct tables. Names of external pins
+affect the wiring and contribute no extra factor to this count.
+The sum of the key lengths is the number of live input positions
+counted with multiplicity plus the sum of the slot widths.
+In a restored graph the latter sum counts each message twice.
+The argument in \texttt{Front.Uniform.ready} requires a common
+rule and a wiring of the live positions. The estimate becomes
+useful only when the indicated parameters stay small through
+the successive changes of graph.
+
+\paragraph{Paying for the private histories.}
+Consider a fixed list of \(I\) jobs using a catalogue of \(D_0\)
+programs. Each job runs for \(2^k t\) steps with \(t>0\).
+Use \(d\) bits to encode a history record in order and feed
+\(e'\) more bits per step from pins, shared choices or constants.
+Write \(Q\) for the number of input and shared choice bits
+together. With \(B_k=15\cdot 2^k(k+1)^2\), the sufficient bounds in
+\texttt{Scheme.checked} are
+\[
+  I B_k\le 2^\eta,\qquad 1+D_0B_k\le 2^s,\qquad
+  s+5t(d+e')+5\le g,\qquad
+  \eta+3\le 3h,\qquad 2Q\le 2^\eta h .
+\]
+The extra private choices for the histories occupy
+\(I2^ktd\) bits. They fit in the unused space since
+\(2^k\le B_k\) and \(5td\le g\le h\). For each fixed
+assignment of shared choices, concatenation is a bijection
+from the list of private histories to one word. Thus the sum
+over this word gives the product of the individual signed results.
+The assignment of shared choices is summed only once.
+The resulting trivalent circuit uses
+\(O((2^\eta+2^g)h+E_0+1)\) gates for \(E_0\) physical pins
+and has call volume \(O((2^\eta+2^g)w(g))\).
+These bounds apply to a supplied list of programs. Producing a
+list that evaluates every inner sum above within the stated
+budget remains necessary.
+
+\paragraph{Selecting several private histories at one public exponent.}
+A single dictionary suffices for a restricted family of repeated
+trivalent stages. In \texttt{Private.prescribed}, fix the public
+shift and the reported exponent. Use \(m\) private bits to choose
+a graph and \(w\) more for its internal wires. Require the prefix
+to name an existing graph with the reported exponent. Require
+also that all the unused wire bits are zero. Each assignment
+is now represented once, even when the graphs have different
+widths. Summing over this code evaluates the signed inner sum
+without duplicating a choice shared by two jobs. In the stated
+stage range the construction preserves both entrywise error
+bounds at \(2048E\). The selection circuit for \(n\) packets of
+\(b\) bits has the explicit upper bound
+\[
+ nb\,2^m(3m+3)+2^m(3m+3w+5).
+\]
+The factor \(2^m\) arises from selecting a table entry for every
+prefix. The bound on the length of a prefix alone does not make
+this a cheap operation.
+
+One can instead give each packet bit its own list of \(2^d\) pins.
+Suppose \(G\) gates jointly compute the addresses, the acceptance
+flag and the mask of active wire bits. At each internal node of
+a binary tree a Boolean choice takes three gates. There are
+\(2^d-1\) internal nodes per bit. Testing the unused positions and
+combining the flags gives the bound
+\[
+ G+3nb(2^d-1)+3w+2.
+\]
+For example, when all prefixes and wire bits are allowed and
+each position chooses between two pins using one specified
+prefix bit, one may take \(G=0,d=1\). The positions can use
+different prefix bits. The result \texttt{Private.execute}
+implements such choices under the tag and size bounds. To apply
+this to the full compression one still needs short lists and
+inexpensive addresses and masks for the actual graphs, with
+the required control over public settings and work in each block.
+
+\paragraph{Grouping the copies.}
+Suppose a stage has \(2^c\) copies, each with \(2^b P\)
+ordinary pins and \(u\) settings. For \(0\le k\le c\), split
+each copy index into a group index and a \(k\)-bit suffix.
+Concatenating that suffix with the old \(b\)-bit address
+gives the same pin map in every group. This permutation is
+independent of the descriptor. In particular,
+\[
+  2^{c-k}\,2^k(2^bP+u)=2^c(2^bP+u).
+\]
+Give each group a separate public field for its exponent.
+Once the paths are fixed, the field of every contributing
+group is forced. The header accepts exactly when the fields
+and the old shift give the reported exponent. Summing over
+the permitted fields and the independent paths therefore
+recovers the product of the local sums.
+
+More precisely, suppose the local graphs have the required
+dictionary and packet bounds. For a group with \(m\) choice
+bits, \(w\) wire bits, \(q\) packets of width \(a\) and a
+routing circuit of \(g\) gates, the total charge in
+\texttt{ProductPaths.bundle\_charge} is the original pin
+count plus the lengths of the new fields plus
+\[
+       2^{c-k}\bigl(10g+q(6+a+1)+m+w\bigr).
+\]
+If the local sums equal the replica tensor and the combined
+exponents lie in range, \texttt{ProductPaths.evaluation\_exact}
+recovers the original stage. The general application still
+requires the local approximation estimates, a cheap header
+test and a circuit for the routing choices within this charge.
+
+\paragraph{Which stages need a new computation?}
+There is a useful exact case of the tagged conclusion.
+With \(P>0\), keep the original trivalent block and use an
+empty set of calls. If the block has \(a_0\) gates and \(f_0\)
+free bits, the new gate count is \(4a_0+f_0+12\). The old
+cost includes at least one ordinary pin, so the new count
+is at most sixteen times the old cost. For an increase from
+\(2^b\) to \(2^v\) elementary factors, group \(2^{v-b}\)
+copies, where \(b\le v\le n\). The new settings are just
+the old settings in a fixed order. Each row of the permutation
+matrix is a fixed old row. No new controls are needed and the
+total charge does not increase. The last observation also
+applies to a tagged block whose calls all have the same
+height and width.
+
+In particular, if \(Y\le D h^\kappa N(\ell+1)^r\), the
+required charge follows with a factor of sixteen and both
+errors vanish. For \(\kappa\ge a\) this already works with
+\(N=1,r=0\), since \(Yh^{-a}h^\kappa\ge Y\). The descent
+requires \(\kappa<a\), where this argument alone is insufficient.
+
+For the remaining stages, suppose the inner sums are products of
+copies of a single signed computation as above, with the specified
+settings and permutations of subpower cost. Write \(J_0\) for
+the number of copies and \(\eta\) for their common clock bound
+in bits. In the notation of \texttt{Scale.heavy}, the extra work
+estimate to prove is
+\[
+              J_0\,2^\eta h\le D N(\ell+1)^r .
+\]
+Indeed \(2^g h^{10}=P\) once \(g=h-(A+10)\ell>0\).
+Even if each elementary factor has a separate copy, the
+padding \(J_0 2^g h\) costs at most \(e\). The ordinary pins,
+settings and constant terms each cost at most another \(e\)
+eventually. Replacing \(N\) by \(N+4\) pays for all four terms
+before conversion to gates and call volume. This calculation
+leaves the construction of the signed computation, including
+its list of jobs and the bound on its number of elementary
+factors, as a hypothesis.
+
+\paragraph{The threshold for a strict decrease.}\phantomsection\label{sec:strictthreshold}
+For \(h>1\) and \(0\le4\kappa<a\), solving the affine inequality
+\(Y\le (Yh^{-a}+e)h^{4\kappa}\) gives precisely
+\[
+            Y\le \frac{e h^{4\kappa}}{1-h^{4\kappa-a}}.
+\]
+Below this threshold the stage itself suffices with zero error.
+A second simplification applies regardless of size. Multiply
+all gate tables of arity zero into one constant table, keeping
+the wiring of every other gate. If the number of incident ports
+is \(s\), at most \(s\) gates of positive arity remain. Folding
+only when there are more than \(s+1\) gates cannot increase cost.
+The settings and the tensor on every row are unchanged. With a
+nondecreasing descriptor budget and a gap at most two,
+\texttt{Bottom.narrow} thus reduces the single-step assertion to
+stages above the threshold with at most \(s+1\) gates per block.
+Indeed, perform the fold, test the threshold at the new cost,
+and use monotonicity of the affine bound in the entering cost.
+
+For the initial block, move the factor contributed by its free bits
+to the constant public exponent. The cost per copy is then at most
+\(1+2P+4w\) for \(w\) internal wires. Including the fixed board
+as in Proposition~\ref{prop:cheap-block}, one obtains an exact
+replacement whenever \(8w\le Ph^\epsilon\) and the original cost
+is at most \(V\), for all sufficiently large scales
+(\texttt{Acceleration.low\_wires}). This permits many gates of
+arity zero. It leaves open the case of many internal wires.
+
+\subsubsection{Signed tables with a fixed list of sources}
+There is a concrete program for a product of at most \(N\) signed
+tables of arity at most three. Each argument reads a specified pin,
+a private bit or a constant. Fix the sources and the tables when
+constructing the graph. Assign the tables to distinct times and
+put the constant one at every unused time.
+
+Use two register bits \((a,b)\), initially \((1,0)\), to record
+whether the running product is positive or negative. Write \(p,q\)
+for the two sign tests of the next table. The update is
+\[
+ (a,b)\longmapsto
+ ((a\wedge p)\vee(b\wedge q),\ (b\wedge p)\vee(a\wedge q)).
+\]
+Indeed a positive entry leaves the pair unchanged, a negative one
+exchanges the bits and zero clears both. Induction gives the signed
+product, including zero. The memory address and word widths are zero.
+
+For each of \(p,q\), a test on three bits is a choice between two
+binary truth tables according to the first bit. Each binary table
+costs three including its two reads. Reading the first bit twice,
+masking and adding costs five more, giving eleven. A next-register
+bit costs at most \(27\). To give a defined answer even on
+inconsistent guesses, read the positive bit first and report a
+negative sign only if the positive bit is clear and the negative bit
+is set. The two terminal tests therefore cost at most \(55\) each.
+With the equality mode, the resulting formula bound is \(69\).
+
+Thus \(s+2\le h^D\), \(69\le h^D\), \(P,j\le N\) suffice for
+the width, instruction and private position estimates. Indeed
+there are \(j+2N\) private bits. The other hypotheses on \(h,N\)
+remain unchanged. The list can use arbitrary fixed source indices.
+A data-dependent list would need circuitry to find the requested
+sources, or a reduction to checks with fixed indices.
+
+\paragraph{Permuting bundles before the tests.}
+The list of source indices can include outputs of a fixed arrangement
+of binary switches. At each layer a control bit \(c\) chooses
+between two specified sources \(x_0,x_1\). Guess the output \(y\)
+and use two ternary tables. For \(b=0,1\) the table reads
+\((c,x_b,y)\) and vanishes precisely when \(c=b\) and
+\(x_b\ne y\). Otherwise it returns one.
+Both tables pass exactly when \(y=x_c\).
+
+Work from the input layer towards the output. The previous layer
+fixes every source of the next one, so there is exactly one
+successful history. Conversely an incorrect history first differs
+at a layer whose sources are correct, and a table there vanishes.
+Thus multiplying the checks into the original signed product and
+summing over the history gives its exact value on the routed
+inputs. This remains true term by term with the private choices
+held fixed. In equality mode the history bits are forced to zero
+along with the other private choices.
+
+For \(2^n\) bundles of \(q\) bits, the two-way recursive
+permutation network has \(2n\) layers. The choice at a switch
+is shared across the bundle. Hence \(2n2^n q\) additional private
+bits and twice as many ternary tables suffice. The \(n2^n\)
+controls use at most \(P/h\) positions when \(n\le h\),
+\(2^n q\le P\) and \(q\ge h^2\). These are counts for one
+permutation. They do not give the running time to produce the
+settings.
+
+More explicitly, take \(E_0\ge1\) and suppose both the initial
+table count and the private bit count are at most \(P h^{E_0}\).
+If \(h\ge512\), the larger augmented count is bounded by
+\[
+ P h^{E_0}+4n2^n q\ \le\ 5P h^{E_0}\ \le\ P h^{E_0+1}.
+\]
+For \(D\ge2\), \(A\ge4D+1+E_0+1\), \(P h^A=2^h\) and
+\(s=h-\ell(4D+1)\ge0\), this fits the \(2^s\) steps.
+Also \(s+2\le h^D\) and \(69\le h^D\), so the same elementary
+size bound applies. The topology is chosen before the permutation. The
+mode bit is written before evaluating the side data, so that the
+side computation sees exactly the settings used by the block.
+To apply this construction to every shortened graph one still
+needs a supply of descriptions and a splitting of the private
+assignments into tasks executable with those fixed input sources.
+The split retains separate occurrences even when their side
+data agree.
+
+\paragraph{Changing the signed tables.}
+The controls can select the truth tables as well as the bundle
+permutation. For each distinct signed table on three bits supply
+two bits per entry, recording whether the value is nonzero and
+whether it is negative. The same sixteen settings may serve every
+occurrence of that table.
+
+\begin{lemma}\label{lem:programmable-table}
+For each table occurrence four additional private bits and
+twenty fixed ternary tests suffice. The additional bits have a
+unique consistent assignment, and the product of tests is the
+selected entry on that assignment.
+\end{lemma}
+\begin{proof}
+For inputs \(x,y,z\), guess four bits \(m_{ab}\). Four ternary
+tests impose \(m_{ab}={\bf 1}_{(x,y)=(a,b)}\).
+For each triple \((a,b,c)\) use two further ternary tests.
+Both give one unless \(m_{ab}=1\) and \(z=c\). In this case the
+first returns the nonzero bit as an integer, and the second
+returns minus one for a negative entry and one otherwise.
+Exactly one triple contributes its selected value. This also
+handles a zero entry, since its first test vanishes.
+The comparison bits are determined by the old private word
+and the incoming pins. They introduce no multiplicity even
+when several old words have identical input bits.
+\end{proof}
+
+If the original choice count and the number of tables are each
+at most \(P h^{E_0}\), the counts after this substitution are
+bounded by \(5 P h^{E_0}\) and \(20 P h^{E_0}\), respectively.
+For \(h\ge512\) the preceding clock calculation applies with
+\(E_0+1\), hence \(A\ge4D+E_0+3\) suffices under the same
+layout hypotheses. The input sources are still fixed.
+One must still pay for the descriptions of all distinct tables,
+the settings of the router and the computation of both.
+
+\subsubsection{Repeated reads of one bundle}
+A permutation can supply an arbitrary request map if the
+worker reserves an additional position for every request.
+Keep the original positions and the request positions disjoint.
+Start with the identity permutation. To add a fresh request \(i\)
+for source \(a\), interchange \(a\) and \(i\) in the output of
+the current permutation. This inserts \(i\) in the cycle containing
+\(a\), leaving all unused request positions fixed.
+
+Guess a bundle at each request position. Compare it to the
+bundle read through the final permutation at that position.
+There is no comparison at an original source position. The
+newest request must agree with its source, since just before
+insertion its position was fixed. Once these two values agree,
+interchanging them has no effect on any read. Removing the
+newest request therefore recovers the preceding system of
+equations. Induction gives exactly one valid assignment, with
+each request equal to its intended source. Neither the permutation
+nor its controls depend on the contents of the bundles.
+
+For \(b\) sources and \(r\) requests of width \(q\) this takes
+\(rq\) additional bits and \(rq\) comparisons. With
+\(b+r\le2^n\) and \(2^nq\le P\), the two counts after programming
+the tables and adding the comparisons are at most \(6Ph^{E_0}\)
+and \(21Ph^{E_0}\). The same clock as for the programmable tables
+therefore works. This applies to repeated requests for entire
+bundles. Gathering arbitrary subintervals within bundles has
+a separate cost.
+
+\paragraph{Room for the controls.}
+Take the same rail positions on all copies and fix one spare
+position for the mode bit. Write \(U\) for the set of distinct
+table labels. If \(n\le h\), \(q\ge h^2\), \(2^nq\le P\),
+\(h\ge512\) and \(32|U|\le P\), then
+\[
+ n2^n\le P/h\le P/512,\qquad 16|U|\le P/2.
+\]
+The rails use at most \(2kp\le P/32\) positions. Since
+\(P\ge h^2\), there is room for the mode, all the switch bits
+and one table per label. Embed the switch and table indices
+in the remaining positions once. A copy may write its own
+values there. Writing the mode last preserves those values.
+
+For a fixed public choice, put the request map and the tables
+on these pins before evaluating the side computation.
+Only the other auxiliary inputs may still depend on the
+two message strings. When the strings agree, the worker reads
+exactly the instructions used in the side computation.
+Replacing an ideal local computation by this worker preserves
+the message and gives a sign-preserving bijection of the
+contributing histories. Consequently a division into local
+tasks for the requested computations suffices. This argument
+allocates positions. It leaves open the construction of the
+division and the time to generate the instructions for every
+shortened graph.
+
+\paragraph{A short index can hide an expensive digit.}
+In the side computation fix an input and a shift \(s\). If there
+are \(n\) bits of diagonal indices, the integer coefficient \(z\)
+is a sum of at most \(2^n\) terms in \(\{-1,0,1\}\). Write
+\[
+  2^s z=\sum_{t=0}^n 2^{s+t}\operatorname{sgn}(z)
+        \operatorname{bit}_t(|z|).
+\]
+The last digit is needed when \(|z|=2^n\).
+Each summand has just one diagonal index, the empty word. Hence
+\(H\) possible shifts require at most \(H(n+1)\) such terms,
+with equality of values for every input. The same expansion
+works after any substitution of values for the external pins.
+
+Under the size bounds of the side computation,
+\(H\le 2^{4\cdot 2^l+2}\) and \(n+1\le 2^{2\cdot 2^l+2}\).
+Thus \(6\cdot 2^l+5\) bits suffice to index these terms and
+reserve a further code for the identity. The estimate in
+\texttt{Public.digit\_rates} also pays for any prescribed
+subpower bound on the local word at sufficiently large scales.
+An index for \(t\) does not give the value of the digit.
+It may still require evaluating a sum over the original
+diagonal assignments. A single bounded program for these
+inputs remains to be constructed.
+
+\paragraph{When do two sets of histories match?}
+Fix the public choice, the input and the message. Write
+\(f:I\to\{-1,0,1\}\) for the weights of the proposed histories
+and \(g_w:B_w\to\{-1,0,1\}\) for the local weights at worker
+\(w\). We seek a bijection preserving signs between the nonzero
+histories of \(f\) and the nonzero tuples of the independent workers.
+Equality of signed sums alone loses information. Two histories
+of opposite signs have the same sum as no histories at all.
+
+For finite sets the exact criterion is
+\[
+  \sum_i f(i)=\prod_w\sum_{b\in B_w}g_w(b),
+  \qquad
+  \sum_i |f(i)|=\prod_w\sum_{b\in B_w}|g_w(b)|.
+\]
+Indeed, expanding each product gives the corresponding sum over
+tuples. If the signed sum is \(S\) and the absolute sum is \(T\),
+there are \((T+S)/2\) positive histories and \((T-S)/2\) negative
+ones. Match the two classes separately. Conversely any such matching
+gives both equalities. In \texttt{Worker.tasks\_iff\_products}
+one can take one task per worker in the reverse construction.
+For the application the same program must give these identities
+for every input and message. The matching argument does not
+construct that program.
+
+\paragraph{Reading from any offset.}
+If \(q\le 2^d\), one can use the same layout for all \(q\)
+possible starting positions of each requested word. For a request
+with offset \(s\), at layer \(a\) the bit at position \(t\)
+copies the previous bit at \(t\) or at \(t+2^a\) modulo \(q\),
+according to bit \(a\) of \(s\). After \(a\) layers the displacement
+is \(s\bmod 2^a\). Indeed the next displacement adds precisely
+\(2^a\) times the next binary digit. This proves the assertion
+for any positive width, including widths that are not powers
+of two. If a requested interval ends within this word,
+its bits occur at the beginning of the output in the required
+order. A crossing of a word boundary still requires splitting
+the interval or supplying a second word.
+
+For each bit the signed table is the indicator that the guessed
+output agrees with the selected input. A single label sets the
+choice for all positions of a word in that layer. The tests
+force every intermediate word by induction, with no loss or
+gain in the number of nonzero histories. For \(r\) requests
+there are \(rdq\) new choices and as many tests, with \(rd\)
+labels. If \(rq\le P\), \(d\le h\), \(h\ge64\) and \(q\ge h^2\),
+then \(rdq\le Ph\) and \(64rd\le P\). Thus a previous label
+count of at most \(P/64\) still fits the control allowance.
+For \(e\ge1\) the bound \(Ph^e\) on each of the two original
+counts can be replaced by \(Ph^{e+1}\) before programming the
+tables and routing the words.
+
+\subsection{Eliminating the last tagged permutations}\label{sec:elimtag}
+\label{sec:tagfinish}
+
+The descent can leave a graph with tagged permutations in its
+last layer. Here is a quantitative bound for eliminating them.
+It applies even when calls share inputs.
+
+\begin{lemma}\label{lem:last-tags}
+Let a finite trivalent network with ternary entries have an extra interface of \(s\)
+binary pins. On that interface impose a list of tests, with
+the inputs of each test read from pins or constants. Test \(i\)
+takes \(2^{g_i}\) input words \(x\) and output words \(y\) of
+width \(w_i\ge1\), an address array \(a\) and one enable bit.
+If enabled it requires \(a\) to be a permutation and
+\(y_j=x_{a_j}\). Otherwise it requires \(x=y=0\) and \(a\)
+to be the identity. Sum over the interface after imposing the
+tests. If \(g_i\le\ell^2\) for every test, the same contraction
+has a trivalent realization with additional charge at most
+\[
+ 4s+12+1024(\ell+1)^8\sum_i 2^{g_i} w_i .
+\]
+Here the charge is four times the vertex count plus the number of
+free binary variables, as in \texttt{Acceleration.Graph.Net}.
+\end{lemma}
+\begin{proof}
+For the enabled test sort \((a_j,y_j)\) by address and compare
+the sorted list with \((j,x_j)\). Equality of these lists forces
+each address to appear exactly once. Conversely a permutation
+with the required word values gives equality. For the disabled
+test compare the two lists directly with their prescribed
+constant data. Selecting the required answer uses three binary
+gates.
+
+For clarity, let \(g=g_i,\ w=w_i\). In an odd--even merge, split
+both sorted halves by parity, merge the two pairs recursively,
+interleave and compare the adjacent slots starting at the second
+slot. For every threshold, in each input half the initial run
+below the threshold has either equally many even and odd slots
+or one more even slot. In the two recursive results the counts
+therefore differ by zero, one or two. The final adjacent
+comparisons correct the only possible inversion for the threshold.
+This proves correctness by induction and each comparison preserves
+multiplicities. A bound on the number of comparisons in the sort
+is \(2^g(g+1)^2\), by summing the merge costs over the levels.
+
+The binary circuit uses at most \(c=g(3g+4)+1+6(g+w)\)
+gates per comparison including both output selections.
+A whole list equality takes at most \(d=2^g(3(g+w)+3)+1\).
+Consequently both branches and the selector fit in
+\(b=2^g(g+1)^2c+3d+4\) gates. The bound
+\(16(b+1)\le1024(g+1)^4 2^g w\) follows by expansion for
+\(w\ge1\). To implement the conjunction, work backwards through
+the circuit, joining each binary truth table to its output and
+copying its inputs. Each step costs at most sixteen units.
+Preparing the pins, constants and final test costs at most
+\(4s+12\) more. The internal sum is exact because each truth
+table forces its output. Closing these pins against the old
+network sums over the specified interface. Finally use
+\(g+1\le(\ell+1)^2\).
+\end{proof}
+
+The last entering height \(g_n\) may itself exceed \(\ell^2\).
+The next height is below \(\ell^2\), so the recursion gives
+\(\lfloor t g_n\rfloor<\ell^2+b\). With \(t>0\) fixed, set
+\(J=\lceil(b+1)/t\rceil+1\). Then \(g_n\leq(J\ell)^2\).
+Apply Lemma~\ref{lem:last-tags} with \(J\ell\) in place of \(\ell\)
+to the parent calls and all pending calls of height at most \(g_n\).
+After including the extra interface in the accumulated charge \(X\),
+the bound for the resulting stage is
+\[
+     X+1024(J\ell+1)^8(Y+U_n),
+\]
+where \(Y\) is the pending volume and \(U_n\) the parent volume.
+The attachment uses the existing pins. Summing the newly attached
+tests first imposes exactly the parent conditions on each assignment.
+Thus the stage has the same contraction and replica count.
+
+In the schedules under consideration, let \(h=2^\ell\),
+\(D\geq1\), \(\kappa>0\), \(8192t^\kappa\leq1\), and
+\(0<t\leq1/2\). The fit bounds are
+\(U_i\leq 2\cdot8192^i\lceil Dh^{2\kappa}\rceil\).
+If \(X+Y\leq C(\ell+1)^a\sum_{i=0}^n U_i\) for fixed \(C,a\),
+the geometric sum bounds the displayed charge by
+\(O((\ell+1)^{a+8}8192^n Dh^{2\kappa})\).
+Since \(1\leq g_n\leq t^n h\), we have \(8192^n\leq h^\kappa\).
+For all sufficiently large \(\ell\), the polynomial factor with
+its constant is at most \(h^\kappa\). This gives \(Dh^{4\kappa}\)
+at the last entering height. The bound on \(X+Y\) must still be
+met by the earlier layers.
+
+In
+\texttt{Bottom.Layers} each preceding layer supplies the actual
+opening and closing signed sums on its assigned pins, a bound on
+the lengths of the assignments, the placed discarded graphs and
+the hardware costs. These inputs give the two error estimates
+and the new block size after eliminating the last tags.
+The conditional theorem \texttt{Bottom.acceleration} still
+requires such layers uniformly over the stages.
+
+\paragraph{Exposing switchable calls.}
+A physical slot can be exposed even when its enable bit varies.
+When disabled, require zero at every input and output bit and
+the identity address at every position. One two-input condition
+per field bit tests that the slot is enabled or the bit has its
+required value. The ordinary tagged permutation on the disabled
+data with this address has weight one. For an enabled slot the
+guards impose no restriction. Thus the replacement is exact
+on each assignment.
+
+Suppose the selected slots number at most \(m\), with common
+height \(g\), width \(w\ge\max(g,1)\), and all remaining
+heights at most \(g\). For \(B\) old gates and \(F\) external
+and setting bits, \texttt{Disable.extract\_bank} gives \(m\)
+exposed parents and a remaining circuit of at most
+\[
+                 8B+48m2^gw+4F+12
+\]
+gates. Only the selected physical slots are subtracted from the
+old pending volume. This estimate uses the count of physical
+slots, which can exceed the maximum number enabled at one time.
+
+\paragraph{Compacting the enabled calls.}
+For \(m\le CK\) selected slots, one can expose only \(K\)
+parents if at most \(\lfloor K/2\rfloor\) are enabled on every
+assignment of nonzero core weight. Here \(C\ge1\) is fixed
+and \(K>0\). The same circuit works across all settings satisfying
+this condition. Use the matching record of \texttt{Clock.verifies}
+to send the active payloads to distinct outputs. Each payload
+contains the two data arrays and the address, hence has
+\(2^g(2w+g)\) bits. Check the rejected positions by the disabled
+guards, and fix the empty outputs to zero data with the identity
+address. The matching has a unique accepting record. Every
+nonzero old assignment consequently has exactly one extension,
+and the signs agree. Other pending calls keep their heights
+and widths. With all calls dropped, an old bound of \(2^z\)
+on the surviving assignments at a setting becomes at most
+\(2^{z+E_0}\), where \(E_0\) counts external data bits.
+
+For timestamps of width \(3\cdot2^\ell\), take
+\(m<2^{3\cdot2^\ell}\), \(K\le2^{3\cdot2^\ell}\) and
+\(\ell^2\le g\le w\). For sufficiently large \(\ell\),
+\texttt{Pack.compact} and \texttt{Pack.linear} bound the
+remaining circuit by \(8B+C'K2^gw+4F+12\) gates. The
+constant \(C'\) depends on \(C\) and the fixed advice degree.
+The control cost divided by \(K2^gw\) tends to zero. The
+payload and guard costs need only be bounded by a fixed
+multiple of it.
+
+The occupancy hypothesis has a useful sufficient condition.
+Group \(d2^j\) copies into \(2^j\) cells of size \(d\).
+For one descriptor let \(n_i\) bound the number enabled at
+copy \(i\) on every nonzero assignment. Suppose
+\[
+       d\ge16C,\quad d n_i\le CK,\qquad
+       \sum_i n_i\le 2^j K/16 .
+\]
+Sort the counts in decreasing order, breaking ties by the
+old index, and deal cyclically to the cells. Each cell's sum
+is at most the largest count plus the average cell sum,
+hence at most \(K/8\). The direct union of the old circuits
+realizes this regrouping, and permuting the factors and their
+inputs preserves the signed sum. This is the content of
+\texttt{Gang.regrouped} and \texttt{Gang.room}. It requires
+the descriptor counts and leaves their computation to the
+controller.
+
+\paragraph{Recovering the control record.}
+A permutation of the unused addresses would multiply the
+contraction if the verifier accepted every such permutation.
+To prevent this, attach a distinct nonblank label to each
+occupied position and prescribe increasing order on the
+remaining positions. Given two injective placements of the
+same labels, the occupied addresses have forced partners.
+The two complements have the same size, so there is exactly
+one order-preserving bijection between them. The activity
+flag is forced by whether a nonblank position exists. For an
+empty batch the flag is off and the address map is the
+identity. Summation over the address bits therefore leaves
+exactly the equality test on the indexed payloads, including
+the flag test (\texttt{Scan.exact\_call}).
+
+The check uses the actual address bits of the call.
+\texttt{Scan.dynamic} verifies repeated reads at those
+addresses from a variable table of \(2^g\) entries of \(2g\)
+bits. The check of the activation bit, labels and blank
+order is \texttt{Scan.verify}. These are costs for the
+individual checks in the delay range. A complete controller
+must still generate the placements and pay for all checks
+together.
+
+The test for a gap in a clock of \(s\) bits admits a linear
+implementation. In increasing order two consecutive words
+first differ by a change from zero to one. All following
+positions change from one to zero. Conversely this pattern
+adds one to the first word. Testing the order and excluding
+this pattern detects a gap in at most \(9s+1\) binary gates
+(\texttt{Clock.Faster.gap}).
+
+For the first smaller call put \(k=\operatorname{first}(W,b,g)\)
+and \(w_k=\lceil k^{1+\kappa}\rceil\) at parent height \(g\). Fix \(W>0\), \(b\),
+\(0<\kappa\le1\), \(0<d<1/10\) with
+\(1+18d<(1+\kappa)(1-d)\), and \(\epsilon>0\). Let
+\(t=2^{-W}\). For sufficiently large \(g\), every integer
+\(l\) in
+\[
+           (t/2)g^{1-d}\le l\le (2/t)g^{1-d}
+\]
+admits the board of \texttt{Batch.child}. It uses one
+switchable data call. The trivalent gates and private bits
+cost at most \(C2^k w_k\) for a fixed structural constant, and
+the other calls at height \(l\) have total volume at most
+\(\epsilon 2^k w_k\). The board is common to all placements.
+On a list covering every padded input word,
+\texttt{Batch.acts} proves equality of the payloads by
+testing every group. A discrepancy in a word gives a
+vanishing factor in any group that sees it. This does not
+yet provide the controller that supplies the placements.
+
+\paragraph{Summing histories with the same public record.}
+A local equality of payloads alone would not justify inserting a
+board in an outer sum. The next comparison can test the counts
+written by the current choice. Fix a parent and its visible
+input. For a choice \(j\), let \(r_j\) denote its reported fields
+and \(s_j\) its original coefficient, including its internal sum.
+Let \(a_{j,y}\) be the score of the trivalent board times the
+product of the values of its attached calls for a private
+assignment \(y\). The identity in \texttt{Split.weighted} is
+\[
+   \sum_{j,y} a_{j,y}\,\varphi(r_j)
+       = \sum_j s_j\,\varphi(r_j)
+\]
+for every real test \(\varphi\) on the fields. Indeed, for fixed
+\(j\), the private bits split bijectively into the two sets of
+choices and the internal wires. The board evaluation and the
+payload test give \(\sum_y a_{j,y}=s_j\). The recorded fields
+remain fixed during this sum. Taking the indicator of a single
+record proves equality separately for each public record,
+even when coefficients of opposite signs occur.
+
+At a height with parent payload \(P_0\), the installed child
+positions have total payload at most \(2CP_0\) in the layout
+of \texttt{Driver.rack}. If a list of positions has payload
+at most \(C_1 P_0\), allowing each child a delayed volume
+fraction \(1/(2C_1)\) leaves half the parent budget for
+other delayed calls. The choice of the delayed height in
+\texttt{Driver.schedule} is compatible with the given schedule.
+The assembly in \texttt{Driver.compile} still requires an outer
+circuit that supplies the positions and the reports, bounds
+the number of switches on every nonzero branch, and admits
+the specified bound on its private histories. The identity
+above controls multiplicity and does not give the cost of
+selecting a history.
+
+\paragraph{A common width for the choices.}
+Suppose the possible private histories at a row are injected
+into words of one fixed length. Give an unused word score zero.
+On a used word the injection recovers the history, so summing
+over all words gives precisely the preceding identity.
+The result \texttt{Indexed.place} takes a Boolean circuit
+computing two bits for the score (nonzero and negative)
+and the signals at the output ports. It constructs the local
+control board from these functions and the prescribed bounds.
+An arbitrary injection need not admit cheap decoding.
+
+One part of the required decoding uses only positions and
+group labels. Insert \(B\) reserved positions for each group
+and sort by group, placing the reserved positions after the
+real ones. A block of \(B\) consecutive positions then contains
+real entries of at most one group. Counting occupied positions
+from the beginning of that block recovers each local rank.
+The stable sort includes the original positions in the key,
+so even repeated group labels determine a unique permutation.
+For fixed bounds on the number of records relative to \(2^g\),
+\texttt{Stable.locations} pays for this sort, its pins and its
+delayed calls within \(\epsilon 2^g w(g)\) for every fixed
+\(\epsilon>0\) and sufficiently large \(g\) in the stated
+height window. This bound covers the key and position fields.
+It leaves the production of the records and the cost of
+transporting their data separate.
+
+\paragraph{What it costs to read a history.}
+There is a useful choice of the injection into the receipt bits.
+If the available word has length \(B\) and history \(i\) needs
+\(d_i\) private bits, the mass inequality is
+\(\sum_i 2^{d_i}\leq2^B\). Assign subcubes in decreasing order
+of \(d_i\), leaving the last \(d_i\) positions free. At each step
+there is an unoccupied word. The whole subcube through that word
+is free, since each earlier subcube fixes a shorter or equal
+prefix. This proves \texttt{Prefix.allocate} without rounding
+the widths. Once the history is known, every private wire is
+a specified receipt bit.
+
+For a fixed row and history, one can check the fixed bits and
+supply the readings for all the tables at a cost linear in
+\(R=2^g w\) with fixed schedule parameters. The proof of
+\texttt{Indexed.fixed\_cost} accounts for each requested signal
+using at most two input bits. To remove the choice of history
+one can enumerate the candidates. For a given output position
+let \(c\) count pairs of a \(j\)-bit tag and a proposed history
+in its row. Let \(a\) be the fixed test and read allowance,
+and \(L\) the number of signals to be supplied.
+The circuit of \texttt{Indexed.selector\_ready} checks the
+tag and receipt, masks the outputs and takes their disjunctions.
+The disjointness of the prefixes gives uniqueness on valid inputs.
+The resulting gate allowance is
+\[
+            ca+c(3j+2)+c+2Lc .
+\]
+For positive width and the prescribed raw receipt size,
+\(a\ge R\). Fitting this expression under \(VR\) would force
+\(c\le V\), with \(V\) here a fixed coefficient.
+
+In fact the initial row of \(u\) parents contains all \(u\)-tuples
+of maps from \(2^g\) positions to \(2^g\) positions. Every update
+admits an injection of the old proposed histories into the new ones.
+At matching zero endpoints the three packet sums add to one.
+Some packet therefore has a selector. Choosing such a packet
+at every site supplies one reply to append to each old history.
+Thus even a single row retains at least
+\(( (2^g)^{2^g})^u\) proposals
+(\texttt{Sequenced.histories}). They need not pass the later tests.
+For \(u\ge1\) enumeration at the displayed cost cannot provide
+the uniform bound. This calculation leaves open a shared circuit
+which evaluates the readings without enumerating the proposals.
+
+\paragraph{Sharing the Boolean computations.}
+Instead of listing histories, order the input bits and restrict
+all the Boolean outputs successively along this order.
+At a given level, merge equal residual functions. A function
+which is unchanged by the next bit passes to the next level
+without a gate. Each remaining function uses one Boolean
+multiplexer, costing three gates. At the end only constants
+remain. Reading the levels backwards constructs the circuit.
+
+To apply this to receipts, use one test for the presence of
+a matching prefix and one for each bit of the proposed receipt.
+Disjoint prefixes force every successful test to use the same
+history. Thus their conjunction checks a full receipt. Compute
+the selected row inputs in the same diagram. With \(m\) tests,
+\(n\) row inputs and \(D\) nontrivial nodes, the resulting
+allowance is \(3D+2m+1\) gates. This includes the conjunction.
+
+Let \(c\) count the row address bits together with the union
+of the positions used by the fixed prefixes. Read those bits
+first. Each of the resulting branches fixes the history if one
+exists. A receipt check then depends on at most two further
+bits and a row input on at most one. Even without sharing
+between outputs, counting nodes in the corresponding binary
+trees gives
+\[
+     D\le m(4\cdot 2^c-1)+n(2\cdot 2^c-1).
+\]
+This is the estimate in \texttt{Indexed.reads\_shared}. It
+explains why a small number of relevant positions would help.
+The present estimate remains exponential in \(c\). We have
+no bound on sharing strong enough to conclude uniform descent.
+
+\paragraph{Constructing the sequence for a common rail layout.}
+One can replace the hypothesis of a whole sequence of layers
+by two local implementation requirements. We give their scope
+because there is a distinction between having a finite procedure
+and having the required charge bound. Fix a positive rate
+\(\alpha\) before choosing \(0<\kappa<\alpha/10\). For each
+choice of the remaining size parameters one needs a common set
+of routing tables, including the controller constants and
+precision. The missing-dimension hypothesis supplies tables
+with the measured response bounds. The following two requirements
+refer to that same choice.
+\begin{enumerate}
+\item The initial trivalent stage must admit a tagged realization
+at the cost, arity, control and precision bounds in
+\texttt{FastAt}. In particular the starting size may be as large
+as \(V^{11/10}\). All calls have the prescribed first height
+and width and are nonswitchable.
+\item At each nonterminal level, for each admitted collection
+of calls with the stated size and control bounds, implement the
+retained signed sum of one allowed response. The next collection
+must give exactly its values on every row and preserve the
+admission condition. Its charge \(B_{i+1}\) must satisfy
+\[
+   B_{i+1}\le 8B_i+C(\ell+1)^d U_i .
+\]
+There are also bounds on the pending heights, live assignments,
+exponents and controller size. The condition may restrict which
+collections occur, provided it admits every legal initial one
+with no pending calls. This is \texttt{Reissue}.
+\end{enumerate}
+To start the induction, expose the first tags and fill spare
+slots with zero words and the identity address. This padding
+has weight one. The second requirement leaves the retained sum
+unchanged, so the correction terms from the measured response
+still apply. Keep those terms separately and advance to the
+next collection. Write \(W_i\) for the allowance at this level. Since
+\(U_i\le2W_i\) and \(W_{i+1}=8192W_i\), substitution shows that
+\(B_i\le C(\ell+1)^d W_i\) implies the same bound at level
+\(i+1\). At the last entering height use the exact
+replacement above. The resulting precision after accumulation is
+\(1800E\) for both errors. The theorems
+\texttt{Catalogue.of\_tasks} and \texttt{Invoice.common\_uniform}
+give the uniform step on common layouts under these hypotheses.
+
+One can reduce the second requirement further. Retain the
+old settings and exponents. Require a circuit for a single
+response before regrouping. It must supply the enabled counts
+within the control bound and satisfy the local size and
+multiplicity estimates of \texttt{Gang.Local}. In particular,
+if the old pending volume is \(P_i\le W_i\), the hardware may
+have pending volume at most \(P_i+(C+1)U_i\), with at most
+\(P_i+U_i\) deferred. Every deferred call must have a height
+and width allowed by the schedule. The active volume is bounded
+by \(P_i+101U_i\).
+
+The count registers now permit the cyclic distribution and
+compaction above. The deferred part fits the next allowance
+since \(P_i+U_i\le3W_i\le W_{i+1}\). Starting with an empty
+queue, induction gives the same uniform conclusion on common
+layouts by \texttt{Gang.common\_uniform}. This separates the
+work of merging calls from that of constructing the local
+response. The initial realization, the local response and the
+passage to unrestricted layouts remain open.
+
+For the particular binary encoding of the retained responses,
+one further part of the local requirement is available.
+The strengthened existence proof keeps the locations of
+the ticket bits, the row number and the activation bits.
+The controller can therefore read the fifth reported field
+and charge at most four launches per listed item, with a
+separate allowance for the extra slots. Clipping these
+counts gives the registers used for compaction. The cost
+of the count calculation is subpower by
+\texttt{Gang.count\_rate}. In \texttt{Gang.registered}
+the local verifier must still enforce the activation bound
+on every assignment of nonzero weight, give the prescribed
+sum for each contact, and meet the stated bounds on gates,
+delayed volume and live assignments.
+
+For a fixed schedule one can further isolate the work on a
+row of sorted packets. The receiver obtains the physical
+ticket and the count registers from a supplied row circuit.
+Applying this construction at each level gives the local
+condition above (\texttt{Gang.Series.local\_rows}). Hence a
+proof of \texttt{FastAt} and a family of such row circuits
+with joint constants suffice on the common layouts
+(\texttt{Gang.common\_of\_pair}).
+
+One part of the row bound concerns the number of assignments
+left when all calls are detached. Suppose the nonzero
+assignments are recoverable from one complete receipt per
+parent and at most \(L\) further bits per unit of payload.
+The estimate \texttt{Gang.archive\_budget} then bounds their
+number by counting these records and the external bits. It
+includes inactive calls. The required numerical allowance
+\(L+1+10C\) can be chosen before the precision by
+\texttt{Timing.funded\_comparison}. Recoverability itself is
+a hypothesis on the row circuit.
+
+The same reduction also works with a separate verifier for
+each cell of the ordered row. Wire the parent pins to their
+specified cell, take the product of the cell tables and sum
+over the independent private assignments. Distributivity
+gives the product of their signed sums. A nonzero assignment
+restricts to a nonzero assignment in each cell, hence both
+the activation bounds and the recovery bit bounds add.
+The gate coefficient \(V_0\) becomes \(V_0+8R+28\), where
+\(R\) is the fixed schedule rate. In
+\texttt{Gang.common\_of\_cells} the cell verifiers remain
+an assumption, together with the initial realization and the
+common parameter bounds.
+
+\paragraph{Choosing compatible budgets.}
+There is a potential circularity here. A larger catalogue can pay
+for a more complicated response, but it can also demand a larger
+address budget at the entrance. The following order of choice works
+in \texttt{Gang.assemble}. Fix \(0<\alpha\leq10\) before choosing
+\(0<\kappa<\alpha/10\), the input exponent \(A\) and the number
+of steps \(j\). Suppose the following two constructions are available.
+\begin{enumerate}
+\item At arbitrarily large address budgets \(J\), the initial
+realization satisfies \texttt{Scale.PackedAt}, with an update
+of the descriptor bound that preserves subpower growth.
+\item A single function \(p(W,b,C,R,H)\) bounds the score of
+the response circuits. For arbitrarily large widths \(W\) this
+must hold for every sorted catalogue past a threshold that may
+depend on \(W\). Here \(b\) is the catalogue parameter, \(R\)
+the schedule rate, \(H\) its horizon and \(C\) the table capacity
+plus \(2(\operatorname{inner}(W)+1)\).
+\end{enumerate}
+Under the missing-flat hypothesis, prescribe the fee
+\[
+  \operatorname{margin}(b,C,p(W,b,C,R,H))
+           +\operatorname{rateBank}(b,C)
+\]
+before selecting any catalogue. The funding estimate holds at
+every sufficiently large width. Hence one can choose a width
+satisfying the second condition, then a funded catalogue past
+its threshold. This fixes \(C\). Now choose \(J\) from the first
+condition with \(2^J\geq16(2C+1)\). The entrance estimate gives
+\texttt{FastAt}. Converting the scored circuits into controllers
+and then cell verifiers gives the other input to the preceding
+argument, with the same catalogue. Thus the two conditions imply
+uniform descent on common layouts. Neither the existence of the
+entrance circuits nor the required score bound follows from
+the choice of parameters.
+
+\paragraph{Separating the count of records from the cost of reading them.}
+The preceding choice of \(p\) cannot use the number of rows or the
+threshold of a table which has yet to be selected. There is another
+sufficient condition if one can read the table deterministically.
+Fix a catalogue and put \(N=2^g w(g)\). Suppose that for each
+allowed grouping, at every sufficiently late stage \(l\), a circuit
+with at most \(V(l+1)^d N\) gates decides whether a record is valid
+and supplies all the selected input bits on valid records. The
+same \(V,d\) must work throughout this catalogue.
+
+Write \(T\) for the receipt allowance per unit of payload,
+\(B=44\cdot 2^b C\) for the additional field allowance, \(\rho\)
+for the row bound per unit of payload and \(a\) for the arity
+bound. Let \(r(a)\) be the cost of querying one row including its
+output test. The input word has at most \((T+B)N\) bits. Once it
+has been supplied, the deterministic gates introduce no further
+choice. The number of possible records is therefore at most
+\(2^{(T+B)N}\), independently of the circuit size.
+
+To see the effect on the work bound, composing the circuit with
+the row tests adds \(2(\rho N r(a)+1)+1\) gates. A board for the
+resulting \(u\) gates uses at most \(2u+1\) vertices. Counting
+the input word as well gives the upper bound
+\[
+   \bigl(2V+4\rho r(a)+7+T+B\bigr)(l+1)^d N,
+\]
+since \(N\ge1\). In \texttt{Gang.assemble\_reads} the fee fixed
+before selecting the catalogue is just
+\(B+\operatorname{rateBank}(b,C)\) beyond the receipt allowance.
+The gate coefficient and degree can be chosen afterwards.
+This proves the descent implication with the same requirement
+on the entrance circuits. It leaves the construction of the
+deterministic readers with the stated uniform bound open.
+
+\subsection{How many switches does one interval split take?}
+
+The controller must send equal numbers of intervals to the two
+halves of a bank of workers. The position at the receiving end is
+free. That freedom gives a more economical task than prescribing
+all pairs in advance. We give a variant of the construction in
+\cite[\S15]{atg} which uses the large-set expansion in the compaction
+argument twice, first in a direct board and then inside two
+compactors.
+
+\begin{lemma}\label{lem:board}
+For every \(n\) there is a fixed layered graph with \(n\) input
+and \(n\) output ports, bounded degree and \(O(n)\) edges which
+connects any two selected port sets of the same size by disjoint
+paths. Counting mask scans, adjacency lists and the compaction
+operations, a choice of paths costs \(O(n)\) with fixed advice.
+\end{lemma}
+
+\begin{proof}
+For \(n<4\) use the complete graph between the two sets of ports.
+For \(n\ge4\) write \(q=\lfloor n/128\rfloor\) and
+\(s=\lfloor n/4\rfloor-q\). Use a direct board for which
+\[
+ |A|>q\quad\Longrightarrow\quad |N(A)|> n-s .
+\]
+For \(4\le n<256\) the complete board works. Otherwise take
+\(r=\lfloor17n/128\rfloor\). The large-set compactor array with
+\(C=1\) has \(7r\) targets, constant row degree \(d\), and more
+than \(6r\) neighbors for sets larger than \(r/\tau\), where the
+threshold \(\tau\) in that construction exceeds \(17\).
+Split the incoming lists into blocks of size at most \(128d\).
+Projection recovers all old neighbors, so the bound survives.
+At most \(7r+\lfloor n/128\rfloor+1\le n\) physical targets
+suffice, and \(6r\ge n-s\).
+
+For masks \(S,T\) of equal size, greedily match the first
+\(\max(0,|S|-s)\) members of \(S\) into \(T\).
+More than \(q\) failures would have more than \(|T|-s\)
+neighbors in \(T\), all occupied. This is impossible. At most
+\(q+s=\lfloor n/4\rfloor\) ports are left on each side.
+Use two copies of the fixed sparse compactor to send those ports
+injectively into arrays of length \(\lfloor n/2\rfloor\), reversing
+the second copy. Connect the resulting masks recursively.
+The two sets of direct endpoints are removed before compaction.
+Thus no path through the smaller board meets a direct path.
+The edge and operation counts are bounded by a constant times
+\(n+\lfloor n/2\rfloor+\lfloor n/4\rfloor+\cdots\).
+The fixed array and compactor degrees bound every internal degree.
+\end{proof}
+
+Suppose each bundle has \(u\) intervals, and \(mu\) intervals
+have been selected for \(m\) destination bundles. Number the selected
+intervals from zero in bundle order. Within one input bundle the
+numbers form a consecutive run of length at most \(u\), so their
+residues modulo \(u\) are distinct. Extend this placement to a
+permutation of the bundle. Every column now contains exactly \(m\)
+selected intervals. Apply Lemma~\ref{lem:board} to each column,
+using the same graph, and taking the \(m\) desired bundles as the
+output mask. The resulting bijection moves whole intervals. It
+therefore works for both ends of a rail with the same settings.
+
+
+For \(2^d\) workers, iterate the split in address-bit order.
+A prescribed bijection to labelled worker slots determines the
+two masks. Each mask has the required size. After packing it,
+compose the remaining prescribed labels with the inverse packing
+and recurse on the shorter addresses. This preserves the requested
+worker for every interval. At every recursive node the installed
+endpoint matching is the same bijection used in the packing.
+The two compactors compose that matching with the one installed
+at the inner board. Thus even the order inside a worker is specified
+once switch settings are chosen.
+
+For \(n\) initial rows of \(u=2^s\) intervals each, a row permutation
+requires \(su\) switches. Each of the two copies has \(u\) boards,
+each with at most \(Cn\) edges by Lemma~\ref{lem:board}. The row
+counts in a given level add to \(n\). Charging one control per
+row switch and per board edge therefore gives
+\(2d(s+C)nu\) as an upper bound. This counts controls before
+broadcast and omits the final transpose. The same settings move
+all offsets and both ends of an interval. For \(k\) separate
+directions, conjugate each implemented bijection by the input and
+output labellings of the rails. This preserves the rail axis and
+the equality indicator, so it preserves every ordinary price
+on the original frame.
+
+\subsection{Balancing and the cost of exact rail counts}
+\label{sec:balance}
+
+\begin{lemma}\label{lem:balance}
+Fix \(\rho>0\). For a finite family of tasks with \(r\) integral
+coordinates in \([0,M]\), \(M\le 2^h\), there is a joint classification
+independent of the number of workers. Assign each class cyclically
+to \(T\ge1\) workers. For every worker and coordinate the resulting
+load \(L\) and mean load \(\bar L\) satisfy
+\[
+ |L-\bar L|\le \rho\bar L+(ch+2)^r M
+\]
+for an integer \(c\) depending only on \(\rho\).
+\end{lemma}
+\begin{proof}
+Choose \(c\) with \((1+\rho)^c>2\). Use a separate class for
+zero and the intervals
+\([(1+\rho)^i,(1+\rho)^{i+1})\) for \(0\le i\le ch\).
+Take the joint class over all coordinates. Within one class
+the cyclic counts at two workers differ by at most one. Pair the
+tasks of the smaller list with the same number from the larger.
+Each paired term in either list is at most \(1+\rho\) times its
+partner. The extra term costs at most \(M\). Summing and averaging
+in the other worker gives \(L\le(1+\rho)\bar L+(ch+2)^rM\)
+and \(\bar L\le(1+\rho)L+(ch+2)^rM\).
+In the second inequality use \(L\le\bar L\) when bounding a deficit.
+\end{proof}
+
+In a single direction suppose there are \(Tp\) intervals in total.
+At a worker initially carrying \(z\), keep \(\min(z,p)\) intervals.
+These disjoint partial assignments extend to a bijection to all
+labelled worker slots. Exactly \(|z-p|\) intervals then enter or
+leave that worker. For \(k\) directions and intervals of \(Q\) bits
+with \(Q|z-p|\le D\) in each direction, the two signs cost at most
+\(2kD\) extra incident message bits. The tasks stay where they were
+assigned.
+
+Concatenate messages for each ordered pair of workers and round the
+length up to a multiple of \(Q\), forcing each new bit to zero.
+A message to the same worker counts twice in the incidence total.
+If each worker has at most \(v\) incident bits before rounding and
+\(2TQ\le v\), then each has at most \(2v\) afterwards. Summing the
+incidences gives at most \(Tv\) bits of distinct message words.
+The admissible padded words are in bijection with the original
+message assignments. In particular summing over those words with
+their two copies introduces no multiplicity factor.
+
+The estimates can be used with a single assignment. Suppose tasks
+have \(j\) additional resource coordinates, for example work and
+instruction length. In each direction let there be \(Tp\)
+intervals of \(Q\) bits assigned to the tasks. Write \(s_{ab}\)
+for the original message length from task \(a\) to task \(b\)
+and \(S=\sum_{a,b}s_{ab}\). Use as coordinates the \(j\)
+resources, \(Q\) times the number of intervals in each direction
+and the incident message length. Assume all these coordinates are
+at most \(M\le 2^h\). Set \(D=(ch+2)^{k+j+1}M\) with \(c\)
+from Lemma~\ref{lem:balance}.
+
+\begin{corollary}\label{cor:arrange}
+Let \(T,Q>0\). If \(2TQ\le u\) and
+\[
+ (1+\rho)\frac{2S}{T}+D+2k(\rho Qp+D)\le u ,
+\]
+one can achieve exactly \(p\) intervals at each worker in each
+direction, total padded message length at most \(Tu\), incident
+padded length at most \(2u\) per worker, and deviation at most
+\(\rho\bar L+D\) in every additional resource.
+\end{corollary}
+\begin{proof}
+Use the joint assignment of Lemma~\ref{lem:balance}. For each
+ordered pair of workers, sum the original messages between tasks
+assigned to that pair. Incidence at a worker is exactly the sum
+of the incident lengths of its tasks, including both ends of a
+message internal to that worker. The mean is \(2S/T\). The mean
+of every rail coordinate is \(Qp\). Hence the exact repair adds
+at most \(2k(\rho Qp+D)\) bits at each worker. Apply the preceding
+padding estimate, keeping every task at its original worker.
+\end{proof}
+
+To implement the two copies, divide each padded length by \(Q\).
+For worker \(a\), make one list of outgoing intervals and a disjoint
+list of incoming intervals. The disjoint union of all these lists is
+in bijection with two copies of the ordered message intervals. Even
+for a loop at \(a\) the two positions are distinct. If the bucket
+contains \(n\) interval slots with \(nQ\ge2u\), each list pair
+embeds in that bucket. Fix such embeddings. Force all unoccupied
+positions and padding bits to zero and require the two endpoints
+of each interval to agree. Reading just the first copy and deleting
+padding now gives the inverse of the filling operation. Thus summing
+over the bits satisfying the tests gives exactly the sum over the
+original messages for any real summand.
+
+For example, suppose \(k\ge1,\ 0<\rho\le1,\ 64S\le Tu\) and
+\(2k(\rho Qp+D)\le u/16\). The first term in the corollary's
+inequality is at most \(u/16\), and \(D\le u/32\).
+These suffice for the claimed budget when \(2TQ\le u\).
+In the notation of \cite[\S15]{atg}, \(Tu=\lambda\) and
+the number of message bits available at each worker is \(16u\).
+The next estimate quantifies the available space. Verifying that the
+individual tasks fit it is a separate obligation.
+
+\subsection{One choice of the controller budgets}
+\label{sec:uniform-budgets}
+
+We now verify a numerical part of the proposed implementation.
+Let \(k\ge1\), \(0<\delta\le2\), and let \(W_k\) be the width
+used in Proposition~\ref{prop:execution}. The bundle count \(p\)
+in this subsection counts individual rails per direction at a worker.
+Thus the interval count in the preceding estimate is \(p/Q\).
+
+\begin{proposition}\label{prop:uniform-budgets}
+Choose \(s\) with
+\[
+ v=2^s>\max\{12800,768|W_k|/\delta\},
+ \qquad \rho=1/(2v).
+\]
+Fix \(r\) with \(2\le(1+\rho)^r\).
+For positive integers \(A,c\), an integer \(K>100c\), and \(j\ge0\),
+put
+\[
+ h=2^\ell,\quad T=2^{\ell^4},\quad H=h^K,\quad
+ Q=2^{K\ell-\lfloor\ell/20\rfloor}.
+\]
+Use positive counts \(P,p\) with \(Ph^A=2^h\),
+\(64kp\le P\le128kp\), and \(P/p\) a power of two.
+Let \(E=Tkp\), \(u=\lfloor P/v\rfloor\), \(w=Tu\).
+Write \(D,B,m\) for \(TP/h^{K-a}\) rounded down with
+\(a=c,10c,20c\), respectively. Let \(F(\ell)\) be a nonnegative
+integer function eventually bounded by \(2^{\eta h}\) for each
+\(\eta>0\). For all sufficiently large \(\ell\),
+\(H\) divides \(p\) and \(u\), \(TH\) divides \(D,B,m\), and
+\begin{align*}
+ 2TQ&\le u, & 2kp+16u&<P, & 100w&<E,\\
+ m+1+w&\le800E, & W_k(m+1+w)&\le\delta E/2. &&
+\end{align*}
+For every integer task cap \(0\le M\le2^{\lfloor h/2\rfloor}\),
+\[
+ 2k\left(\rho Q\lfloor p/Q\rfloor+(rh+2)^{k+j+1}M\right)
+ \le u/16.
+\]
+The remaining margins are
+\[
+ \max\{F(\ell),T^2h^c,\lfloor TP/Q\rfloor\}\le D,\qquad
+ (D+B)h^c\le m,\qquad
+ (D/T+P/Q)h^c+2^{\lfloor4h/5\rfloor}\le B/T.
+\]
+\end{proposition}
+\begin{proof}
+Write \(z=h-A\ell\). Eventually \(P=2^z\), while
+\(P/p=2^t\) with \(t\le128k\). The exponent \(z\) exceeds
+both \(t+K\ell\) and \(s+K\ell+\ell^4+1\) eventually.
+This proves the divisibility for \(p,u\) and gives \(2TQ\le u\).
+The spare pins follow from \(2kp\le P/32\) and \(16u=16P/v\).
+Since \(wv=TP\le128E\), we get \(100w<E\).
+Also \(m\le w\) eventually, so \(m+1+w\le3w\). The choice of \(v\)
+gives the width estimate.
+
+The relative part of the balancing allowance is at most
+\(2k\rho p\le u/32\). Put \(d=k+j+1\).
+The other part is at most \(u/32\) because eventually
+\[
+ 64kv(r+2)^d h^{d+A}2^{\lfloor h/2\rfloor}\le 2^h.
+\]
+Indeed, the logarithm of the factor before the last power of
+two is a constant plus \((d+A)\ell\).
+
+Each cap is exactly \(2^{\ell^4+z-(K-a)\ell}\) eventually.
+Each exponent exceeds \(\ell^4+K\ell\), by exponential growth
+of \(h\) in \(\ell\). The smallest exceeds both \(h/2\)
+and \(2\ell^4+c\ell\). Use \(\eta=1/2\) for the first term in
+the maximum and \(\lfloor\ell/20\rfloor\le c\ell\) for the third.
+For the final two sums, \(B/D=h^{9c}\), \(m/B=h^{10c}\),
+and \(P/Q\le D/T\). Thus \(2Bh^c\le m\) and
+\(2(D/T)h^c\le B/(2T)\) eventually. The exponent of \(B/T\)
+eventually exceeds \(4h/5+1\), which covers the remaining term.
+\end{proof}
+
+The geometric buckets use \(r\) only through
+\(2\le(1+\rho)^r\). Retaining this inequality as an explicit
+input to the allocation argument allows the very same \(r\) at
+every later height. The separate Lean check also supplies a
+nonempty layout at these heights. It leaves open the construction
+of the tasks and the programs whose costs must meet the bounds.

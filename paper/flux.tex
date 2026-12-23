@@ -1,0 +1,96 @@
+\subsection{The width of the determining indices}
+\label{sec:flux}
+
+Consider the boundary problem of \cite[Section~7]{atg}. In a
+positive-dimensional Euclidean space fix a finite terminal set \(S_0\)
+and finitely many hyperplanes through zero. Leg \(j\) has position
+\(x_j\in S_0\), alphabet \(L_j\) and size \(r_j=\log |L_j|\) in bits.
+Let \(B\subseteq\prod_j L_j\) be the nonempty support of a signed array.
+On unit directions \(g\) off the hyperplanes choose incoming sets
+\(I_g\) constant on each chamber. Suppose the projection
+\(B\to\prod_{j\in I_g}L_j\) is bijective. Hence in every chamber
+\(\sum_{j\in I_g}r_j=a=\log |B|\). Define the flux by
+\[
+       F_B=\int\sum_{j\in I_g} r_j\langle g,x_j\rangle\,d\sigma(g).
+\]
+Here \(\sigma\) is the image under \(u\mapsto u/\|u\|\) of standard
+Gaussian measure weighted by \(\sqrt{2\pi}\|u\|\). It is finite,
+rotation invariant and concentrated on regular unit directions.
+Homogeneity gives \(\int h_P\,d\sigma=W(P)\) for the support function
+\(h_P(g)=\max_{v\in P}\langle g,v\rangle\) of any nonempty finite \(P\).
+The chamber walls are null by the one-dimensional Gaussian projections.
+Replacing the integrand there by a fixed choice for each sign pattern
+gives a measurable representative.
+
+Refine the arrangement by the coordinate hyperplanes. For each
+realized chamber sum all the normals, oriented into the chamber,
+using unit coordinate normals. Multiply by
+\(\rho=1+\sum_{x\in S_0}\|x\|\) to obtain its pole \(v\).
+In that chamber the projection of \(v\) is \(\rho\) times the sum
+of the absolute projections. This is at least \(\rho\) on unit
+directions by the coordinate terms. Every other pole loses strictly
+on some normal. Let \(P\) be the poles and \(I(v)\) the incoming set
+of the corresponding chamber.
+
+For a dilation \(H\geq0\), place the readers of leg \(j\) at
+\(A_j=HP+x_j\) and copy to
+\(C_j=\{(H+1)v:j\in I(v)\}\). Successive width increments telescope.
+If \(\sum_jr_j\leq CN\), then uniformly over the leg family,
+\[
+   Q_H=\sum_j r_j\bigl(W(A_j\cup C_j)-W(A_j)\bigr)
+      =W(P)a-F_B+o_{H\to\infty}(1)N .
+\]
+Indeed, at a regular direction with maximizing pole \(v\), an outer
+copy of any other pole eventually lies below the original support
+in projection. The increment therefore stabilizes at
+\(\mathbf1_{j\in I(v)}\langle g,v-x_j\rangle\).
+It lies between zero and
+\(|h_P(g)|+|\langle g,x_j\rangle|\) for every \(H\).
+Dominated convergence applies. Only finitely many choices of \(x_j\)
+and of the subset of poles requesting that leg are possible.
+Thus a common threshold makes each integrated error at most
+\(\eta\), and the total error is at most \(\eta CN\).
+Summing the limits uses the constant incoming capacity \(a\).
+
+\subsection{Decoding a prepared array}
+
+Assume a modular system on this flat. Fix \(\epsilon>0\) and choose
+\(H\) large enough for the preceding error to be at most
+\(\epsilon N/4\). Fix a finite set \(Z\) of at least two distinct
+terminals containing \((H+1)P\). The following implication is proved
+in \texttt{ATG.Flux.boundary\_of\_prepared}.
+
+For each support word \(b\), place its incoming word at each outer
+pole, together with arbitrary additional registers depending on
+\(b\). Give this term the sign of \(b\) and tensor the sum with
+independent shared labels of total width price \(V\). Allow at most
+\(RN\) bits of these returned labels and \(mN\) bits of registers
+to erase, for fixed \(R,m\). Suppose an approximation to this array
+has terminal bound \(c\geq0\) satisfying
+\[
+      c-V\leq \tfrac12\bigl(W(2HP)a+2M\bigr)+Q_H+\epsilon N/4 .
+\]
+For sufficiently large \(N\) and a sufficiently high fixed integer
+rate \(K\), require entrywise absolute error at most \(2^{-KN}\).
+One can also allow a multiple of \(D^{KN}\) in each error, with
+fixed even \(D\geq2\), provided the small remainder belongs to
+\(D^{-h}\mathbb Z\) and \(W(Z)\log(2+h)\leq\epsilon N/4\).
+
+Each outer pole can read a requested \(b\) by selecting its
+incoming word. Injectivity forces all requests to agree on the
+ideal array. Multiply by the requested sign at one pole and sum out
+the extra registers. The result is exactly a diagonal of size
+\(|B|\) on \((H+1)P\) times the returned labels. The same local
+restriction on the approximation preserves the terminal bound.
+Each output is a signed sum of at most \(2^{mN}\) inputs, costing
+at most \(mN\) bits of absolute precision and preserving both grids.
+The diagonal estimate applies since \(a\leq\sum_j r_j\).
+With \(\epsilon N/4\) slack and at most the same denominator charge,
+it gives \(W((H+1)P)a+V\leq c+\epsilon N/2\).
+Subtracting cancels \(V\) and the term \(HW(P)a\), giving
+\(F_B\leq M+\epsilon N\).
+
+We next construct the preparation. The two operations have
+different arithmetic costs. Interpolation sums signed branches,
+whereas copying a word can be implemented by a zero-one matrix
+with at most one nonzero entry in each row.

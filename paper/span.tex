@@ -1,0 +1,75 @@
+\subsection{A spanning intersection}
+For fixed locations and scores, write \(\Phi(A)\) for the limiting
+value \(F\) on a sublist indexed by \(A\). An unused label can be
+represented by a zero column. Indeed a selected color there would
+give a zero determinant column. The unique surviving word at this
+leg is empty. Projection and insertion of that word are inverse on
+the surviving tensors, with zero change in score. This also shows
+that the unused location is immaterial.
+
+\begin{proposition}[ATG B.3]\label{prop:common}
+A column at \((x,t)\) can be adjoined without changing the limit
+if it lies in the span of columns already at \((x,t)\).
+For two labelled lists in the same space with \(A\cap B\) spanning,
+\[
+ \Phi(A\cup B)+\Phi(A\cap B)\leq\Phi(A)+\Phi(B).
+\]
+\end{proposition}
+\begin{proof}
+First fix a group \(S\) at the same location and score. Replace
+each column of \(S\) by any combination of columns there, keeping
+the list spanning. For fixed degrees, group these legs. Freeze
+the subsets of colors inside this group and leave the outside
+subsets as the indices of a row of coefficients. Multilinearity
+expands this row into rows for the old columns. A repeated
+label--color pair gives zero. Otherwise sort the new choices back
+into the old column order. The sign is constant as the external
+subsets vary at fixed degrees. Indeed the relative order of
+external columns is unchanged, and crossing an external label
+costs one sign per selected color at that label. The row expansion
+thus gives a single local linear map after grouping.
+
+The old rows may require different degree vectors. Resolve them by
+the degrees at the labels in \(S\). There are at most
+\((n+1)^{|S|}\) choices, all with the same sum of degrees there.
+The score is preserved, since it is constant on \(S\). The sum
+inequality costs at most \(s\Delta\ln(n+1)\) in natural units.
+Division by \(n\) shows that the replacement cannot increase the
+limit. Adjoin the new column by replacing a zero column. The
+inverse comparison replaces it by zero again.
+
+For the intersection inequality, put the labels of the two copies
+in successive blocks of a common ground set. In \(K^r\oplus K^r\)
+use \((v_i,0)\) for \(i\in A\) and \((0,v_i)\) for \(i\in B\).
+A nonzero determinant must use \(nr\) columns in each summand.
+With the rows reordered by summand the sector tensor is a product,
+up to one fixed sign, and the score is a sum. The maxima therefore
+add. The sign can be carried by any single leg.
+
+At an input exclusive to \(B\) move \((0,v_i)\) to the first
+slot of that label. At a common input replace the second column
+by \((-v_i,v_i)\). In each case the two local spans coincide.
+Consequently each intermediate list spans, and the limiting price
+is unchanged. For computing determinants add the second block of
+rows to the first. The two blocks of columns now have the form
+\[
+ \begin{pmatrix}
+   U & 0\\
+   C & D
+ \end{pmatrix},
+\]
+where \(U\) comes from the union, \(D\) from the intersection, and
+\(C\) from \(B\setminus A\). Choose any two live sectors for \(U,D\).
+Their diagonal blocks are square, so this determinant is again
+the product with the same fixed orientation. The maximizing pair
+is therefore available in the transformed list. Taking the limit
+gives the claim.
+\end{proof}
+
+The formal statements are \texttt{ATG.Scored.add\_column},
+\texttt{common\_inputs} and \texttt{sublists}. The last one uses
+the four actual subtypes of labels. In rank zero the version with
+zero columns also handles an empty intersection. The spanning
+condition explains the difference from intersecting submodularity
+on ordinary sets of points. A shared location alone says nothing
+about the rank of the common inputs.

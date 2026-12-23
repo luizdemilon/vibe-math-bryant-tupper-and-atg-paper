@@ -1,0 +1,75 @@
+\section{What Arithmetic Tensor Geometry adds}
+\label{sec:atg-overview}
+
+For a bit shared by the vertices of the unit equilateral triangle in
+the Euclidean plane the price is \(3/2\).
+To see how a diversity enters \emph{Arithmetic Tensor Geometry}
+(ATG) \cite{atg}, take a nonempty set of sites \(A\) that all
+read one bit. In a basis \(e_0,e_1\) at each site, the tensor
+\[
+ D_A(2)=\bigotimes_{x\in A}e_0+\bigotimes_{x\in A}e_1
+\]
+records the two assignments in which all sites read the same bit.
+This is a binary diagonal. With two sites it is a wire, whose
+price is the distance between its ends. Write \(\delta(A)\) for
+the price of this shared bit, and set \(\delta(\varnothing)=0\).
+
+\paragraph{The common geometry.}
+This price satisfies the diversity axioms. ATG already uses
+Bryant and Tupper's theory of cuts, trees and mean width.
+Its companion paper \cite{etg} identifies the price on convex
+Euclidean regions with normalized mean width. To see what has
+to be explained, keep \(a,b\) a unit distance apart and move a
+third reader \(c\) off their segment.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,point/.style={fill=deep},every node/.style={font=\small}]
+\begin{scope}
+\draw[deep,line width=1pt] (-1.25,0)--(1.25,0);
+\foreach \x/\name in {-1.25/a,1.25/b}{\fill[deep] (\x,0) circle (2pt) node[below=2pt] {\(\name\)};}
+\fill[teal] (0,0) circle (2.4pt) node[above=2pt,text=teal]{\(c\)};
+\node[text=deep] at (0,-.91) {Midpoint\quad \(\delta=1\)};
+\end{scope}
+\begin{scope}[xshift=6cm]
+\fill[teal!6] (-1.25,0)--(0,2.165)--(1.25,0)--cycle;
+\draw[deep,line width=1pt] (-1.25,0)--(1.25,0);
+\draw[teal,line width=1pt] (-1.25,0)--(0,2.165)--(1.25,0);
+\foreach \x/\name in {-1.25/a,1.25/b}{\fill[deep] (\x,0) circle (2pt) node[below=2pt] {\(\name\)};}
+\fill[teal] (0,2.165) circle (2.4pt) node[above=1pt,text=teal]{\(c\)};
+\node[text=deep] at (0,-.91) {Equilateral triangle\quad \(\delta=3/2\)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+The midpoint adds no cost. More generally, two finite sets with
+the same convex hull have the same price for a shared bit.
+We recover this conclusion from the pair distances and one
+further finite-set inequality, \emph{intersecting submodularity}. This is the
+approach suggested by Paul Tupper \cite{discussion}. Identifying the
+full price with mean width also uses tensor estimates.
+
+\paragraph{The extra information.}
+A general tensor specifies which combinations of local indices
+occur and with what coefficients. Its evaluation must respect local
+linear maps and the grouping of factors at a site. The set function supplies a
+scale for those evaluations. It does not specify them.
+
+\paragraph{Ordinary price comparison (Proposition~\ref{prop:ordinary-comparison}).}
+On a fixed metric space and over a fixed field, giving an ordinary
+system of spectral tensor prices is equivalent to giving a semidiversity
+with the prescribed pair distances together with compatible spectral
+evaluations normalized by its values. The correspondence preserves
+the price of every placed tensor.
+
+\paragraph{The arithmetic question.}
+ATG allows two kinds of error. In the example Naskr\k{e}cki gave
+his readers~\cite{naskrecki}, take \(M=2^n\) and write\label{ex:tutor}
+\[
+ I_2=
+ \begin{pmatrix}1&1/M\\M&1\end{pmatrix}
+ +\begin{pmatrix}0&-1/M\\0&0\end{pmatrix}
+ +\begin{pmatrix}0&0\\-M&0\end{pmatrix}.
+\]
+The first summand has rank one. The second tends to zero in ordinary
+size, the third in the \(2\)-adic norm. This illustrates the errors.
+The estimates of Section~\ref{sec:boundary} also impose precision
+and growth conditions. A \emph{modular system} assigns rational
+tensors prices that respect this arithmetic comparison.

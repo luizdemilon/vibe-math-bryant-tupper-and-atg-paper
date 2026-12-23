@@ -1,0 +1,99 @@
+\section{What finite-set prices and cut ranks cannot determine}
+\label{sec:examples}
+
+Can every diversity satisfying intersecting submodularity arise
+from tensor prices? Can the cut formula for products of shared
+labels be extended to arbitrary tensors? The first obstruction
+comes from three wires. The second comes from taking a maximum
+over summands at different cuts.
+
+\begin{figure}[htbp]
+\centering
+\input{obstructions}
+\caption{Left, the three-site table records unit pair costs and
+a triple cost of two. Right, a wire with alphabet size \(d\) is
+put on each of two different pairs in separate summands. The
+dashed lines mark the two positive-length cut intervals.}
+\label{fig:tests}
+\end{figure}
+
+\subsection{A diversity with no spectral realization}
+For the relation between spectral weights and diversities see
+Zhou~\cite[\S3.2, Lemmas~3.7 and~3.9]{zhou}. The obstruction here
+uses the three-wire upper bound against a specific finite table.
+\begin{proposition}
+On a three-element set, the function
+\(\delta(A)=\max\{|A|-1,0\}\) is a diversity satisfying
+\eqref{eq:intersect}. Its pair metric embeds in the Euclidean plane.
+It cannot be the diagonal diversity of an enriched system, even when
+the ambient metric space is allowed to vary.
+\end{proposition}
+\begin{proof}
+The zero sets and monotonicity follow from the formula. For intersecting
+sets, inclusion--exclusion gives equality in \eqref{eq:intersect}.
+For \(B\ne\varnothing\), apply the inequality to
+\(A\cup B\) and \(B\cup C\), drop the nonnegative intersection
+term and use monotonicity to obtain D2. The pair distances are those of the unit
+equilateral triangle. A system with these prices would give the
+triple an upper bound of \(3/2\) by the three-wire estimate of
+Section~\ref{sec:ordinary}, whereas the table assigns it two.
+\end{proof}
+
+Only three sites were used. In particular this argument does not
+construct an intersecting submodular diversity on the entire plane
+agreeing with the proposed table.
+
+\subsection{Why integrating cut ranks fails for sums}
+For a product \(Y\) of independent shared labels of sizes \(d_j\)
+on nonempty supports \(A_j\), its width cost is
+\begin{equation}\label{eq:crossing}
+ w(Y)=\sum_j W(A_j)\log d_j
+  =\frac{\sqrt{2\pi}}{2}\mathbb E\int_{\mathbb R}
+   \log\left(\prod_{j:\, c_{U_{G,t}}(A_j)=1}d_j\right)\,dt .
+\end{equation}
+This follows by finite summation. A trivial alphabet or a singleton
+support contributes zero. An empty family gives an empty product
+of size one. The product inside the logarithm is precisely
+the rank of the matrix obtained by grouping the tensor factors
+on each side of the cut. Each crossing label gives an identity
+matrix, and each internal label gives a nonzero factor of rank
+one. Appendix~\ref{sec:rank} proves this rank formula and its
+stability estimate for a single cut.
+
+\begin{proposition}
+Replace the product under the logarithm in \eqref{eq:crossing}
+by the flattening rank of the tensor at each cut, and denote the
+result by \(I\). On the three sites \(S=\{0,1,2\}\) there are
+two tensors in a common format for which
+\[
+ I(A+B)>W(S)+\max\{I(A),I(B)\}.
+\]
+\end{proposition}
+\begin{proof}
+Fix an integer \(d>1\). Put a \(d\)-wire on \(0,1\) in \(A\)
+and on \(1,2\) in \(B\). Give the unused site in each summand a
+single index. At each site put the two local spaces into separate
+coordinate blocks, making the ordinary sum in this format the
+direct sum of the original tensors. Up to reversal the two nontrivial
+threshold cuts isolate 0 and 2. Each contributes its interval length
+one to the normalized integral, since
+\(\sqrt{2\pi}\,\mathbb E |G|/2=1\) in one dimension.
+At the first cut the ranks are \(d,1\), and at the second they are
+\(1,d\). Both sums have rank \(d+1\), by disjoint row and column
+blocks. Thus \(I(A)=I(B)=\log d\) and \(I(A+B)=2\log(d+1)\).
+Since \(W(S)=2\) and \((d+1)^2-4d=(d-1)^2>0\), the claimed strict
+inequality follows.
+\end{proof}
+
+In fact the gap can grow without bound. The excess over the proposed
+upper bound is
+\[
+  2\log(d+1)-2-\log d
+  =\log d-2+2\log(1+1/d).
+\]
+At a single cut, rank subadditivity bounds the logarithm by one
+plus the larger log rank. Integrating this bound gives \(2+2\log d\),
+since a different summand wins on each interval of
+Figure~\ref{fig:tests}. Taking the maximum after integration gives
+only \(2+\log d\). Consequently the per-cut stability theorem
+does not by itself prove stability for tensor prices.

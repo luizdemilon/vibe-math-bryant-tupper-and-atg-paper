@@ -1,0 +1,119 @@
+\section{Mathematical sources and credit}\label{sec:credits}
+
+\paragraph{The starting point.}
+David Bryant and Paul F.~Tupper introduced diversities
+\cite{origin}. Their definitions, metric construction and extremal
+bounds \cite{bt} supply the starting point of Sections~\ref{sec:diversities}
+and~\ref{sec:hull}. Their further work includes the supporting
+measures and submodular inequalities discussed here~\cite{linear,submodular}.
+Paul Tupper suggested deriving hull invariance from intersecting
+submodularity~\cite{discussion}. The formal steps filling in that
+suggestion are our reconstruction. Bryant and Tupper's own account
+of spectral diversities~\cite{euclidean-diversity} is a subsequent
+point of comparison for this project.
+
+\paragraph{The tensor arguments.}
+OpenAI is the byline of both \cite{etg} and \cite{atg}. Their
+statements and proofs are the subjects of the reconstruction.
+Huanyi Zhou~\cite[\S3.2]{zhou} treats spectral weights and their
+connection to diversities. The three-site discussion should be read
+alongside his Lemmas~3.7 and~3.9. For the record of the three-site
+example in this project, see Appendix~\ref{sec:evidence},
+p.~\pageref{sec:observations}.
+
+\paragraph{Citations in the passages compared.}
+The table groups all 27 distinct reference keys in the passages
+indexed by the 59 ATG entries. Numbers in the right column are
+ATG identifiers. The source
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L7936}{bibliography}
+gives titles and editions. Several keys have the same authors.
+An entry identifies a citation in the source passage. It makes no
+claim that we read or formalized each cited work separately.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}p{.56\linewidth}@{\hspace{.03\linewidth}}p{.41\linewidth}@{}}
+\toprule
+Credited authors & ATG passages\\
+\midrule
+Francis Bach & A.1\\
+Wojciech Banaszczyk & 16.3\\
+Kenneth E.~Batcher & 5.8, 11.1, 14.1\\
+Felix A.~Behrend & 4.3\\
+V\'aclav E.~Bene\v{s} & 9.1\\
+David Bryant and Paul F.~Tupper & B.5\\
+Matthias Christandl, P\'eter Vrana and Jeroen Zuiddam & 4.3\\
+Jack Edmonds & B.6\\
+G.~D.~Forney, Jr. & 8.1\\
+G.~D.~Forney, Jr. and M.~D.~Trott & A.1\\
+Stephen C.~Kleene & 5.8\\
+Tom Leighton & 10.3\\
+Houxi L\"u & 4.1\\
+Manor Mendel and Assaf Naor & 10.1\\
+OpenAI & 3.1--3.4, 4.1--4.3, 5.6--5.10, 9.1, 10.1--10.3, 12.1, 13.1, 14.1, 17.1, B.5\\
+Omer Reingold, Salil Vadhan and Avi Wigderson & 10.1\\
+Volker Strassen & 3.1, 4.3, 17.1\\
+Leslie G.~Valiant & 5.8\\
+P\'eter Vrana and Matthias Christandl & 4.3\\
+Avi Wigderson and Jeroen Zuiddam & 5.3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{Sources behind the Euclidean argument}
+
+The earlier Euclidean paper \cite{etg} supplies both methods and
+terminology to ATG. To trace the citations one step further, the
+following list separates the parts of that paper used most directly
+here from the wider literature in the two bibliographies.
+Names already given on the preceding page recur where they belong
+to a different group of coauthors.
+
+\paragraph{Prices and curvature.}
+The section on prices cites Volker Strassen, Tobias Fritz,
+Avi Wigderson and Jeroen Zuiddam, and the work of Matthias
+Christandl, P\'eter Vrana and Jeroen Zuiddam. The spectral
+sublevel result is credited to Matthias Christandl, Koen Hoeberechts,
+Harold Nieuwboer, P\'eter Vrana and Jeroen Zuiddam.
+The metric reference is Martin R.~Bridson and Andr\'e Haefliger.
+The crossing construction is credited in \cite{etg} to
+Claude (Anthropic) and an integral construction to Kirill Khoruzhii.
+
+\paragraph{Mean width and the diagonal.}
+The section on Euclidean width cites Rolf Schneider and the
+work of Rolf Schneider and Franz E.~Schuster. The tensor arguments
+also cite OpenAI, Volker Strassen, Felix A.~Behrend and the
+Christandl--Vrana--Zuiddam work. Bryant and Tupper's contribution
+to identifying the diversity is discussed in
+Section~\ref{sec:history}.
+
+\paragraph{Further credits in the two bibliographies.}
+For completeness, the remaining bylines in the
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/references.bib}{Euclidean bibliography}
+include M.~Ajtai, J.~Koml\'os and E.~Szemer\'edi, Josh Alman,
+Baitian Li and Kevin Pratt, Eli Ben-Sasson, Alessandro Chiesa,
+Daniel Genkin, Eran Tromer and Madars Virza, Alonso Botero,
+Matthias Christandl, Thomas C.~Fraser, Itai Leigh and Harold
+Nieuwboer, Hiroshi Hirai, Shlomo Hoory, Nathan Linial and
+Avi Wigderson, Victor G.~Kac and Weiqiang Wang, Eckhard Meinrenken,
+Keiya Sakabe, Mahmut Levent Do\u{g}an and Michael Walter, and
+Ryan Williams.
+
+The remaining ATG bylines include S.~Alexander, V.~Kapovitch
+and A.~Petrunin, O.~Barndorff-Nielsen, J.~Kent and M.~S{\o}rensen,
+D.~Bini, D.~Coppersmith and S.~Winograd, Y.~Gurevich and S.~Shelah,
+A.~Hamma, R.~Ionicioiu and P.~Zanardi, U.~Lang and V.~Schroeder,
+N.~Osthus, and X.~Song and R.~Cao. These additional names identify
+the antecedents cited by the source authors. They carry no implication
+that every reference was a premise of a checked proof.
+
+\paragraph{Formal libraries.}
+The software credits include the Lean and mathlib contributors,
+OpenAI for \texttt{SpectralBooks} and the tensor developments
+\cite{lean,wiregeometry,crossing,fermion,robust}, and
+\href{https://github.com/harfe/fixed-point-theorems-lean4/tree/770940ddf9878cf61952ed53d910b92bca841838}{\texttt{harfe}}
+for the fixed-point formalization. The accompanying source records
+the licenses and adaptations. No acknowledgment implies that anyone
+named here has reviewed the reconstruction.\label{end:credits}

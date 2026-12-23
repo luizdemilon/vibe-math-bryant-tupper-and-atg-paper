@@ -1,0 +1,72 @@
+\section{Formalization strategy in Lean 4}
+\label{sec:strategy}
+
+The goal is to identify which hypotheses each step of the ATG
+argument uses. We first formalize diversities independently of
+tensors. We then interpret the existing tensor prices in this
+theory and use the resulting lemmas in the reconstruction.
+
+\subsection{The standalone theory of diversities}
+
+The Lean structure \texttt{PseudoDiversity} consists of a function
+\(\texttt{Finset}\,X\to\mathbb R\) and proofs of nonnegativity,
+vanishing on sets of size at most one, and the triangle inequality. It allows distinct points to have
+zero distance. This relaxation matters when two tensor factors are
+placed at the same site. We prove monotonicity from the triangle
+axiom and construct the induced pseudometric. Separation is a
+separate hypothesis that upgrades it to a metric.
+
+We use the induced metric structures locally in mathlib. Thus
+in a normed space the original distance remains available, and
+agreement on a convex set is a hypothesis that we can check. The same
+library constructs diameter and Steiner diversities and proves the
+tree bounds using an infimum, so no minimizing tree is assumed.
+A finite certificate tests the role of the extra inequality in
+the hull argument. Its four sites and their images in the Euclidean
+plane have different ambient types.
+
+\subsection{Interpreting the existing tensor prices}
+
+A separate adapter reads the binary diagonal prices from
+OpenAI's \texttt{SpectralBooks} library \cite{lean} as a semidiversity. Grouping repeated
+factors makes this independent of their enumeration. There is a
+potential circularity here. In the standalone theory the diversity
+triangle inequality implies monotonicity. In the interpretation we
+first obtain monotonicity from tensor restriction. Together with
+intersecting submodularity it proves the triangle inequality for
+diagonal prices.
+
+This changes the proof of one geometric step. The earlier proof
+of hull invariance in \cite{lean} moves one index and uses joint
+convexity of prices. The proof in Section~\ref{sec:hull} uses
+exact pair distances on the patch and intersecting submodularity.
+Joint convexity is still needed for the tangent and dilation
+arguments in Section~\ref{sec:ordinary}.
+
+In the adapter, the definition \texttt{asDiversity} records which
+facts about tensor restriction supply the finite-set laws.
+
+\subsection{Reconstructing the arithmetic argument}
+
+The integrated development packages the finite-set function and
+the evaluations as a \texttt{PricedDiversity}. We prove that converting
+an ordinary price system to this structure and back preserves every
+price. This allows the arithmetic argument to use the finite-set
+lemmas and still compare arbitrary tensors.
+
+Two operations must be distinguished. Inserting an existing midpoint
+into a finite set preserves one shared-bit price. Extending a modular
+system by a new midpoint must preserve the prices of \emph{all} old
+tensors simultaneously. Sections~\ref{sec:modular} and~\ref{sec:insertion}
+treat this second problem and construct a modular system on the line.
+
+The lower bound in Section~\ref{sec:boundary} assumes such a system
+on the given Euclidean space. For the plane, Section~\ref{sec:plane}
+constructs it from a four-point inequality and an arithmetic
+obstruction. Section~\ref{sec:controller} isolates the missing step
+in the induction to higher dimensions. For each ATG statement we
+record which hypotheses remain in its Lean formulation. Appendix~\ref{sec:evidence} explains how to compare
+the two statements and inspect the proof dependencies.
+All logarithms are binary unless indicated otherwise.
+
+\input{systems}

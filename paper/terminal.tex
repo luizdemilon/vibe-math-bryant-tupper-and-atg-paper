@@ -1,0 +1,118 @@
+\subsection{The absolute-error estimate}
+Take any finite list of positive shared alphabets, including
+repeated or singleton supports. At a repeated support the product
+alphabet can be indexed by one integer using a fixed bijection.
+At every leg read the components by that same bijection. The
+indicator of equality on the product is the product of the
+component indicators. Reading the old array this way preserves
+both error conditions entrywise and cannot increase its terminal
+bound. The sum of the log sizes at a support becomes the log of
+the combined size. Index
+the nonempty subsets of \(S\) by \(P\), and give each \(P\) one
+shared alphabet of size \(m_P+1\). The size one represents an absent
+label. Write \(Y(m)\) for the product and put
+\[
+ s_P=\log(m_P+1),\qquad w(m)=\sum_P W(P)s_P .
+\]
+Here and below a terminal bound \(c\) means that every ordinary
+spectral placement gives price at most \(ct\), with the factor
+\(t\) defined above.
+
+\begin{proposition}\label{prop:terminal}
+Assume a modular system on the given Euclidean flat. Over the reals
+or complexes, fix \(R\geq0\) and \(\epsilon>0\). There are integers
+\(C,M_0\) such that whenever \(M\geq M_0\), all \(s_P\leq RM\)
+and an array \(A\) in this format satisfies
+\(\|Y(m)-A\|_\infty\leq2^{-CM}\) with terminal bound \(c\geq0\),
+then \(w(m)\leq c+\epsilon M\).
+\end{proposition}
+\begin{proof}
+We first explain the absolute-error lift used in the proof.
+Let \(T,X\) be fixed integral arrays, with a unit coordinate in
+\(X\). Suppose at arbitrarily high rates and arbitrarily large
+block lengths \(n\) an approximant to \(T^n\) is strictly below
+\(X^n\) on every normalized ordinary point. Then \(T\) is below
+\(X\) for modular comparison.
+
+Indeed fix the selector and accuracy rates, then choose one such
+block. Write \(T^n=A_0+N_0\), with
+\(\|N_0\|_\infty\leq2^{-\lambda n}\). Ordinary strict comparison
+gives exact restrictions for powers of \(A_0\) with bounded copy
+count. Repeating a fixed long batch and using fixed maps for the
+remainders makes the count at power \(s\) at most
+\(C_n2^{\eta ns}\) and the log height \(O_n(s+1)\), for arbitrarily
+small fixed \(\eta>0\). In a product of \(b\) blocks retain at most
+\(b/r\) occurrences of \(N_0\). Their coordinate expansions cost
+at most \(O(nb/r)\) bits since pinning \(X\) gives a unit.
+Choosing their positions costs at most \(b\) bits. The discarded
+norm is at most \(2^{O(nb)-\lambda nb/r}\). Choose \(r\) large,
+then \(\lambda\) and \(n\) large. All rate estimates have slack.
+
+On a real target, taking real parts of the restrictions splits each
+product into a bounded number of real products. Round the maps to
+dyadics. The path count and the entry bounds are exponential in
+\(b\) for fixed \(n\). Telescoping each product over the fixed number
+of sites therefore needs only \(O_n(b)\) fractional places for
+the required accuracy. Finally pin unit coordinates and expand the
+bounded remainder of the target power. This supplies comparison at
+every sufficiently large power.
+
+Return to the terminals. Put \(K=W(S)(1+\log N)\) and
+\(D=\sum_P W(P)\). For fixed integers \(a_P\geq0\), let \(T\)
+be the product with alphabet sizes \(2^{a_P}\). For any integer
+\(b>0\) the preceding lift implies the following uniform assertion.
+At sufficiently large \(n\) and sufficiently high fixed precision
+rate, an approximant to \(T^n\) of terminal bound less than \(bn\)
+forces \(\sum_P W(P)a_P\leq b+K\). Otherwise there are arbitrarily
+accurate counterexamples at unbounded powers. The menu at budget
+\(b\) gives strict ordinary comparison for each such example, by
+normalization and finite spectral realization. The lift applies, and
+evaluation at the modular flat contradicts the price bound for the
+menu.
+
+Choose an integer \(h>0\) with \(1+K+D\leq\epsilon h\), and put
+\(n=\lfloor M/h\rfloor\). We need only treat \(c\leq w(m)\).
+Choose
+\[
+       a_P=\lfloor s_P/n\rfloor,\qquad b=\lfloor c/n\rfloor+1 .
+\]
+For \(M\geq h\) we have \(hn\leq M\leq2hn\), so these choices
+belong to a fixed finite set. Take the largest of its thresholds.
+Restriction to a subalphabet of size \(2^{na_P}\) at each support
+preserves the error and terminal bounds. Applying the assertion
+gives \(w(m)\leq n(b+K+D)\leq c+\epsilon M\).
+\end{proof}
+
+This proof uses finite rounding in place of extracting limiting
+rates. We next account for the second estimate in
+\cite[Theorem 6.1]{atg}, where an unbounded divisible error can
+multiply a small factor.
+
+\input{lattice}
+
+\subsection{Charging the denominator at the terminals}
+In the notation of Proposition~\ref{prop:terminal} let \(D_0\geq2\)
+be even. Suppose
+\[
+  Y(m)=A+P+L,\quad P\in D_0^{\lceil\lambda_M M\rceil}\mathbb Z,
+  \quad |L|\leq D_0^{-\lambda_M M},\quad D_0^{h_M}L\in\mathbb Z
+\]
+entrywise, with \(\lambda_M\to\infty\). We claim that for every
+\(\epsilon>0\), eventually
+\[
+     w(m)\leq c+W(S)\log(2+h_M)+\epsilon M .
+\]
+Write \(d=\log(2+h_M)\). If \(c+W(S)d\geq w(m)\) there is
+nothing to prove. Otherwise \(W(S)>0\) and
+\(d\leq DR M/W(S)\), where \(D=\sum_P W(P)\).
+Add \(k=\lfloor d/n\rfloor+1\) to the finite menu indices.
+For each fixed index the charged lift applies to any sequence
+of counterexamples of increasing rates. Indeed the read maps
+preserve divisibility and the small error, \(d/n\leq k\), and
+the lower menu comparison is unchanged. The cost of the extra
+diagonal is exactly \(W(S)k\) at the reference placement.
+Thus \(w(m)\leq n(b+K+D+W(S)k)\). Since \(nk\leq d+n\),
+choosing \(1+K+D+W(S)\leq\epsilon h\) proves the assertion.
+The coefficient of \(d\) is unchanged. The argument works
+on any subsequence tending to infinity and gives the uncharged
+conclusion whenever \(d=o(M)\).

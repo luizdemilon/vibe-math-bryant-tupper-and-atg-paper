@@ -1,5 +1,13 @@
 # Bryant–Tupper diversities in Lean 4
 
+[**How Does “Alien Mathematics” Become Familiar?**](paper/main.tex)
+
+*Participant observation in an AI-assisted reconstruction of Arithmetic Tensor Geometry*
+
+Luiz de Milon
+
+The [manuscript sources](paper/) include the participant account, the partial reconstruction, and the seven open comparisons in §14. The participant account ends on page 6. The findings are on page 8. See the [source index](evidence/atg-comparison.tsv) for the full list of comparisons and the [build instructions](#build-the-manuscript) below.
+
 A distance tells us how far apart two sites are. What restrictions does it impose on the cost of connecting a whole finite configuration? Read the first two sections below for the bounds in the paper. The third asks a different question raised during discussion of tensor geometry.
 
 [Read the notes alongside the code](proofs.html) in a browser, or open the Lean files directly. The marks `-- │` introduce commentary. Removing just those lines recovers the project sources byte for byte. The comments distinguish a result stated by the authors, a proof step supplied in Lean and a subsequent application. The paper references follow the printed page numbers of [Bryant and Tupper, *Diversities and the Geometry of Hypergraphs*, version 3](https://arxiv.org/pdf/1312.5408v3).
@@ -10,7 +18,7 @@ This repository is a reading edition of selected results from §2 of the 2014 pa
 
 **New proof work paused on encountering Bryant and Tupper’s [*Euclidean Tensor Geometry and Diversity Theory*](https://arxiv.org/abs/2612.34058v1).** The [filtered Git history](evidence/history.tsv) maps each original commit to this edition. The original project recorded the pause at local revision `976021f` with proof sources frozen at `6bd127ec`. Documentation, verification and source comparison continued. The adapter imports the intersecting inequality. It leaves the direct proof discussed in §7 of that preprint open. This edition contains no claim to have formalized that entire preprint, all of diversity theory or the full arithmetic reconstruction.
 
-I am Luiz de Milon, an anthropologist studying how mathematicians make sense of AI-generated mathematics. I asked AI assistants to try the reconstruction and to explain their choices against the sources. I expressly disclaim priority for every mathematical result, argument, example and formalization here. My claim of priority concerns the anthropological analysis of the project in a separate manuscript.
+I am Luiz de Milon, an anthropologist studying how mathematicians make sense of AI-generated mathematics. I asked AI assistants to try the reconstruction and to explain their choices against the sources. I expressly disclaim priority for every mathematical result, argument, example and formalization here. My claim of priority concerns the anthropological findings in the accompanying manuscript.
 
 For a declaration-by-declaration comparison, see the [76 named declarations and their types](evidence/types.md) and [machine-readable index](evidence/index.tsv). Each entry links to a source line and reports the axioms printed by Lean. The comparisons with the literature await independent review. The [frozen signature file](evidence/rebase/interfaces-d3032666.tsv.gz) is a shared baseline. The standalone check uses only its standalone records.
 
@@ -88,3 +96,23 @@ nix develop -c bash -c 'cd adapter && bash verify.sh'
 The [annotated source hashes](evidence/reading-lean.sha256) refer to the files compiled in this edition. The [original source hashes](unannotated.sha256) refer to the result of removing the commentary. The two Lean toolchains are pinned separately. The first build downloads dependencies. [Audit.lean](Audit.lean) checks the standalone development and [AuditAdapter.lean](adapter/AuditAdapter.lean) checks the spectral application. The finite Python tests are independent. The [standalone transcript](evidence/standalone.log) and [adapter transcript](evidence/adapter.log) record the annotated build. Machine paths are normalized. The recorded runs reused dependency caches. Each of the 29 standalone queries and seven adapter queries returned `[propext, Classical.choice, Quot.sound]`. These are selected queries. The standalone comparison separately checks 127 frozen declaration signatures and their axiom lists.
 
 Luiz de Milon set the mathematical question and requested this source comparison. The Lean reconstruction and commentary were prepared with model assistance. The annotations are paraphrases and explanations. Lean checks the formal terms. Attribution, the correspondence to the paper and the scope of each claim require mathematical review.
+
+## Build the manuscript
+
+The entry point is `main.tex`. Run the following from the repository root with Python 3 and pdfLaTeX installed. The example uses a new temporary directory, so it works without writing build files into the source tree.
+
+```sh
+out=$(mktemp -d)
+python3 scripts/package_paper.py "$out/source.tar.gz"
+mkdir "$out/build"
+tar -xzf "$out/source.tar.gz" -C "$out/build"
+(
+  cd "$out/build" || exit 1
+  for pass in 1 2 3; do
+    pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex || exit 1
+  done
+)
+printf '%s\n' "$out/build/main.pdf"
+```
+
+The archive contains 45 TeX files, with the bibliography in `evidence.tex` and diagrams drawn in TikZ. It requires neither a Lean installation nor external figure files. The manuscript was built with TeX Live 2026. Compiling it checks typesetting and references. The separate Lean checks above cover the annotated theory and adapter.

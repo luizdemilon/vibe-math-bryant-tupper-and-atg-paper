@@ -1,0 +1,37 @@
+\phantomsection\subsection*{Division of work}\label{sec:field}
+Luiz de Milon chose the comparison, set the scope of the reconstruction, requested an accounting against the source statements and decided when to suspend new proof work. He chose the order of exposition and revised the participant account.
+
+ChatGPT Astra 6.3 produced the initial formalization of diversity theory. Codex and parallel model agents searched for public material, proposed examples, wrote and adapted Lean proofs, ran checks and drafted prose and interpretations for both parts of this manuscript. A separate model-assisted revision addressed the exposition. Codex compiled the two editorial notes in Section 1. Claude contributed the argument choosing the level count before the gap and the corresponding Lean proofs. Appendix~\ref{sec:evidence} identifies the proof files and verification records. Appendix~\ref{sec:credits} gives the mathematical credits.
+
+\phantomsection\subsection*{What the checks established}\label{sec:finish}
+On 22 December, de Milon asked whether the reconstruction had succeeded. Codex reported success for the finite-set geometry and partial success for ATG as a whole. Later that day, de Milon asked for a written account of what remained to be proved. On 23 December at 02:14 UTC, Codex reported the outcome of a further check.
+
+\begin{quote}\small\noindent ``All 1,250 supplemental axiom reports matched, and the final review passed. The seven open entries remain open.''\end{quote}
+
+The two sentences count different things. The first concerns the axioms used by individual Lean declarations. The second concerns how much of each numbered result in ATG has been reconstructed. A checked proof can still require a hypothesis absent from the source.
+
+The comparison covers 59 entries in ATG. Two are definitions. The table tracks the other 57 across five revisions.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Revision & Reconstructed & Reused & Open & Change\\
+\midrule
+\texttt{6f29825} & 15 & 1 & 41 & Initial comparison\\
+\texttt{c5bd897c} & 23 & 1 & 33 & Eight more proofs\\
+\texttt{d3032666} & 44 & 1 & 12 & Reference statements frozen\\
+\texttt{5afb81d} & 49 & 1 & 7 & Plane and its applications\\
+\texttt{6bd127ec} & 49 & 1 & 7 & Further reductions\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last revision reduced some of the remaining problems to more specific questions. As the last two rows show, the number of open comparisons stayed at seven. Two reconstructions still require extra hypotheses and five cover only part of the source argument. Section~\ref{sec:seven} identifies the missing steps. The correspondence still awaits independent mathematical review.
+
+\smallskip
+\noindent{\small The table uses the original Git IDs. The
+\href{https://github.com/luizdemilon/vibe-math-bryant-tupper-and-atg-paper/blob/5bde7c63cf6b5f87592cc034afb6db3ae3f7fb0e/evidence/history.tsv}{history map}
+pairs each with its public counterpart. Entries marked \emph{record only}
+preserve the chronology of work outside the exported files.}\par
